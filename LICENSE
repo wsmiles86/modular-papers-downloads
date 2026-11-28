@@ -1,0 +1,26 @@
+Modular Papers
+Copyright (c) 2026 wsmiles86. All rights reserved.
+
+This software, including its source code, documentation, images and video, is the
+property of the copyright holder.
+
+You may download, install and use the Modular Papers application as distributed by
+the copyright holder, and you may view the source code in this repository.
+
+No other rights are granted. Without prior written permission from the copyright
+holder you may not copy, modify, merge, publish, distribute, sublicense or sell the
+source code or the application, in whole or in part, or create derivative works from
+them. Viewing or forking this repository on GitHub, as permitted by GitHub's Terms of
+Service, does not grant any further rights.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+
+Third-party components keep their own licenses. They include pandoc (GPL-2.0-or-later,
+shipped as a separate program), Electron and Chromium, the citation styles from the
+Citation Style Language project (CC BY-SA 3.0) and open-source libraries. See
+packages/desktop/licenses/ and the THIRD_PARTY_NOTICES.txt file inside the app.
