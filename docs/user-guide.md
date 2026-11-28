@@ -87,6 +87,10 @@ Apple silicon; **Processor** means Intel.
 2. Follow the installer. It installs for your user account only, without administrator
    rights, and adds a desktop shortcut.
 
+**Your invite code.** During the beta, the app asks for the invite code you were sent the first
+time it starts. Paste the whole code (line breaks from an email don't matter) and click
+**Start**. It is remembered, also across updates, and keeps working for this beta.
+
 **Updates.** When a new version is published, the app tells you at start-up and offers a
 **Download** button (Help → **Check for Updates…** checks on demand). Install the new
 version over the old one; your papers are not affected.

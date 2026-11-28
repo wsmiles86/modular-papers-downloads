@@ -6,8 +6,9 @@ methods paragraph follows along automatically.
 
 ![The Modular Papers editor: module library, drag-and-drop outline with live figure numbers, and live preview](docs/screenshot.png)
 
-**This is a beta.** Thank you for trying it. Please report problems and ideas to the person
-who invited you.
+**This is a beta for invited testers.** The app asks for the personal invite code you were sent
+the first time it starts. Thank you for trying it; please report problems and ideas to the
+person who invited you.
 
 ## Download
 
