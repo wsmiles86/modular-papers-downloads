@@ -109,7 +109,7 @@ both).
 ## Document manifests
 
 ```yaml
-id: journal                    # default: the file name
+id: journal                    # default: the file name; no / or \, and not starting with "."
 title: Hypoxia rewires central metabolism in Escherichia coli
 subtitle: ...                  # optional
 authors: [...]                 # optional, overrides project.yaml
@@ -132,7 +132,7 @@ refStyle:
   link: true                   # in-text references link to the float
   # labels can also be given as { one: Abb., many: Abbn. }
 pdf:
-  engine: chromium             # or xelatex / lualatex / tectonic / typst … if installed
+  engine: chromium             # or xelatex / lualatex / tectonic / typst … if installed (a program name on the PATH, not a path)
   paper: a4                    # a4 | letter
   fontSize: 11pt
 structure:
@@ -183,15 +183,22 @@ used by `document-end` are in English; labels themselves (`refStyle`) can be in 
 Two folders support importing co-authors' edited copies of a Word export (see the user guide,
 *Co-authors who use Word*):
 
-- `.modpaper/exports/<document>/<export id>.json`: written with every Word export. It records
+- `.modpaper/exports/<document>/<export id>.json.gz`: written with every Word export, compressed
+  with gzip (records written by earlier versions, `<export id>.json`, are read as well). It records
   what the file contained: its text as Word reads it back, where each paragraph came from, and
   the figure and citation numbers. The Word file carries the export id as a document property,
   so a reviewed copy can be matched to its export; copies that lost the property are matched by
-  their text. The newest 30 exports of each document are kept. Commit this folder if you share
-  the paper with git, so that co-authors can import reviews of each other's exports.
+  their text. Records are kept for 12 months, and always the newest 30 of each document whatever
+  their age, but no more than 500 per document. An export's time is read from its id, which
+  starts with it (`20261130T011226-79fde2`, in UTC), not from the file's date, which sync
+  services change. A copy of an export that is no longer kept is refused. Commit this folder if
+  you share the paper with git, so that co-authors can import reviews of each other's exports.
 - `reviews/<id>.json`: one file per imported review. It lists the changes, comments, conflicts
   and by-hand items with their status (`pending`, `accepted`, `rejected`, `done`, `failed`), and
-  the text each change applies to, so changes can be accepted later or in any order.
+  the text each change applies to, so changes can be accepted later or in any order. `matchedBy`
+  says how the copy was matched to its export: `id` or `text`, or, for a copy whose export record
+  was gone and that was imported anyway, `earlier-export` (compared with the export named in
+  `comparedWith`) or `current-text` (compared with the paper's text at the import).
 
 ## Sync conflicts
 

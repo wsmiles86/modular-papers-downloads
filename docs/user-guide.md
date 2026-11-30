@@ -568,7 +568,22 @@ one keeps the changes already accepted from another. Unfinished reviews can be c
 from the Export menu, and are kept as files in the `reviews` folder of your paper.
 
 Only copies of a Word file exported by Modular Papers (version 1.1 or later) from this paper
-folder can be imported. A different Word file is refused with an explanation.
+folder can be imported. A different Word file is refused with an explanation, and so is a copy
+of an old export: the app remembers each Word export for 12 months, and always the newest 30 of
+each document, however old.
+
+**A copy of an export the app no longer remembers** (or one made on another computer) can still
+be imported: the app explains why it was refused and offers **Import anyway**. The copy is then
+compared with your newest earlier Word export of that document or, if none is left, with the
+paper as it is now, and a note at the top of the review says which. Because that is not the
+version your co-author read, some of your own edits show up as changes:
+
+- Compared with an earlier export, edits you made between that export and the one you sent may
+  show up; they are usually already in your text.
+- Compared with the paper as it is now, edits you made after sending the copy show up as
+  changes that would undo them.
+
+Reject those, and accept the rest as usual.
 
 ## 13. Settings that live only in the files
 
