@@ -130,8 +130,30 @@ my-paper/
 
 ### Fill in the title and authors
 
-Open `project.yaml` in any text editor (File → **Show in Finder/Explorer** takes you to the
-folder):
+Open the paper (see below) and click the **Title page** card at the top of the outline, above
+the first section. Its editor has:
+
+| Field | What to enter |
+|---|---|
+| **Title** and **Subtitle** | As they should be printed |
+| **Authors** | **Add author** for each person: a name, and their affiliations, one per line. The arrows change the order; × removes an author |
+| **Date** | Any text, e.g. "1 December 2026" or "Draft, December 2026" |
+| **Abstract** | Markdown, as in modules: it can cite (`[@key]`) and refer to figures (`@fig:id`), and is numbered with the rest of the paper |
+
+Click **Save title page**. Each value is saved where it belongs:
+
+- The title, subtitle, date and abstract belong to the document you are working on (its file in
+  `documents/`), so your article and your thesis chapter can each have their own.
+- The authors are shared by all documents in the paper (they are saved in `project.yaml`).
+  For a document with a different author list, a thesis chapter with only you on it for
+  instance, tick **Use a different author list for this document**: the list is then saved
+  with that document only, and the other documents keep the shared one. Untick it to go back
+  to the shared list.
+
+Affiliations are printed under the author names, numbered (¹, ²) when there is more than one.
+
+You can also edit `project.yaml` in any text editor (File → **Show in Finder/Explorer** takes
+you to the folder); the app notices the change straight away:
 
 ```yaml
 title: Hypoxia rewires central metabolism in Escherichia coli
@@ -142,8 +164,6 @@ authors:
 bibliography: references.bib
 csl: nature          # nature, ieee, apa, or a path to any .csl style file
 ```
-
-The app notices the change straight away.
 
 ### Bring in your bibliography
 
@@ -169,10 +189,11 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 │ Modular Papers · my-paper   [ Document ▾ ] [+] [⚙]                [Export ▾]│
 ├───────────────┬─────────────────────────────┬───────────────────────────────┤
 │ LIBRARY       │ OUTLINE                     │ PREVIEW                       │
-│ Modules│Refs  │ ▸ Introduction              │  the typeset paper,           │
-│ [search]      │     [Introduction card]     │  updated after every change   │
-│ All│Results…  │ ▸ Results                   │                               │
-│ module cards  │     [Result A · Fig. 1]     │                               │
+│ Modules│Refs  │ [Title page]                │  the typeset paper,           │
+│ [search]      │ ▸ Introduction              │  updated after every change   │
+│ All│Results…  │     [Introduction card]     │                               │
+│ module cards  │ ▸ Results                   │                               │
+│               │     [Result A · Fig. 1]     │                               │
 │               │     [Result B · Fig. 2]     │                               │
 │               │ ▸ Methods                   │                               │
 │               │     [Collects "methods"]    │                               │
@@ -189,7 +210,7 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 | **⚙** | Document settings: citation style, figure labels, figure placement |
 | **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown |
 | **Library** (left) | All your modules. The *References* tab lists your bibliography |
-| **Outline** (middle) | The structure of the current document. Drag cards here |
+| **Outline** (middle) | The structure of the current document. Drag cards here. The **Title page** card at the top holds the title, authors, date and abstract |
 | **Preview** (right) | What the paper looks like right now |
 | **Problems** (bottom) | Anything that needs attention. Click the bar to expand it |
 
@@ -390,7 +411,8 @@ from the .bib file are shown in red. The copy icon puts `[@key]` on your clipboa
 ## 8. Format for a journal
 
 Click **⚙** (Document settings). Settings belong to the *document*, so your article and
-your thesis chapter can look different.
+your thesis chapter can look different. (The title, authors and abstract are edited in the
+**Title page** at the top of the outline: see [Fill in the title and authors](#fill-in-the-title-and-authors).)
 
 | Setting | Choices and advice |
 |---|---|
@@ -589,14 +611,10 @@ Reject those, and accept the rest as usual.
 
 Some options have no button yet; set them by editing the document's YAML file in
 `documents/` with any text editor (the app reloads automatically). The full list is in
-[format.md](format.md).
+[format.md](format.md). (The abstract, date and a document's own author list, which these
+files can hold too, are edited in the **Title page**.)
 
 ```yaml
-abstract: |
-  One paragraph abstract …
-date: 27 November 2026
-authors:                       # a different author list for this document only
-  - name: Ana Ferreira
 structure:
   - section: Results
     children:
@@ -641,6 +659,9 @@ OUTLINE        drag cards (or Space + arrows)     × removes from this document
                drop into "Supplementary information" for S-numbered figures
 
 EDITOR         double-click a card · type @ for suggestions · Ctrl/⌘+S saves · Esc closes
+
+TITLE PAGE     first card of the outline: title, subtitle, authors and affiliations, date, abstract
+               authors are shared by all documents unless "Use a different author list" is ticked
 
 DOCUMENT       ⚙ citation style, labels, figure placement, Word template
                + new document (empty or a copy) · Export ▾ PDF / Word / HTML / Markdown
