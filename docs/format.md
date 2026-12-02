@@ -51,9 +51,16 @@ tags: [growth, physiology]
 figures:
   - id: fig:growth             # must start with fig:
     file: growth.png           # relative to this module file
+    source: growth.pzfx        # optional: the Illustrator (.ai) or Prism (.pzfx, .prism) file behind it
+    data: [growth.csv, growth.xlsx]  # optional: its data files, one name or a list
     caption: Growth curves under normoxia and hypoxia.
     width: 80%                 # optional
     supplementary: true        # optional: number this figure in the S series
+    data: [growth.xlsx, raw.csv]   # optional: source data files in this folder (or one name)
+  - id: fig:model
+    file: model.ai             # PNG, JPG, SVG, PDF, Illustrator (.ai) or TIFF
+    page: 2                    # optional: the page or artboard of a PDF or .ai file (default 1)
+    caption: The proposed model.
 tables:
   - id: tbl:rates              # must start with tbl:
     file: rates.csv            # .csv (comma or semicolon), .tsv (tab), first row = header;
@@ -76,6 +83,53 @@ Overnight cultures were diluted to OD600 0.02 …
 The faster early growth suggests …
 :::
 ```
+
+Figure files can be PNG, JPG, SVG, PDF, Illustrator (.ai, saved with "Create PDF Compatible
+File" ticked) or TIFF. The preview, Word, HTML and Chromium PDF show a PDF, .ai or TIFF
+figure as a PNG made from it (at 300 dpi for Word and HTML), and the LaTeX engines get the
+PDF itself or a PDF of the page that `page:` names (and a PNG of a TIFF); the other
+`pdf.engine` programs get PNGs, and typst the files themselves. These PNG and PDF copies are
+kept in this computer's cache folder (`~/Library/Caches/Modular Papers/renditions` on a Mac,
+`%LOCALAPPDATA%\Modular Papers\Cache\renditions` on Windows,
+`~/.cache/modular-papers/renditions` on Linux), outside the paper folder. An image in module
+text, `![caption](modules/x/plot.pdf)`, is converted the same way. EPS files reach the LaTeX
+engines unchanged.
+
+A figure's `source:` names the editable file behind it, in the module's folder: the
+Illustrator (.ai) or Prism (.pzfx, .prism) file from which `file:` was exported. Its `data:`
+names its data files there (CSV files, Excel workbooks, Prism projects): one file name, or a
+list of them (a path below the folder works too, such as `data/plate-1.csv`). The editor has a
+field for each, and saving there keeps both as written. In the desktop app, the editor's
+**Edit source** button opens the source file in Illustrator or Prism, and **Open** opens the
+figure file in the app the computer uses for its type.
+
+Export → *Figures for submission* (`modpaper figures`) adds the data files to the zip it makes
+for the journal, named after the figure as the document numbers it: "Source Data Fig. 1.xlsx",
+or "Source Data Fig. 1 (1).xlsx", "Source Data Fig. 1 (2).csv" for several files. The Problems
+list names each `source:` or `data:` file missing from the module's folder.
+
+### Figure files for a journal
+
+Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf|png [--dpi 300]
+[--naming label|short] [--no-legends] [--no-data] [--tables] [-o out.zip]` make one zip with:
+
+- one file per figure, in the order the document numbers them (main text, then supplement),
+  named as the document's labels read ("Figure 1.tif", "Supplementary Figure S1.tif", "Fig.
+  2.tif") or, with `short`, "Fig1.tif", "FigS1.tif";
+  - `tiff`: 8-bit RGB with LZW compression and the resolution tags set, at 300 dpi or the one
+    asked for (72 to 1200);
+  - `pdf`: one page per figure; the page of a PDF or .ai file (`page:`) as it is, an SVG
+    printed by Chromium at its size, and a PNG or JPEG image as it is, at the size its
+    resolution gives;
+  - `png`: at the resolution asked for, with a pHYs chunk;
+
+  PDF, Illustrator and SVG figures are drawn at the resolution; a PNG, JPEG or TIFF image keeps
+  its pixels, reduced to the resolution when it states a higher one, and gets the resolution
+  when it states none;
+- "Figure legends.docx" and "Figure legends.txt": each figure's label and caption, with the
+  citation numbers of the paper, in the document's Word layout;
+- the source data files (`data:`);
+- with `--tables`, each table as "Table 1.docx".
 
 ### References in the text
 
@@ -117,7 +171,9 @@ date: 2026-11-27               # optional
 abstract: ...                  # optional; may reference figures and cite like the main text
 csl: nature                    # overrides project.yaml
 bibliography: other.bib        # overrides project.yaml; citations are checked against this file
-referenceDoc: templates/journal.docx   # Word template for styles (pandoc --reference-doc)
+referenceDoc: manuscript       # Word layout: standard | manuscript | a .docx or .dotx file
+docx:
+  figures: embedded            # embedded | legends: Word exports show each figure's legend alone
 figurePlacement: module-end    # module-end | first-mention | document-end
 numberSections: false
 referencesTitle: References
@@ -162,6 +218,31 @@ supplementary:                 # rendered after the references, S-numbered
 
 Sections can be nested (`children` may contain more sections). A module can appear in any
 number of documents, but only once per document.
+
+### Word layout
+
+`referenceDoc` sets the layout of Word exports (Document settings → *Word layout*):
+
+- `standard`, or no `referenceDoc`: pandoc's plain, single-spaced layout.
+- `manuscript`: the manuscript layout for review that comes with Modular Papers. It has
+  double-spaced text, line numbers that run through the whole document, page numbers in the
+  footer and 2.5 cm (1 in) margins.
+- Any other value is the path of a journal's Word template (`.docx` or `.dotx`), relative to the
+  paper folder, e.g. `templates/journal.docx`. Choosing a template in Document settings copies
+  it into `templates/`. pandoc takes the template's styles, margins, header and footer
+  (`--reference-doc`), and skips its sample text.
+
+### Figures in Word
+
+`docx.figures` sets what Word exports show for each figure (Document settings → *Figures in
+Word*):
+
+- `embedded`, the default: the picture, with its label and legend below it.
+- `legends`: the label and legend alone, as a paragraph where the figure is placed, for
+  journals that take the figures as separate files (see [Figure files for a
+  journal](#figure-files-for-a-journal)). With `figurePlacement: document-end` the legends
+  follow the references under "Figure legends". Reviews of such a Word file read each legend as
+  its figure's caption. The PDF, HTML and Markdown exports keep their figures.
 
 ### Figure placement
 
@@ -224,5 +305,8 @@ the desktop app's settings folder, or else in the system cache folder (`~/.cache
 - references to floats whose module is not in this document;
 - citation keys missing from the document's bibliography, and a missing bibliography file;
 - figures and tables never referenced;
-- missing image/table files, citation styles and Word templates;
+- missing image, table and source data files, citation styles and Word templates or layouts;
+- a figure's `source:` file missing from the module's folder;
+- figure files to export again: EPS files (for every engine besides LaTeX), Illustrator files
+  saved without PDF content and damaged files; and a `page:` past the last page of its file;
 - `collect` nodes with nothing to collect, unclosed parts, invalid YAML.

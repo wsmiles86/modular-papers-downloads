@@ -9,6 +9,7 @@ or [download the video](https://github.com/wsmiles86/modular-papers-downloads/ra
 **Contents**
 
 1. [The idea in five minutes](#1-the-idea-in-five-minutes)
+   ([Coming from Word](#coming-from-word))
 2. [Install (once)](#2-install-once)
 3. [Start a project for your paper](#3-start-a-project-for-your-paper)
 4. [A tour of the screen](#4-a-tour-of-the-screen)
@@ -26,7 +27,7 @@ or [download the video](https://github.com/wsmiles86/modular-papers-downloads/ra
 
 ---
 
-## 1. The idea in five minutes
+## 1. The idea in five minutes<a id="the-idea"></a>
 
 You write your paper as **modules** and arrange them in **documents**.
 
@@ -49,7 +50,37 @@ that document:
 | A result with a methods paragraph | That paragraph moves within the Methods section, so Methods stays in results order |
 | Anything | The bibliography order, the live preview and the problem list |
 
-## 2. Install (once)
+### Coming from Word
+
+Modular Papers does the jobs you do in Word, with the paper split into small files that the app
+puts together. Each Word habit has its place here:
+
+| In Word | In Modular Papers |
+|---|---|
+| A document (`.docx`) | A **paper folder**: `project.yaml` holds the title and authors, each module is a file of its own, and each document (an article, a thesis chapter) is a file in `documents/` |
+| The Navigation pane | The **Outline**: drag a section or a result to a new place, and every figure, table and citation renumbers |
+| Styles (Heading, Bold, Caption …) | Markdown marks such as `**bold**` and `*italic*`, written by the editor's **toolbar** and Word's shortcuts (**⌘B**, **⌘I**; **Ctrl+B**, **Ctrl+I** on Windows). The journal's look comes with each export |
+| References from Zotero, EndNote or Mendeley | `[@key]` in the text, typed or chosen with **Insert citation**; Zotero keeps `references.bib` up to date (see [Bring in your bibliography](#bring-in-your-bibliography)) |
+| Track Changes and comments | **Export ▾ → Word** for your co-authors; their tracked changes and comments come back with **Import Word review…** (see [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)) |
+| Insert Caption and Cross-reference | A figure added in the module editor, with its caption, cited as `@fig:growth`: figures are numbered in the order the text first cites them |
+| Save | The module editor saves as you type, as Word does in OneDrive; **⌘S** (**Ctrl+S** on Windows) saves at once. The Title page saves with its **Save** button, and the Outline saves each move as soon as you drop the card |
+| Save As… for a second version | A second **document** (**+** next to the document menu) built from the same modules, so a correction reaches every version |
+| A template (`.dotx`) | The document's **Word layout** in **⚙**: *Manuscript for review*, or your journal's own template |
+| Share in OneDrive or SharePoint | Keep the **paper folder** in OneDrive, where **New paper** suggests a `Modular Papers` folder, and share that folder; each co-author opens it with **Open paper…** |
+
+**Figures from Illustrator and Prism.** Keep drawing figures where you draw them today:
+
+1. Export the figure as a PDF (Illustrator: *File → Save a Copy…* with *Adobe PDF*; Prism:
+   *File → Export…* with *PDF*), or save the `.ai` file with **Create PDF Compatible File**
+   ticked.
+2. In the module editor, drop that file on the figure's thumbnail, or click the thumbnail and
+   choose the file.
+3. To update the figure, export it again under the same name into the module's folder (the
+   module editor shows the folder): the preview and the next export show the new version.
+
+More in [Figures from Illustrator and Prism](#figures-from-illustrator-and-prism).
+
+## 2. Install (once)<a id="install"></a>
 
 Modular Papers runs **on your own computer**. Your papers are ordinary folders that never
 leave it.
@@ -99,34 +130,120 @@ version over the old one; your papers are not affected.
 
 The app opens on a start window:
 
-- **New paper**: choose a name and a place (the default is `Documents/Modular Papers`).
-  The app creates the folder with a starter project and opens it.
+- **New paper**: choose **Journal article** or **Thesis chapter** (see
+  [Create the project folder](#create-the-project-folder)), then a name and a place. The app
+  suggests a `Modular Papers` folder in your OneDrive, or in Documents on a computer without
+  OneDrive. It creates the folder with a starter project and opens it.
 - **Open paper…**: choose a folder that contains a `project.yaml` (a paper made with
   Modular Papers).
+- **Import Word manuscript…**: make a new paper from a `.docx` file, with its sections,
+  figures, tables and Zotero or EndNote citations (see
+  [Start from a Word manuscript](#start-from-a-word-manuscript)).
 - **Recent papers**: click to reopen; the × removes a paper from the list (it doesn't
   delete it).
 - **Try the demo paper** (recommended first): a short, entirely fictional microbiology
   paper is copied to `Documents/Modular Papers/Demo paper` and opened. Drag the result cards
   around and watch the figure numbers and the preview change.
 
-The **File** menu has the same commands, plus **Show in Finder/Explorer** (opens the paper's
-folder) and **Close Paper** (back to the start window). When you export, the app asks where
-to save the file.
+The **File** menu has the same commands, plus **Save** (**⌘S** on a Mac, **Ctrl+S** on
+Windows) for the module or Title page you are editing, **Export** (PDF, Word or Web Page, for
+the document shown), **Show in Finder/Explorer** (opens the paper's folder) and **Close
+Paper** (back to the start window). When you export, the app asks where to save the file.
+**Edit → Find…** (**⌘F**, **Ctrl+F**) searches the module you are editing.
 
-## 3. Start a project for your paper
+**Help → User Guide** opens this guide in a window of its own, with no internet connection
+needed. The first time a paper opens, a short tour points out the parts of the screen, each
+compared with Word; **Help → Show the Tour Again** (or **?** → **Show the tour again** in the
+editor) repeats it.
+
+Right-click in a text box for **Cut**, **Copy**, **Paste** and **Select All**, as in Word.
+On a word underlined in red, the same menu lists spelling suggestions (click one to replace
+the word) and **Add to Dictionary**. On a Mac, spelling follows the languages in System
+Settings → Keyboard → Text Input; on Windows, the app checks your system's languages and
+English.
+
+## 3. Start a project for your paper<a id="start-a-project"></a>
 
 ### Create the project folder
 
-In the app, click **New paper** (or File → **New Paper…**). You get:
+In the app, click **New paper** (or File → **New Paper…**) and choose how the paper starts:
+
+| Template | Its first document |
+|---|---|
+| **Journal article** | Title page with an abstract, Introduction, Results, Discussion and Methods, then the references; Nature citations |
+| **Thesis chapter** | Introduction, Results and Discussion with numbered sections, APA (author–date) citations and figures placed where the text first mentions each one |
+
+Both templates hold the same modules, and either paper can gain the other layout later as a
+second document (see [Several versions of one paper](#several-versions)).
+
+You get:
 
 ```
 my-paper/
   project.yaml        ← title, authors, bibliography file, citation style
   references.bib      ← your bibliography
-  modules/            ← your modules (one example section and one example result)
+  modules/            ← your modules (Introduction, Discussion and one example result)
   documents/
-    paper.yaml        ← your first document (Introduction, Results, Methods)
+    paper.yaml        ← your first document (chapter.yaml for a thesis chapter)
 ```
+
+### Start from a Word manuscript
+
+A paper already in progress in Word can become a Modular Papers paper in one step. Click
+**Import Word manuscript…** on the start window (or File → **Import Word Manuscript…**), choose
+the `.docx` file, then a name and a place for the new paper; the app suggests the file's name in
+the `Modular Papers` folder of your OneDrive, or of Documents. The import writes into a new or
+empty folder, and the Word file stays as it was.
+
+The app opens the new paper and shows what came across and what to check. The same summary is
+saved as `IMPORT-SUMMARY.md` in the paper's folder.
+
+**What comes across**
+
+| In the Word file | In the paper |
+|---|---|
+| The Title, Subtitle, Author and Abstract styles, or the lines above the first heading | Title and authors in `project.yaml`, with affiliations matched by their ¹ ² marks; subtitle and abstract in `documents/paper.yaml` |
+| Each top-level section (Heading 1): Introduction, Discussion … | A section module, in an outline section of the same name |
+| Each Heading 2 under **Results** | A result module |
+| A **Methods** subsection whose heading shares its words with a result ("Early growth measurements" for "Hypoxia accelerates early growth") | That result's methods part; the outline's Methods section collects the parts in results order |
+| The other Methods subsections (Statistics …) | A shared Methods module, in their place |
+| A picture with a caption above or below it ("Figure 1. …", or Word's Caption style) | A figure of its module: the picture file is copied next to the module, and the caption text after "Figure 1." becomes the figure's caption |
+| A table with a "Table 1. …" caption | A table of its module; a table without a caption stays in the text |
+| A cross-reference to a caption (Word's Insert → Cross-reference) | A figure or table reference (`@fig:…`, `@tbl:…`) that renumbers itself; "Figure 1a" becomes `@fig:growth/a` |
+| Citations inserted with Zotero, Mendeley or EndNote | Citations such as `[@ferreira2019, p. 3]`, each work once in `references.bib`, keyed by first author and year |
+| Bold, italics, super- and subscripts, lists, footnotes, equations | The same, in Markdown |
+| The reference list | Rebuilt from the citations; `IMPORT-SUMMARY.md` keeps the Word list |
+
+The citation style starts as APA 7 when Word showed citations as (Author, year), and as Nature
+otherwise; choose your journal's style under **⚙** (see [Format for a journal](#8-format-for-a-journal)).
+
+**What to check**
+
+- **Citations typed as text**, such as "(Smith, 2020)", "[3]" or a typed superscript number,
+  stay as they were typed, and the summary lists each one. Add those references to
+  `references.bib` and replace the typed text with `[@key]`; the Word reference list at the end
+  of `IMPORT-SUMMARY.md` helps here.
+- **Figure and table numbers typed by hand**, such as "Fig. 2", stay as text in this version.
+  Replace them with `@fig:…` so that they renumber.
+- **Methods parts**: the summary names each Methods subsection that moved into a result. To move
+  one elsewhere, cut its `::: {.part name="methods"}` block and paste it into the right module.
+- **Figures** that came without a caption, and pictures Word stored as EMF or WMF (charts drawn in
+  Word or pasted from Excel): add a caption, or save the picture as PNG, JPEG, SVG or PDF.
+- **Problems** lists each figure that the text cites nowhere; cite it with `@fig:…`.
+- **Lines above the first heading** that are neither title nor authors (correspondence,
+  keywords): the summary quotes them, ready to copy where they belong.
+
+**Tips**
+
+- Insert citations with Zotero, Mendeley or EndNote before you import: their fields come
+  across as citations with all their reference data, and typed references stay as text.
+- Mention figures and tables with Insert → Cross-reference in Word: those mentions come across
+  as references that renumber themselves.
+- Give each result a Heading 2 under a Heading 1 named "Results", and name each Methods
+  subsection with words from its result's heading: the import then moves each subsection into
+  its result.
+- Settle tracked changes and comments in Word first: the import takes the text with all
+  changes accepted, and Word comments stay in the Word file.
 
 ### Fill in the title and authors
 
@@ -182,7 +299,7 @@ text.
 In the app, the paper is already open after **New paper**; later, use **Recent papers** or
 **Open paper…**.
 
-## 4. A tour of the screen
+## 4. A tour of the screen<a id="the-screen"></a>
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -209,15 +326,16 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 | **+** next to it | Create a new document |
 | **⚙** | Document settings: citation style, figure labels, figure placement |
 | **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown |
+| **?** | This user guide, [Coming from Word](#coming-from-word), the keyboard shortcuts, and **Show the tour again** |
 | **Library** (left) | All your modules. The *References* tab lists your bibliography |
-| **Outline** (middle) | The structure of the current document. Drag cards here. The **Title page** card at the top holds the title, authors, date and abstract |
+| **Outline** (middle) | The structure of the current document, with its word counts. Drag cards here. The **Title page** card at the top holds the title, authors, date and abstract |
 | **Preview** (right) | What the paper looks like right now |
 | **Problems** (bottom) | Anything that needs attention. Click the bar to expand it |
 
 On a narrow window or a tablet the three panels become tabs (Library / Outline / Preview)
 at the top.
 
-## 5. Write modules
+## 5. Write modules<a id="write-modules"></a>
 
 ### Decide what a module is
 
@@ -244,7 +362,73 @@ its **pencil** icon.
 
 ### Write the text
 
-The text box uses Markdown, a light formatting syntax:
+The text box works much like Word. Select some text, then click a button in the toolbar above
+the box or press the shortcut Word uses:
+
+| Button | On a Mac | On Windows and Linux | What it does |
+|---|---|---|---|
+| **B** | ⌘B | Ctrl+B | Bold |
+| *I* | ⌘I | Ctrl+I | Italic |
+| x² | ⇧⌘= | Ctrl+Shift+= | Superscript, as in 10⁶ |
+| x₂ | ⌘= | Ctrl+= | Subscript, as in H₂O |
+| **H** | ⌥⌘1 (⌥⌘2 and ⌥⌘3 for smaller ones) | Ctrl+Alt+1 (2 and 3) | A subheading inside the module |
+| Bulleted list | ⇧⌘L | Ctrl+Shift+L | Turns the selected lines into a bulleted list |
+| **Citation** | | | Opens **Insert citation** (below) |
+| **Reference** | | | Opens **Insert reference** (below) |
+| **Find** | ⌘F, and ⌥⌘F to replace | Ctrl+F, and Ctrl+H to replace | Opens **Find and replace** (below) |
+| **Methods part**, **Discussion part** | | | See [Methods and discussion parts](#methods-and-discussion-parts) |
+
+Press a button or its shortcut a second time to remove the formatting again. With nothing
+selected, bold, italic, superscript and subscript apply to the word at the cursor, as in
+Word; between words, they apply to the text you type next. Each button writes Markdown, a
+light formatting syntax, into the text; the table at the end of this section shows what it
+writes, and you can also type it yourself.
+
+While the cursor is in the text box, ⇧⌘= (Ctrl+Shift+= on Windows) makes a superscript;
+elsewhere in the window it enlarges the page, like **View → Zoom In**.
+
+**Insert citation.** Click **Citation**, then search the document's bibliography by author,
+title, year or key. Tick one or several references and click **Insert citation** (or press
+**Enter**). They go in at the cursor as one citation, `[@smith2020; @lee2021]`. With the cursor
+inside a citation or right next to one, the new references join it:
+`[@smith2020]` becomes `[@smith2020; @lee2021]`.
+
+**Insert reference.** Click **Reference** to pick figures and tables. Each one shows its
+current number in this document and its module. One goes in as `@fig:growth`, several as
+`[@fig:growth; @fig:rates]`.
+
+**Type @** for the same lists as you write: a list pops up with every figure, table and
+citation key, showing each figure's *current* number in this document. Keep typing to filter;
+press **Enter** to insert. A citation goes in with its brackets, `[@smith2020]`, or as
+`@smith2020` inside brackets you have opened. For an author–date sentence such as "Smith et al.
+(2020) showed…", delete the brackets: `@smith2020 showed…`.
+
+**Find and replace.** Click **Find** (⌘F, or Ctrl+F on Windows). A panel opens above the text:
+type a word and every match is highlighted; **Enter** goes to the next one. Fill in **Replace
+with**, then click **Replace** or **Replace all**. **Match case**, **Whole words** and **Regular
+expression** narrow the search. **Esc** closes the panel.
+
+**Word count.** Below the text box you see the number of words in the module and in the current
+selection. The Outline shows the document's counts under its header, split as journals count
+words: the main text, the abstract, the Methods, the figure and table legends
+and the supplement each on their own, with the reference list left out. Each section card shows
+the words in that section. Words are counted as Word counts them, with two choices of our own:
+each citation key and each figure or table reference counts as one word (`[@a; @b]` is two
+words), and so does each formula.
+
+**Saving.** As in Word with OneDrive, the editor saves as you type: a few seconds after you
+stop typing, at least every 30 seconds while you keep on typing, and at once when you close the
+editor or switch to another window. The footer says **Saving…** and then **Saved**, and the
+preview shows the new text a moment later. If a save fails (the paper's folder is out of reach,
+or the disk is full), the footer gives the reason and a **Try again** button, and your text
+stays in the editor until a save succeeds. **⌘S** (**Ctrl+S** on Windows and Linux) and the
+**Save** button save at once. **Esc** and **Close** save and close the editor.
+
+To save only when you choose, turn off **Save as I type** in the editor's footer. The app
+remembers the switch, and it applies to every module. With it off, **⌘S** or **Save** saves,
+and closing the editor asks first if there are unsaved changes.
+
+The Markdown behind the buttons, for reference:
 
 | To get | Type |
 |---|---|
@@ -260,31 +444,101 @@ The text box uses Markdown, a light formatting syntax:
 | A citation | `[@smith2020]`; several: `[@smith2020; @lee2021]`; with a page: `[@smith2020, p. 33]` |
 | "Smith et al. (2020) showed…" (author–date styles) | `@smith2020 showed…` |
 
-Type **@** and a list pops up with every figure, table and citation key, showing each
-figure's *current* number in this document. Keep typing to filter; press **Enter** to
-insert.
-
-Save with **Ctrl+S** (**⌘S** on a Mac) or the **Save** button. **Esc** closes the editor
-(it asks first if there are unsaved changes).
-
 ### Add figures
 
 1. In the editor, under **Figures**, click **+ Add figure**.
-2. Click the empty thumbnail and choose the image file (PNG or JPG work everywhere; avoid
-   PDF images, which Word cannot show). It is copied into the module's folder.
+2. Click the empty thumbnail and choose the figure file: PNG, JPG, SVG, PDF, Illustrator
+   (.ai) or TIFF. It is copied into the module's folder. You can also drag figure files from
+   the Finder or Explorer onto the **Figures** list: each file becomes a new figure.
 3. Check the **id**: it must start with `fig:` and is what you will type in the text, e.g.
    `fig:growth`. Pick something meaningful; it never appears in the paper.
 4. Write the **caption** *without* a number. "Fig. 1 |" is added for you. Bold panel
    letters work: `**a**, Growth curves. **b**, Doubling times.`
 5. Optional: a **width** such as `80%`, and the **Supplementary** box for figures that
    belong to this result but should appear in the supplement (as "Supplementary Fig. S1").
-6. Click **Save**.
+6. The figure is saved once it has a valid id and an image file: with **Save as I type**
+   on, a few seconds after your last change; otherwise when you click **Save**. Until then, its
+   highlighted fields say what it still needs, and the rest of the module saves as usual.
 
 The badge next to the id shows the figure's number in the current document.
 
 > Tip: if your figures come out of a script (R, Python, MATLAB), save them straight into the
 > module's folder under the same file name each time. The preview and exports always use
 > the latest file.
+
+### Figures from Illustrator and Prism
+
+Add the files that Illustrator and Prism save, unchanged. Each output gets a form it can show:
+
+| Your figure file | Preview, Word, web page and PDF | PDF made by a LaTeX engine |
+|---|---|---|
+| PDF (from Illustrator or Prism) | a sharp PNG drawn from the PDF | the PDF itself |
+| Illustrator file (.ai) | a PNG of its first artboard | a PDF of that artboard |
+| TIFF (from Prism) | a PNG with the same pixels and resolution | a PNG |
+| PNG, JPG or SVG | the file itself | the file itself |
+
+Word and the web page get PNGs at 300 dpi, which Word places at the figure's real size; the
+preview gets a lighter PNG, about 2000 pixels wide. The Markdown export keeps your files.
+The app makes each PNG once and keeps it in this computer's cache folder, outside the paper
+folder, so your sync service leaves the copies alone. Save a new version of a figure and the
+preview shows the new version.
+
+- **Graphs and drawings: export a PDF.** A PDF keeps lines and text sharp at every size. In
+  Illustrator choose *File → Save a Copy…* with the format *Adobe PDF*; in Prism choose
+  *File → Export…* with the format *PDF*.
+- **Illustrator files: tick "Create PDF Compatible File"** in the Illustrator Options dialog
+  when you save (Illustrator ticks it by default). The app reads that PDF content. For an .ai
+  file saved without it, the Problems panel asks you to re-save it with the box ticked, or to
+  export a PDF.
+- **Several artboards or pages:** a figure shows page 1 of its file. For another page, add
+  `page:` to the figure in the module file, e.g. `page: 2` for the second artboard
+  ([file format](format.md#modules)). Saving the figure in the editor keeps that line.
+- **TIFF images** keep the resolution Prism gave them, up to 300 dpi in Word and the web
+  page. The app converts images of up to 64 million pixels; export larger ones at a lower
+  resolution.
+- **EPS files** show in LaTeX PDFs only. For the preview, Word and the web page, export a
+  PDF from Illustrator or Prism in place of the EPS file.
+
+### Edit a figure in Illustrator or Prism
+
+Name the files behind each figure, and the desktop app opens them from the editor; each new
+export of the figure then shows in the editor and the preview by itself.
+
+1. Under the figure, **Source file** names the file you edit: the Illustrator file (.ai) or
+   the Prism project (.pzfx or .prism) behind the figure. Click **Choose…** to copy it into the
+   module's folder, or type the name of a file already there.
+2. **Data files** lists the figure's data: CSV files, Excel workbooks or Prism projects. Click
+   **Add…** to copy them into the module's folder. The × next to a name takes the file off the
+   list and leaves the file in the folder.
+3. Click **Save**. The module file lists them as the figure's `source:` and `data:`
+   ([file format](format.md#modules)).
+
+In the desktop app, each figure has these buttons:
+
+| Button | What it does |
+|---|---|
+| **Open** | Opens the figure file in the app your computer uses for its type. On a Mac, a PDF opens in Preview. |
+| **Edit source** | Opens the source file: an .ai file in Illustrator, a .pzfx or .prism file in Prism. It shows once the figure has a source file. |
+| **Show in Finder** (Mac) or **Show in Explorer** (Windows) | Shows the figure file in its folder. |
+
+To change a figure:
+
+1. Click **Edit source**, and edit the figure in Illustrator or Prism.
+2. Export it again into the module's folder, under the figure file's name: in Illustrator,
+   *File → Save a Copy…* with the format *Adobe PDF*; in Prism, *File → Export…*.
+3. Within a moment, the thumbnail in the editor and the preview show the new version, also in
+   a folder that OneDrive or Dropbox syncs.
+
+To replace a figure's file with another one, drag the new file from the Finder or Explorer
+onto the figure's thumbnail. The thumbnail is outlined while the file is over it, and a file
+with the figure file's name takes that file's place. Figures take PNG, JPG, SVG, PDF,
+Illustrator, EPS and TIFF files.
+
+The Problems panel names a source or data file that the module's folder lacks, so a co-author
+who received the paper knows which file to request.
+
+> Tip: to edit a PDF figure in Illustrator on a Mac, set the figure's source file to the .ai
+> file and click **Edit source**: **Open** shows the PDF in Preview, as the Mac does for PDFs.
 
 ### Add tables
 
@@ -321,7 +575,7 @@ not collect simply stays inside the module text.
 **Status** (draft / review / final) appears as a coloured label on the card; use it to see
 at a glance what still needs work. **Tags** make the Library search more useful.
 
-## 6. Arrange the paper
+## 6. Arrange the paper<a id="arrange-the-paper"></a>
 
 All of this happens in the **Outline** and is saved to the document file as soon as you let
 go.
@@ -372,7 +626,7 @@ and *discussion* (in Discussion). To add one, open a section's **▾** menu and 
 can be dragged like cards: put the collector first in Methods and a "Statistics" module
 after it, for example.
 
-## 7. Check your work
+## 7. Check your work<a id="check-your-work"></a>
 
 ### Live numbers
 
@@ -382,7 +636,8 @@ flashes when its number changes, so you can see the effect of a move immediately
 ### Preview
 
 - The preview re-renders within about a second of each change; the dot at the top turns
-  green ("Up to date") when it is done.
+  green ("Up to date") when it is done. While you write in the module editor, it follows the
+  text a few seconds after you stop typing, and it stays at the place you were reading.
 - **Click a card** and the preview scrolls to that module and highlights it.
 - **Click text in the preview** and the matching card is selected in the outline.
 - Click a "Fig. 2" or a reference number in the preview to jump to it.
@@ -400,6 +655,10 @@ module concerned.
 | *Citation key "…" is not in the bibliography* | Typo, or the reference is not yet in your .bib file | Add it in Zotero (with *Keep updated*), or fix the key |
 | *fig:x is never referenced in the text* | Journals require every figure to be cited | Add a reference, or remove the figure |
 | *Figure file "…" not found* | The image is missing from the module folder | Upload it again in the editor |
+| *Figure file "….ai" for fig:x: Re-save this .ai file with "Create PDF Compatible File" ticked, or export a PDF* | Illustrator saved the file without its PDF content | Re-save it in Illustrator with the box ticked, or export a PDF |
+| *Figure file "….eps" for fig:x: Export this figure from Illustrator or Prism as a PDF…* | EPS files show in LaTeX PDFs only | Export a PDF and choose it for the figure |
+| *Figure file "…" for fig:x has 2 pages; set page: to a number from 1 to 2* | The figure's `page:` names a page past the end of its file | Correct the page number in the module file |
+| *Source file "…" for fig:x: add this file to the module's folder…* (or *Data file*) | The figure's `source:` or `data:` names a file that the module's folder lacks | Choose the file again under the figure in the editor, or correct its name |
 | *No included module has a "methods" part to collect* | A collector has nothing to gather yet | Informational; add methods parts or remove the collector |
 
 ### References tab
@@ -408,7 +667,7 @@ In the Library, the **References** tab lists your bibliography in the order it i
 the current document, with its number. Uncited entries show "–", and keys cited but missing
 from the .bib file are shown in red. The copy icon puts `[@key]` on your clipboard.
 
-## 8. Format for a journal
+## 8. Format for a journal<a id="format-for-a-journal"></a>
 
 Click **⚙** (Document settings). Settings belong to the *document*, so your article and
 your thesis chapter can look different. (The title, authors and abstract are edited in the
@@ -423,22 +682,32 @@ your thesis chapter can look different. (The title, authors and abstract are edi
 | **Number sections** | 1, 1.1, 1.2… (common in theses) |
 | **References / Supplement heading** | e.g. "Literature cited", "Supporting Information" |
 | **PDF paper size** | A4 or US Letter |
-| **Word template** | A `.docx` whose styles (fonts, spacing, heading styles) Word output should use |
+| **Word layout** | *Standard* (pandoc's plain layout), *Manuscript for review* (double-spaced, line numbers, page numbers), or **Journal template…** for your journal's own `.docx` or `.dotx` file |
+| **Figures in Word** | *Embedded* (each figure with its legend), or *Legends only* for journals that take the figures as separate files (see [Send figures to a journal](#send-figures-to-a-journal)) |
 
-### Make a Word template with your journal's fonts
+### Choose the layout of the Word file
 
-```bash
-cd ~/papers/my-paper
-mkdir templates
-pandoc -o templates/journal.docx --print-default-data-file reference.docx
-```
+Most co-authors and supervisors read the Word export, so its layout matters. Choose it in ⚙ →
+**Word layout**:
 
-Open `templates/journal.docx` in Word, change the **styles** (Home → Styles → right-click
-*Normal*, *Heading 1*, *Title*, *Image Caption*, *Table Caption*… → *Modify*), save it, and
-enter `templates/journal.docx` as the Word template in ⚙. Change styles, not the
-document's text: only the styles are used.
+- **Standard** keeps pandoc's plain, single-spaced layout.
+- **Manuscript for review** gives the layout journals and supervisors expect for review:
+  double-spaced text, line numbers that run through the whole document, page numbers in the
+  footer and 2.5 cm (1 in) margins. Reviewers can then point to "line 112" in their comments.
+- **Journal template…** uses your journal's Word template, from its author guidelines. Click
+  **Choose a .docx or .dotx file…** and pick the file: Modular Papers copies it into the paper's
+  `templates/` folder and shows its name, with **Replace** for a newer version.
 
-## 9. Several versions of one paper
+Click **Save settings**, and the next Word export has the new layout.
+
+pandoc takes a template's styles (fonts, spacing, headings), margins, header and footer, and
+skips its sample text. To give a template your own fonts, open it in Word, change the
+**styles** (Home → Styles → right-click *Normal*, *Heading 1*, *Title*, *Image Caption*,
+*Table Caption*… → *Modify*) and save it; change the styles rather than the text. A Word
+export of your paper also makes a good starting point: restyle it this way and save it as a
+Word template (`.dotx`).
+
+## 9. Several versions of one paper<a id="several-versions"></a>
 
 Click **+** next to the document menu:
 
@@ -454,7 +723,7 @@ typo in a result and every document that uses it is fixed. Typical uses:
 - a *thesis chapter* (numbered sections, APA) next to the *article*;
 - a *grant progress report* reusing selected results.
 
-## 10. Export PDF and Word
+## 10. Export PDF and Word<a id="export"></a>
 
 Click **Export ▾** and choose:
 
@@ -468,7 +737,70 @@ Click **Export ▾** and choose:
 The file downloads through your browser, and a copy is also saved in the project's `build/`
 folder. The `build/` folder can be deleted at any time.
 
-## 11. Recipes for common revisions
+The Word file follows the document's **Word layout** in ⚙: *Manuscript for review* adds double
+spacing, line numbers and page numbers for co-authors and reviewers, and a journal template
+gives the journal's own styles (see [Choose the layout of the Word file](#choose-the-layout-of-the-word-file)).
+
+### Send figures to a journal
+
+Journals ask for each figure as a file of its own, named "Figure 1", "Figure 2"…, with the
+figure legends as text and the data behind each figure. Modular Papers makes these files in
+one step. Click **Export ▾ → Figures for submission…** (in the desktop app, also **File →
+Export → Figures for Submission…**) and choose:
+
+| Choice | Options |
+|---|---|
+| **File format** | *TIFF*: RGB with LZW compression, as most journals require. *PDF*: one page per figure; PDF, Illustrator and SVG figures stay as vectors, sharp at every size. *PNG*: lossless images |
+| **Resolution** | *300 dpi* for photos and graphs; *600 dpi* for line art, or when the journal's guidelines name 600 dpi |
+| **File names** | *As the document's labels read*: "Figure 1.tif", "Supplementary Figure S1.tif", or "Fig. 1.tif" with the label "Fig.". *Short*: "Fig1.tif", "FigS1.tif" |
+| **Figure legends** | "Figure legends.docx" and "Figure legends.txt" |
+| **Source data** | the files each figure lists under `data:` (see below) |
+| **Tables** | each table as a Word file, "Table 1.docx" |
+
+Click **Download .zip**: the browser saves `journal-figures.zip` (named after the document), and
+the desktop app opens its Save dialog. The dialog shows the first file names before you
+download, and opens with your last choices the next time.
+
+- **Order and names.** The files follow the document's numbering: the main-text figures in
+  the order the text first cites them, then the supplementary figures. Move a result and
+  export again, and the files get their new numbers. Each figure is one file, with all its
+  panels.
+- **Resolution.** PDF, Illustrator and SVG figures are drawn at the resolution you choose. A
+  PNG, JPEG or TIFF image keeps its pixels: an image saved at a higher resolution is reduced to
+  your choice, and an image saved without a resolution gets your choice as its resolution. For
+  an image with fewer pixels than the resolution needs, a message after the download names the
+  figure: export it again from Prism, R or Python at a higher resolution.
+- **Legends.** Each figure's label and caption, in the order of the figures, with citations
+  numbered as in the paper ("as shown before¹²"). Paste the text version into a submission
+  form, or upload the Word file.
+- **Source data.** Many journals ask for the numbers behind each graph. List a figure's data
+  files under `data:` in its module file, and put the files in the module's folder:
+
+  ```yaml
+  figures:
+    - id: fig:growth
+      file: growth.pdf
+      caption: Growth under normoxia and hypoxia.
+      data: growth.xlsx              # or several: [growth.xlsx, raw-counts.csv]
+  ```
+
+  They come as "Source Data Figure 1.xlsx", or "Source Data Figure 1 (1).xlsx" and "Source Data
+  Figure 1 (2).csv" for several files, named after the figure. The Problems panel names each data
+  file missing from the module's folder.
+- **Figures the zip leaves out** are named in a message after the download, with what to
+  change: an EPS or GIF file, for example, goes in as a PDF, TIFF or PNG export of the figure.
+
+#### A Word file with legends only
+
+Journals that take the figures as separate files usually want the manuscript with the legends
+alone, often after the references. In ⚙ → **Figures in Word**, choose **Legends only**: the
+Word export then keeps each figure's label and legend in its place, without the picture. With
+**Figures & tables** set to *End of document*, the legends follow the references under the
+heading "Figure legends". The PDF and the web page keep their figures. A co-author's edit to a
+legend in such a Word file comes back as a change to the figure's caption (see
+[Co-authors who use Word](#co-authors-who-use-word-import-their-edits)).
+
+## 11. Recipes for common revisions<a id="recipes"></a>
 
 **New data arrives that becomes the second result.**
 Library → **+ New** → Result. Write it, add its figure and methods part, save. Drag it into
@@ -500,13 +832,15 @@ style, figure label, caption style and placement. Both versions stay available.
 In a copy of the document, click × on that card. The Problems bar lists any sentences
 elsewhere that still refer to its figures ("Fig. ??"), so nothing dangling slips through.
 
-## 12. Working with co-authors
+## 12. Working with co-authors<a id="co-authors"></a>
 
 - **Files are the source of truth.** Everything is saved as plain text in your project
   folder. You can also edit modules in any text editor (VS Code, Obsidian, TextEdit,
   Notepad); the app notices changes within a second and updates. If a module you have open
-  in the app's editor changes on disk, it reloads by itself; if you also have unsaved edits
-  there, they are combined with the other version when you save.
+  in the app's editor changes on disk, the editor shows the new version by itself, and what
+  you type meanwhile stays. If the change arrives while you have edits waiting for a save, a
+  banner offers **Reload from disk** or **Keep my edits**; kept edits are combined with the
+  other version at the next save.
 - **Use Git (or a synced folder) to share the project.** With Git, every co-author clones the
   project folder, works in the app, and commits and pushes. Because modules are small
   separate files, two people editing different results rarely conflict, and
@@ -538,13 +872,18 @@ Modular Papers notices it straight away:
 
 The automatic part works best on a computer that had the paper open before the conflict: the
 app keeps a short history of the paper's files on each computer (outside the shared folder) to
-know what both versions started from. Without it, every difference is offered as a choice.
+know what both versions started from. Your saves within five minutes of each other count as
+one version in that history, so hours of saving as you type keep it short, and it keeps the
+version both computers last had. Without it, every difference is offered as a choice.
 
-**The app itself never overwrites a co-author's change.** If a module you're editing was changed
+**The app keeps a co-author's change when you save.** If a module you're editing was changed
 on another computer meanwhile, saving combines your edits with theirs and asks only about the
-places you both changed. If a co-author rearranged the outline at the moment you did, your
-change is merged into theirs, or, when you both changed the same part, their version is shown
-and the app asks you to make your change again.
+places you both changed. With **Save as I type** on, this combining happens at each save: a
+co-author's change to another sentence appears in your editor a few seconds later, and your
+cursor and newest typing stay in place. Where you both changed the same words, the editor shows
+both versions, and saving resumes once you choose. If a co-author rearranged the outline at the
+moment you did, your change is merged into theirs, or, when you both changed the same part,
+their version is shown and the app asks you to make your change again.
 
 ### Co-authors who use Word: import their edits
 
@@ -607,7 +946,7 @@ version your co-author read, some of your own edits show up as changes:
 
 Reject those, and accept the rest as usual.
 
-## 13. Settings that live only in the files
+## 13. Settings that live only in the files<a id="settings-in-the-files"></a>
 
 Some options have no button yet; set them by editing the document's YAML file in
 `documents/` with any text editor (the app reloads automatically). The full list is in
@@ -632,7 +971,7 @@ pdf:
 To **delete a module permanently**, delete its file (or folder) in `modules/`. To **rename
 a module's id**, change `id:` in its file and in the documents that list it.
 
-## 14. Troubleshooting
+## 14. Troubleshooting<a id="troubleshooting"></a>
 
 | Symptom | Fix |
 |---|---|
@@ -644,10 +983,11 @@ a module's id**, change `id:` in its file and in the documents that list it.
 | Text appears in the wrong place after editing a module file by hand | A `:::` line opening or closing a part is probably missing; the Problems bar names the module |
 | Preview shows an error box | Read the message (it is pandoc's); usually invalid Markdown or an unreadable image |
 
-## 15. Cheat sheet
+## 15. Cheat sheet<a id="cheat-sheet"></a>
 
 ```text
-START          App: New paper / Open paper… / Try the demo paper
+START          App: New paper (Journal article or Thesis chapter) / Open paper… / Import Word manuscript…
+               Try the demo paper · ? or Help: user guide, Coming from Word, the tour again
 
 IN THE TEXT    @fig:id        Fig. 2          @fig:id/b             Fig. 2b
                [@fig:a; @fig:b]  Figs. 1 and 2    @tbl:id          Table 1
@@ -658,17 +998,25 @@ OUTLINE        drag cards (or Space + arrows)     × removes from this document
                H = module titles as subheadings    ▾ = rename, add collector, remove
                drop into "Supplementary information" for S-numbered figures
 
-EDITOR         double-click a card · type @ for suggestions · Ctrl/⌘+S saves · Esc closes
+EDITOR         double-click a card · toolbar: B I x² x₂ H, list, Citation, Reference, Find
+               ⌘B ⌘I ⇧⌘= ⌘= (Ctrl on Windows) · ⌘F finds · type @ for suggestions
+               saves as you type ("Save as I type" in the footer) · Ctrl/⌘+S saves at once
+               Esc saves and closes · word counts below the text and in the Outline
+
+FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (adds a figure)
+               Source file (.ai, .pzfx) and Data files · desktop app: Open, Edit source, Show in Finder
 
 TITLE PAGE     first card of the outline: title, subtitle, authors and affiliations, date, abstract
                authors are shared by all documents unless "Use a different author list" is ticked
 
-DOCUMENT       ⚙ citation style, labels, figure placement, Word template
+DOCUMENT       ⚙ citation style, labels, figure placement, Word layout or journal template
                + new document (empty or a copy) · Export ▾ PDF / Word / HTML / Markdown
+               Export ▾ Figures for submission… → one TIFF or PDF per figure, legends, source data
 
 WORD REVIEW    Export ▾ Word → co-author edits it → Export ▾ Import Word review…
                Review tab: Accept / Reject / Accept all · comments: Done · Undo
 
-SHARED FOLDER  red banner "two versions after syncing" → Resolve… → choose where both
+SHARED FOLDER  a co-author's change to an open module joins your text at the next save
+               red banner "two versions after syncing" → Resolve… → choose where both
                changed → Save merged version (both versions kept in .modpaper/conflicts)
 ```
