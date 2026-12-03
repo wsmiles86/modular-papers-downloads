@@ -107,18 +107,14 @@ Apple silicon; **Processor** means Intel.
 **On a Mac**
 
 1. Open the downloaded `.dmg` and drag **Modular Papers** onto the **Applications** folder.
-2. Open **Modular Papers** from Applications. The app is not yet signed with an Apple
-   certificate, so macOS says it cannot verify it. Click **Done** (not "Move to Trash").
-3. Open **System Settings → Privacy & Security**, scroll down to the message about
-   Modular Papers, and click **Open Anyway**. Confirm with your password.
-   You only need to do this once.
-4. If macOS instead says the app "is damaged", open **Terminal** and run
-   `xattr -cr "/Applications/Modular Papers.app"`, then open the app again.
+2. Open **Modular Papers** from Applications. macOS asks whether to open an app downloaded
+   from the internet: click **Open**. The app is signed and notarized by Apple, so macOS asks
+   this once.
 
 **On Windows**
 
-1. Run the downloaded `.exe`. If Windows shows "Windows protected your PC", click
-   **More info**, then **Run anyway**. (The app is not yet signed; this appears once.)
+1. Run the downloaded `.exe`. The Windows app is not yet signed, so Windows may show
+   "Windows protected your PC": click **More info**, then **Run anyway**. This appears once.
 2. Follow the installer. It installs for your user account only, without administrator
    rights, and adds a desktop shortcut.
 
@@ -1079,8 +1075,8 @@ a module's id**, change `id:` in its file and in the documents that list it.
 
 | Symptom | Fix |
 |---|---|
-| macOS: "Apple could not verify 'Modular Papers' is free of malware" | Expected for the unsigned app: click **Done**, then System Settings → Privacy & Security → **Open Anyway** (see [Install](#download-the-app-mac-and-windows)) |
-| macOS: "'Modular Papers' is damaged and can't be opened" | Run `xattr -cr "/Applications/Modular Papers.app"` in Terminal, then open it again |
+| macOS: "'Modular Papers' is an app downloaded from the Internet. Are you sure you want to open it?" | Click **Open**. macOS asks this once for each app from the internet |
+| macOS: "Apple could not verify 'Modular Papers' is free of malware", or "'Modular Papers' is damaged" | These messages come from versions before 1.0.0-beta.7, which were not signed: install the latest version from the [Releases page](https://github.com/wsmiles86/modular-papers-downloads/releases/latest) |
 | Windows: "Windows protected your PC" | Click **More info → Run anyway** (once) |
 | A citation prints as the key, e.g. "(smith2020?)" | The key is not in this document's .bib file (or the file is missing); check the Problems bar and the References tab |
 | A figure prints as "Fig. ??" | See the Problems bar: the figure's module is missing from this document, or the id is misspelled |

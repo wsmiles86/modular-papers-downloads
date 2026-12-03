@@ -19,11 +19,10 @@ software to install.
 - **Mac with Apple silicon** (M1 or newer): `Modular-Papers-…-mac-arm64.dmg`. **Intel Mac**:
   `Modular-Papers-…-mac-x64.dmg`. Not sure which? Apple menu → About This Mac: "Chip" means
   Apple silicon, "Processor" means Intel.
-  Open the `.dmg` and drag **Modular Papers** into Applications. The app is not yet signed, so
-  the first time you open it macOS asks for confirmation: open it once, then go to System
-  Settings → Privacy & Security and click **Open Anyway**.
-- **Windows 10/11:** `Modular-Papers-…-win-x64.exe`. If Windows shows "Windows protected your
-  PC", click **More info → Run anyway**. It installs for your user account only (no
+  Open the `.dmg` and drag **Modular Papers** into Applications. The app is signed and
+  notarized by Apple, so macOS asks once whether to open it: click **Open**.
+- **Windows 10/11:** `Modular-Papers-…-win-x64.exe`. The Windows app is not yet signed: if
+  Windows shows "Windows protected your PC", click **More info → Run anyway**. It installs for your user account only (no
   administrator rights).
 
 The app opens on a start window: **New paper**, **Open paper…**, your recent papers, and
