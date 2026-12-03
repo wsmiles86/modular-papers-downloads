@@ -80,6 +80,10 @@ puts together. Each Word habit has its place here:
 
 More in [Figures from Illustrator and Prism](#figures-from-illustrator-and-prism).
 
+**Figures of several panels.** **New figure from panels** arranges Prism graphs and micrographs
+on one page inside the app, with letters that follow the panels and the text's references (see
+[Arrange a figure from panels](#arrange-a-figure-from-panels)).
+
 ## 2. Install (once)<a id="install"></a>
 
 Modular Papers runs **on your own computer**. Your papers are ordinary folders that never
@@ -539,6 +543,89 @@ who received the paper knows which file to request.
 
 > Tip: to edit a PDF figure in Illustrator on a Mac, set the figure's source file to the .ai
 > file and click **Edit source**: **Open** shows the PDF in Preview, as the Mac does for PDFs.
+
+### Arrange a figure from panels
+
+The figure composer puts a figure of several panels together inside the app, the job
+Illustrator does today: Prism graphs, micrographs and blots on one page at the journal's
+width, with panel letters, labels, arrows and scale bars. Each panel stays linked to its file,
+so a new export from Prism shows in the figure by itself.
+
+1. In the module editor, under **Figures**, click **New figure from panels**. The composer
+   opens with an empty page.
+2. Choose the page width at the top: **Nature** 89, 120 or 183 mm, **PLOS** 132 or 190 mm,
+   or a width of your own. The page grows with the panels unless you set a height.
+3. Drag panel files from the Finder or Explorer onto the panel list, or click **Add panel**:
+   PDF and Illustrator files from Prism and Illustrator, TIFFs from Fiji or a microscope, and
+   PNG or JPEG images. Each file is copied into the module's folder.
+4. Drag each panel into place, and drag a corner to resize it (hold Shift to change its
+   shape). Panels snap to a 1 mm grid and to each other's edges. The arrow keys move a
+   selected panel by 0.5 mm, or by 5 mm with Shift. **Align** lines up the selected panels,
+   and **Grid** sets them out in columns.
+5. Write each panel's legend line in the panel list. The figure's legend is the caption
+   followed by the panel lines in letter order: "**a**, Growth curves. **b**, Doubling
+   times." for Nature, "(A) Growth curves. (B) Doubling times." for PLOS.
+6. Click **Done**. The figure saves with the module, and the preview shows it.
+
+**Panel letters** run in reading order: rows from top to bottom, then left to right. Move a
+panel and the letters follow. The **Panel letters** setting in **⚙** picks bold a, b, c
+(Nature) or A, B, C (PLOS, eLife, Cell, Science). A new panel with a dark corner, such as a
+fluorescence micrograph, gets a white letter; a panel's own settings change the colour, or
+leave a colour key without a letter.
+
+**Panels by name.** Each panel has a short name, taken from its file name, such as
+`growth-curves`. **Insert reference** lists the panels with their current letters ("Fig. 2b —
+growth-curves") and writes `@fig:growth/growth-curves`, which prints "Fig. 2b". When the panel
+moves to the place of panel c, every reference to it reads "Fig. 2c". References written with
+letters, such as `@fig:growth/b`, keep working; the composer counts them and offers **Use panel
+names**, which rewrites them as names so they follow the panels too.
+
+**Letters in the order of the text.** Journals ask for panels lettered in the order the text
+first mentions them. When the text mentions panel c before panel b, the Problems panel says
+so, and **Match the text order** in the composer swaps the panels' places: the letters then
+run in the order of the text, and each reference keeps naming its panel. Labels and arrows
+keep their places on the page, so check them after the swap.
+
+**Labels, arrows and scale bars**
+
+- **Text** places a label. Type `**bold**`, `*italic*`, `^superscript^` and `~subscript~`, as
+  in `1% O~2~`, and turn a label by 90° for an axis title.
+- **Arrow** and **Line** draw from the point you press to the point you release.
+- **Scale bar** adds a bar to the selected micrograph. The app reads the pixel size from
+  TIFFs saved by Fiji or ImageJ and from OME-TIFFs; for other images, type the micrometres
+  per pixel. Choose a length, such as 20 µm, and the bar takes its size from the image's
+  printed width. On a dark image the bar and its length come in white.
+
+**Resolution and scale.** The panel list shows each image's resolution at its printed size;
+journals ask for 300 dpi or more for photographs. For a PDF panel it shows the scale, such as
+"shown at 64%": the graph's text then prints at 64% of the size Prism gave it, so an 8 pt axis
+label prints at about 5 pt. **Trim white edges** removes the margin Prism leaves around a
+graph.
+
+**What the exports get.** The figure becomes one PDF: Prism and Illustrator panels stay sharp
+vector drawings, and letters and labels use Arial (or Liberation Sans, with the same letter
+widths, on a computer without Arial). Word, the web page, the PDF and **Export ▾ → Figures for
+submission** all take their copy from that PDF. **Exact preview** in the composer shows the
+figure as the exports draw it.
+
+**Finish in Illustrator.** For artwork beyond panels, labels and arrows, click **Finish in
+Illustrator** in the desktop app. The app saves the figure as `growth-composed.pdf` in the
+module's folder, opens it in Illustrator, and uses that file for the figure from then on:
+save in Illustrator, and the preview shows your changes. The layout stays in the module, and
+**Back to the layout** in the composer uses the panels again, leaving the Illustrator file in
+the folder. On Windows, the app shows the saved PDF in Explorer; open it in Illustrator with
+*File → Open*.
+
+| In Illustrator | In the composer |
+|---|---|
+| An artboard at the journal's width | The page, with Nature and PLOS widths ready to choose |
+| *File → Place* | **Add panel**, or a file dropped on the panel list |
+| Linked files | Every panel: a new export from Prism shows in the figure by itself |
+| The Align panel | **Align** and **Grid** |
+| The Type tool | **Text**, with superscript and subscript |
+| The Line Segment tool with an arrowhead | **Arrow** and **Line** |
+| Panel letters typed one by one | Letters in reading order, updated as panels move, and printed in the text's references |
+| *File → Save a Copy…* as PDF | Each export draws the figure afresh |
 
 ### Add tables
 
@@ -1005,6 +1092,8 @@ EDITOR         double-click a card · toolbar: B I x² x₂ H, list, Citation, R
 
 FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (adds a figure)
                Source file (.ai, .pzfx) and Data files · desktop app: Open, Edit source, Show in Finder
+               New figure from panels: drop panel files, drag them into place, letters in reading order
+               @fig:id/name prints the panel's letter · Match the text order · Finish in Illustrator
 
 TITLE PAGE     first card of the outline: title, subtitle, authors and affiliations, date, abstract
                authors are shared by all documents unless "Use a different author list" is ticked

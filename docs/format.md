@@ -61,6 +61,33 @@ figures:
     file: model.ai             # PNG, JPG, SVG, PDF, Illustrator (.ai) or TIFF
     page: 2                    # optional: the page or artboard of a PDF or .ai file (default 1)
     caption: The proposed model.
+  - id: fig:panels
+    caption: Growth under hypoxia.  # the legend's opening; panel lines follow it
+    layout:                    # in place of file: panels arranged by the figure composer
+      width: 183               # page width in mm (Nature 89 / 120 / 183, PLOS 132 / 190)
+      height: 120              # optional: page height in mm (default: just tall enough)
+      letters: { size: 8, offset: [0, 0] }  # optional: letter size in pt; place from each panel's top left in mm
+      panels:
+        - name: growth-curves  # used in the text: @fig:panels/growth-curves prints "Fig. 1a"
+          file: growth.pdf     # in this folder: PDF, .ai, TIFF, PNG, JPEG or SVG
+          page: 1              # optional: page or artboard
+          at: [0, 0, 88, 60]   # x, y, width, height in mm from the page's top left
+          crop: [0.02, 0, 0.98, 0.95]  # optional: left, top, right, bottom as fractions
+          legend: Growth curves at 21% and 1% oxygen.  # the panel's legend line
+        - name: micrographs
+          file: cells.tif
+          at: [92, 0, 88, 60]
+          letterColour: white  # optional: black (default) or white for a dark image
+        - name: key
+          file: key.png
+          at: [0, 62, 30, 10]
+          letter: false        # optional: a panel with no letter
+      labels:                  # optional: text, with **bold**, *italic*, ^sup^ and ~sub~
+        - { text: "1% O~2~", at: [10, 4], size: 7, align: left, rotate: 0, colour: black }
+      arrows:                  # optional: arrows, or lines with head: none
+        - { from: [40, 30], to: [48, 22], width: 0.75, head: end, colour: white }
+      scalebars:               # optional: on TIFF, PNG and JPEG panels
+        - { panel: micrographs, length: 20, unit: µm, umPerPx: 0.32, label: true, colour: white }
 tables:
   - id: tbl:rates              # must start with tbl:
     file: rates.csv            # .csv (comma or semicolon), .tsv (tab), first row = header;
@@ -108,6 +135,34 @@ for the journal, named after the figure as the document numbers it: "Source Data
 or "Source Data Fig. 1 (1).xlsx", "Source Data Fig. 1 (2).csv" for several files. The Problems
 list names each `source:` or `data:` file missing from the module's folder.
 
+### Figures arranged from panels
+
+A figure's `layout:` takes the place of its `file:`: the panels, labels, arrows and scale bars
+that the figure composer arranges on a page. The editor writes it, and the keys above read as
+follows:
+
+- Positions and sizes are in millimetres from the page's top left corner; text sizes and line
+  widths are in points. A label's `at` is the left end of its baseline (its centre or right end
+  with `align: centre` or `right`), and `rotate` turns it anticlockwise in degrees.
+- Each panel's image fits inside its frame (`at`), keeping its shape, centred.
+- Letters run in reading order: rows from top to bottom, then left to right. The document's
+  `refStyle.panelLetters` sets their case.
+- A panel's `name` has two characters or more: letters, digits, `-` and `_`, starting with a
+  letter. A reference by name, `@fig:panels/growth-curves`, prints the panel's current letter.
+  A reference by letter, `@fig:panels/b`, names the panel that has the letter now, printed in
+  the document's case.
+- The legend is `caption` followed by each lettered panel's `legend`, in letter order:
+  "**a**, Growth curves." with lower-case letters, "(A) Growth curves." with upper case.
+- A scale bar's length comes from `umPerPx`, or else from the pixel size in a TIFF saved by
+  Fiji, ImageJ or as an OME-TIFF. Its default place is the image's bottom right corner; `at`
+  names the left end of the bar in millimetres.
+- Every output draws the layout as one PDF, kept in the cache folder named above: panels from
+  PDF and .ai files stay vector drawings, and text uses Arial (Liberation Sans on a computer
+  without Arial). Word, HTML and Chromium PDF exports get a 300 dpi PNG of it, LaTeX engines
+  the PDF, and *Figures for submission* a TIFF, PDF or PNG.
+- A figure with both `file:` and `layout:` was finished in Illustrator: the outputs show its
+  file, and its panel names still give the letters in references and the legend.
+
 ### Figure files for a journal
 
 Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf|png [--dpi 300]
@@ -137,6 +192,7 @@ Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf
 |---|---|---|
 | `@fig:growth` | Fig. 2 | Linked to the figure in HTML/PDF |
 | `@fig:growth/b` | Fig. 2b | Any panel label after `/` |
+| `@fig:panels/growth-curves` | Fig. 1a | A panel's name in a composed figure prints its current letter |
 | `[@fig:growth/b; @fig:growth/c]` | Fig. 2b,c | Panels of one figure are merged |
 | `[@fig:a; @fig:b]` | Figs. 1 and 2 | Plural is automatic |
 | `[@fig:a; @fig:b; @fig:c]` | Figs. 1–3 | Runs of 3+ become ranges |
@@ -186,6 +242,7 @@ refStyle:
   suppPrefix: S
   captionSeparator: '|'        # "Fig. 1 | Caption"; default "." gives "Figure 1. Caption"
   link: true                   # in-text references link to the float
+  panelLetters: lower          # composed figures: lower (a, b, c) | upper (A, B, C)
   # labels can also be given as { one: Abb., many: Abbn. }
 pdf:
   engine: chromium             # or xelatex / lualatex / tectonic / typst … if installed (a program name on the PATH, not a path)
@@ -309,4 +366,6 @@ the desktop app's settings folder, or else in the system cache folder (`~/.cache
 - a figure's `source:` file missing from the module's folder;
 - figure files to export again: EPS files (for every engine besides LaTeX), Illustrator files
   saved without PDF content and damaged files; and a `page:` past the last page of its file;
+- panel files missing from the module's folder, references to a panel a composed figure
+  lacks, and panels first mentioned out of letter order;
 - `collect` nodes with nothing to collect, unclosed parts, invalid YAML.
