@@ -336,7 +336,10 @@ Two folders support importing co-authors' edited copies of a Word export (see th
   the text each change applies to, so changes can be accepted later or in any order. `matchedBy`
   says how the copy was matched to its export: `id` or `text`, or, for a copy whose export record
   was gone and that was imported anyway, `earlier-export` (compared with the export named in
-  `comparedWith`) or `current-text` (compared with the paper's text at the import).
+  `comparedWith`) or `current-text` (compared with the paper's text at the import). A review with
+  `matchedBy: manuscript` holds the tracked changes and comments of the Word manuscript the paper
+  was imported from; it has no export, and the editor opens it with the paper until one of its
+  items is settled.
 
 ## Sync conflicts
 

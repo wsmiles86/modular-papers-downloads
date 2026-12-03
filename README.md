@@ -33,8 +33,8 @@ The app opens on a start window: **New paper**, **Open paper…**, your recent p
 
 - **[User guide](docs/user-guide.md)**: writing modules, arranging and exporting a paper,
   journal formatting, working with co-authors, troubleshooting.
-- **Video guide** (4½ minutes, captions on screen, no sound): in the app, choose
-  **Help → Video Guide**, or [download it](docs/video/modular-papers-video-guide.mp4) (MP4, 21 MB).
+- **Video guide** (9 minutes, captions on screen, no sound): in the app, choose
+  **Help → Video Guide**, or [download it](docs/video/modular-papers-video-guide.mp4) (MP4, 31 MB).
 
 ## What it does
 

@@ -3,8 +3,8 @@
 This guide takes you from installing Modular Papers to submitting a paper with it. It is
 written for researchers, not programmers: when a step needs the command line, the exact
 command is given. If you prefer to watch first, there is a
-4½-minute video guide (captions on screen, no sound): in the app, choose **Help → Video Guide**,
-or [download the video](https://github.com/wsmiles86/modular-papers-downloads/raw/main/docs/video/modular-papers-video-guide.mp4) (MP4, 21 MB).
+9-minute video guide (captions on screen, no sound): in the app, choose **Help → Video Guide**,
+or [download the video](https://github.com/wsmiles86/modular-papers-downloads/raw/main/docs/video/modular-papers-video-guide.mp4) (MP4, 31 MB).
 
 **Contents**
 
@@ -61,7 +61,7 @@ puts together. Each Word habit has its place here:
 | The Navigation pane | The **Outline**: drag a section or a result to a new place, and every figure, table and citation renumbers |
 | Styles (Heading, Bold, Caption …) | Markdown marks such as `**bold**` and `*italic*`, written by the editor's **toolbar** and Word's shortcuts (**⌘B**, **⌘I**; **Ctrl+B**, **Ctrl+I** on Windows). The journal's look comes with each export |
 | References from Zotero, EndNote or Mendeley | `[@key]` in the text, typed or chosen with **Insert citation**; Zotero keeps `references.bib` up to date (see [Bring in your bibliography](#bring-in-your-bibliography)) |
-| Track Changes and comments | **Export ▾ → Word** for your co-authors; their tracked changes and comments come back with **Import Word review…** (see [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)) |
+| Track Changes and comments | **Export ▾ → Word** for your co-authors; their tracked changes and comments come back with **Import Word review…** (see [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)). A manuscript you import keeps its tracked changes and comments in the Review tab (see [Start from a Word manuscript](#start-from-a-word-manuscript)) |
 | Insert Caption and Cross-reference | A figure added in the module editor, with its caption, cited as `@fig:growth`: figures are numbered in the order the text first cites them |
 | Save | The module editor saves as you type, as Word does in OneDrive; **⌘S** (**Ctrl+S** on Windows) saves at once. The Title page saves with its **Save** button, and the Outline saves each move as soon as you drop the card |
 | Save As… for a second version | A second **document** (**+** next to the document menu) built from the same modules, so a correction reaches every version |
@@ -221,6 +221,23 @@ saved as `IMPORT-SUMMARY.md` in the paper's folder.
 The citation style starts as APA 7 when Word showed citations as (Author, year), and as Nature
 otherwise; choose your journal's style under **⚙** (see [Format for a journal](#8-format-for-a-journal)).
 
+**Tracked changes and comments**
+
+A co-author's tracked changes and comments come across for you to decide. The paper holds the
+text as it read before the changes, and the **Review** tab opens next to the preview with each
+tracked change and each comment of the Word file. A change shows its author, the old text struck
+through in red and the new text in green; a comment shows the text it marks and its replies.
+Click **Accept** or **Reject** for each change, or **Accept all**, as for a
+[co-author's Word review](#co-authors-who-use-word-import-their-edits). An accepted change goes
+straight into its module, caption, section heading, abstract or title. A citation inserted with
+Zotero, Mendeley or EndNote while changes were tracked arrives as a citation, with its reference
+already in `references.bib`.
+
+The summary counts the changes and comments. The review stays in the paper's `reviews` folder,
+and while items wait, **Export ▾ → Continue:** with the Word file's name reopens the review.
+Pictures, tables and whole sections added or deleted in Word, edits inside a table, the subtitle
+and the author list arrive as **By hand** items, with the new text shown.
+
 **What to check**
 
 - **Citations typed as text**, such as "(Smith, 2020)", "[3]" or a typed superscript number,
@@ -246,8 +263,8 @@ otherwise; choose your journal's style under **⚙** (see [Format for a journal]
 - Give each result a Heading 2 under a Heading 1 named "Results", and name each Methods
   subsection with words from its result's heading: the import then moves each subsection into
   its result.
-- Settle tracked changes and comments in Word first: the import takes the text with all
-  changes accepted, and Word comments stay in the Word file.
+- Tracked changes and comments can stay in the Word file: they arrive in the Review tab, to
+  accept or reject in the app.
 
 ### Fill in the title and authors
 

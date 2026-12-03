@@ -5,13 +5,20 @@ This software, including its source code, documentation, images and video, is th
 property of the copyright holder.
 
 You may download, install and use the Modular Papers application as distributed by
-the copyright holder, and you may view the source code in this repository.
+the copyright holder. No other rights are granted.
 
-No other rights are granted. Without prior written permission from the copyright
-holder you may not copy, modify, merge, publish, distribute, sublicense or sell the
-source code or the application, in whole or in part, or create derivative works from
-them. Viewing or forking this repository on GitHub, as permitted by GitHub's Terms of
-Service, does not grant any further rights.
+The source code of Modular Papers is confidential. Without prior written permission
+from the copyright holder you may not:
+
+- view, copy, modify, merge, publish, distribute, sublicense or sell the source code
+  or the application, in whole or in part;
+- decompile, disassemble, unpack or reverse engineer the application, or otherwise
+  extract its source code or program files, except to the extent that applicable law
+  permits it despite this restriction; or
+- create derivative works from the source code or the application.
+
+Viewing or forking a repository of the copyright holder on GitHub, as GitHub's Terms
+of Service permit for public repositories, grants no further rights.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
 INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
@@ -20,7 +27,9 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRA
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
 OR OTHER DEALINGS IN THE SOFTWARE.
 
-Third-party components keep their own licenses. They include pandoc (GPL-2.0-or-later,
-shipped as a separate program), Electron and Chromium, the citation styles from the
-Citation Style Language project (CC BY-SA 3.0) and open-source libraries. See
-packages/desktop/licenses/ and the THIRD_PARTY_NOTICES.txt file inside the app.
+These terms cover the copyright holder's own work. Third-party components keep their
+own licenses. They include pandoc (GPL-2.0-or-later, shipped as a separate program),
+Electron and Chromium, the citation styles from the Citation Style Language project
+(CC BY-SA 3.0), the Liberation Sans font (SIL Open Font License) and open-source
+libraries. THIRD_PARTY_NOTICES.txt, in the licenses folder inside the app, lists them
+and where their license texts are.
