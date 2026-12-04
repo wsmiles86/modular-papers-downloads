@@ -60,7 +60,7 @@ puts together. Each Word habit has its place here:
 | A document (`.docx`) | A **paper folder**: `project.yaml` holds the title and authors, each module is a file of its own, and each document (an article, a thesis chapter) is a file in `documents/` |
 | The Navigation pane | The **Outline**: drag a section or a result to a new place, and every figure, table and citation renumbers |
 | Styles (Heading, Bold, Caption …) | Markdown marks such as `**bold**` and `*italic*`, written by the editor's **toolbar** and Word's shortcuts (**⌘B**, **⌘I**; **Ctrl+B**, **Ctrl+I** on Windows). The journal's look comes with each export |
-| References from Zotero, EndNote or Mendeley | `[@key]` in the text, typed or chosen with **Insert citation**; Zotero keeps `references.bib` up to date (see [Bring in your bibliography](#bring-in-your-bibliography)) |
+| References from Zotero, EndNote or Mendeley | `[@key]` in the text, typed or chosen with **Insert citation**, which also searches Zotero and EndNote and keeps those entries up to date (see [Cite straight from Zotero or EndNote](#cite-from-zotero-or-endnote)) |
 | Track Changes and comments | **Export ▾ → Word** for your co-authors; their tracked changes and comments come back with **Import Word review…** (see [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)). A manuscript you import keeps its tracked changes and comments in the Review tab (see [Start from a Word manuscript](#start-from-a-word-manuscript)) |
 | Insert Caption and Cross-reference | A figure added in the module editor, with its caption, cited as `@fig:growth`: figures are numbered in the order the text first cites them |
 | Save | The module editor saves as you type, as Word does in OneDrive; **⌘S** (**Ctrl+S** on Windows) saves at once. The Title page saves with its **Save** button, and the Outline saves each move as soon as you drop the card |
@@ -310,6 +310,34 @@ too.
 
 Each entry has a **citation key** (e.g. `smith2020`). That key is what you type in the
 text.
+
+### Cite straight from Zotero or EndNote<a id="cite-from-zotero-or-endnote"></a>
+
+The **Insert citation** dialog searches your Zotero or EndNote library too. Click **Zotero**
+or **EndNote** at the top of the dialog, type an author, a title word or a year, tick the
+references you want and click **Add and cite**. Each reference joins the document's `.bib`
+file and is cited at the cursor in one step.
+
+- **Zotero 7 or later**, running on the same computer. Turn on Zotero's *Settings → Advanced →
+  Allow other applications on this computer to communicate with Zotero* once; the dialog says
+  so if the setting is off. My Library and your group libraries are searched. The citation
+  key is the one Zotero or Better BibTeX keeps for the reference, or one made from the first
+  author, year and title word (`chen2021hypoxia`).
+- **EndNote 20, 21 or 2025**, and older versions such as X9 that keep a copy of the library
+  in its `.Data` folder. The dialog finds a library in your Documents
+  folder by itself; with several, choose one, or type the path of the `.enl` file. EndNote may
+  stay open: the app reads a copy of the library.
+
+**Entries follow their records.** An entry added this way names its record in a `zotero` or
+`endnote` field. While the paper is open, the app compares these entries with Zotero and
+EndNote every few seconds: correct a title or add a page range there, and the entry in the
+`.bib` file changes too, with the citation key the paper already uses. Edit such entries in
+Zotero or EndNote; the **References** tab marks them **Zotero** or **EndNote**. Entries you
+wrote yourself, or exported with Better BibTeX, stay as they are.
+
+With co-authors, each computer keeps the entries from its own Zotero or EndNote up to date.
+Group libraries in Zotero suit a shared reference list best: everyone's Zotero has the same
+records.
 
 ### Open the paper
 
@@ -752,7 +780,7 @@ module concerned.
 |---|---|---|
 | *fig:x belongs to module "…", which is not in this document* | You refer to a figure whose module is not in this document. It prints as "Fig. ??" | Add that module, or reword the sentence |
 | *fig:x is not defined in any module* | Typo in the id, or the figure was renamed or deleted | Fix the reference (use the @ autocomplete) |
-| *Citation key "…" is not in the bibliography* | Typo, or the reference is not yet in your .bib file | Add it in Zotero (with *Keep updated*), or fix the key |
+| *Citation key "…" is not in the bibliography* | Typo, or the reference is not yet in your .bib file | Cite it from Zotero or EndNote with **Insert citation**, or fix the key |
 | *fig:x is never referenced in the text* | Journals require every figure to be cited | Add a reference, or remove the figure |
 | *Figure file "…" not found* | The image is missing from the module folder | Upload it again in the editor |
 | *Figure file "….ai" for fig:x: Re-save this .ai file with "Create PDF Compatible File" ticked, or export a PDF* | Illustrator saved the file without its PDF content | Re-save it in Illustrator with the box ticked, or export a PDF |
@@ -946,6 +974,52 @@ elsewhere that still refer to its figures ("Fig. ??"), so nothing dangling slips
   separate files, two people editing different results rarely conflict, and
   `git log modules/results/growth/module.md` shows the history of a single result.
 
+### Edit live with co-authors<a id="edit-live"></a>
+
+With live editing, co-authors who share the paper folder write in it at the same time: each
+sees the others' typing and cursors as they work, as in an online document, while the paper
+stays in your folder as plain files.
+
+**Start it once for the paper.** Click **Live** at the top right, enter the address of a
+*relay* (see below), and click **Start live editing**. The app adds a `live:` setting with a
+new key to `project.yaml`; once Dropbox or OneDrive brings that file to your co-authors, their
+app joins. Add your name in the same dialog: co-authors see it beside your cursor.
+
+What you see in a live session:
+
+- **Live** at the top right turns green, with a badge for each co-author in the session.
+  Click it to see who is there and what each one has open.
+- **Module cards** show a badge for each co-author editing that module.
+- **In the editor**, co-authors' cursors and selections appear in their colour; point at a
+  cursor to see the name. Your typing reaches them at once, and **Undo** takes back your own
+  changes. The title, status, tags, figures and tables save a moment after each change, and
+  co-authors see them too.
+- **Outlines** and document settings reach the others within a second or two.
+
+One computer in the session writes the paper's files, so the sync service sees a single
+author and makes no conflicted copies. The others' copies of the files arrive through the
+sync service as usual. A change made outside the app, in a text editor, joins the live text.
+If the relay is out of reach, your edits wait on your computer and reach co-authors once it
+answers.
+
+**Stay out on this computer** in the Live dialog edits this computer's copy through the shared
+folder, as without live editing, while the others carry on. **Stop for everyone** removes the
+`live:` setting from `project.yaml`, and every computer leaves the session.
+
+**The relay.** A relay passes messages between the computers in a session. It sees encrypted
+bytes only: the key is in `project.yaml`, so whoever has the paper folder can join, and
+nobody else. Share the folder with your co-authors alone. To run a relay, use a computer all
+of you can reach (a lab server, or a small cloud machine) and run:
+
+```bash
+modpaper relay --port 8787
+```
+
+Put it behind your web server's HTTPS (any reverse proxy that forwards WebSockets) and give
+co-authors `wss://relay.your-lab.org`, or let the relay serve HTTPS itself with
+`--tls-cert cert.pem --tls-key key.pem`. Inside one network, `ws://10.0.0.5:8787` works too.
+One relay serves many papers; `/health` reports how many sessions it carries.
+
 ### Sharing the folder with Dropbox, OneDrive, Google Drive or iCloud
 
 Put the paper folder in a shared folder and everyone opens it with **Open paper…**. Changes
@@ -1082,6 +1156,10 @@ a module's id**, change `id:` in its file and in the documents that list it.
 | A figure prints as "Fig. ??" | See the Problems bar: the figure's module is missing from this document, or the id is misspelled |
 | Text appears in the wrong place after editing a module file by hand | A `:::` line opening or closing a part is probably missing; the Problems bar names the module |
 | Preview shows an error box | Read the message (it is pandoc's); usually invalid Markdown or an unreadable image |
+| **Live** stays orange: "Could not reach the live relay" | Check the relay's address in `project.yaml` (`live: relay:`) and that the relay runs; your edits wait and reach co-authors once it answers |
+| A co-author's typing does not appear | Both computers need the same `project.yaml` (with its `live:` key) from the shared folder; the co-author's **Live** dialog shows whether they stay out on that computer |
+| The citation dialog asks to start Zotero, or to turn on a setting | Start Zotero 7 or later, and turn on *Settings → Advanced → Allow other applications on this computer to communicate with Zotero* |
+| EndNote: "Could not read … .enl" | Choose the library's `.enl` file in the citation dialog's EndNote tab; EndNote 20 and later, and X9, keep libraries this app reads |
 
 ## 15. Cheat sheet<a id="cheat-sheet"></a>
 
@@ -1121,4 +1199,10 @@ WORD REVIEW    Export ▾ Word → co-author edits it → Export ▾ Import Word
 SHARED FOLDER  a co-author's change to an open module joins your text at the next save
                red banner "two versions after syncing" → Resolve… → choose where both
                changed → Save merged version (both versions kept in .modpaper/conflicts)
+
+LIVE           Live (top right) → relay address → Start live editing; co-authors join via project.yaml
+               cursors with names in the text · badges on module cards · Stay out / Stop for everyone
+
+CITE FROM      Citation → Zotero or EndNote tab → search → Add and cite
+ZOTERO/ENDNOTE entries carry a zotero/endnote field and follow their records
 ```

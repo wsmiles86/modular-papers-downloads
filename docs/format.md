@@ -36,6 +36,45 @@ documentsDir: documents        # default
 Affiliations are printed under the author names, numbered (¹, ²) when there is more than one.
 Hidden folders (names starting with a dot) and `node_modules` are skipped when looking for modules.
 
+### Live editing
+
+```yaml
+live:
+  relay: wss://relay.your-lab.org     # where the relay listens (wss://, https://, ws:// or http://)
+  key: 3q2-7wEXAMPLEkey0Y1mJ4u9n1u8zL5pXz0b2cRvT6s   # 43 characters, made by Start live editing
+```
+
+With `live:`, the app on each computer that opens the paper joins its live session (see the
+user guide's *Edit live with co-authors*). The key encrypts every message, and derives the
+session's name on the relay; the relay sees neither the key nor the text. Removing the
+setting ends the session on every computer. Each computer's choice to stay out, and the name
+shown beside its cursor, are kept with that computer's preferences, outside the paper folder.
+
+### Bibliography entries from Zotero and EndNote
+
+An entry the citation dialog adds from Zotero or EndNote names its record in a field of its
+own, which pandoc leaves aside:
+
+```bibtex
+@article{chen2021hypoxia,
+  title = {Hypoxia rewires central metabolism},
+  author = {Chen, Li},
+  year = {2021},
+  zotero = {users/0/items/ABCD2345}
+}
+
+@article{okafor2022lactate,
+  author = {Okafor, Ben and Ruiz, Ana},
+  title = {Lactate shuttles in hypoxic growth},
+  endnote = {Lab Library.enl:1}
+}
+```
+
+`zotero` holds the library (`users/0` for My Library, `groups/<id>` for a group library) and
+the item key; `endnote` holds the library's file name and the record number. While the paper
+is open, entries with either field are rewritten from their records when those change, the
+citation key kept. Remove the field to keep an entry as it is.
+
 ## Modules
 
 A module is a Markdown file with YAML front matter. It owns its figures and tables, so
