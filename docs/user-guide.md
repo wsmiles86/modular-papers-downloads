@@ -63,7 +63,7 @@ puts together. Each Word habit has its place here:
 | References from Zotero, EndNote or Mendeley | `[@key]` in the text, typed or chosen with **Insert citation**, which also searches Zotero and EndNote and keeps those entries up to date (see [Cite straight from Zotero or EndNote](#cite-from-zotero-or-endnote)) |
 | Track Changes and comments | **Export ▾ → Word** for your co-authors; their tracked changes and comments come back with **Import Word review…** (see [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)). A manuscript you import keeps its tracked changes and comments in the Review tab (see [Start from a Word manuscript](#start-from-a-word-manuscript)) |
 | Insert Caption and Cross-reference | A figure added in the module editor, with its caption, cited as `@fig:growth`: figures are numbered in the order the text first cites them |
-| Save | The module editor saves as you type, as Word does in OneDrive; **⌘S** (**Ctrl+S** on Windows) saves at once. The Title page saves with its **Save** button, and the Outline saves each move as soon as you drop the card |
+| Save | The module editor and the Title page save as you type, as Word does in OneDrive; **⌘S** (**Ctrl+S** on Windows) saves at once. The Outline saves each move as soon as you drop the card |
 | Save As… for a second version | A second **document** (**+** next to the document menu) built from the same modules, so a correction reaches every version |
 | A template (`.dotx`) | The document's **Word layout** in **⚙**: *Manuscript for review*, or your journal's own template |
 | Share in OneDrive or SharePoint | Keep the **paper folder** in OneDrive, where **New paper** suggests a `Modular Papers` folder, and share that folder; each co-author opens it with **Open paper…** |
@@ -115,16 +115,22 @@ Apple silicon; **Processor** means Intel.
 
 1. Run the downloaded `.exe`. The Windows app is not yet signed, so Windows may show
    "Windows protected your PC": click **More info**, then **Run anyway**. This appears once.
-2. Follow the installer. It installs for your user account only, without administrator
-   rights, and adds a desktop shortcut.
+2. The installer works in one click: it installs Modular Papers for your user account only,
+   without administrator rights, adds a desktop shortcut and a Start menu entry, and starts it.
 
 **Your invite code.** During the beta, the app asks for the invite code you were sent the first
 time it starts. Paste the whole code (line breaks from an email don't matter) and click
-**Start**. It is remembered, also across updates, and keeps working for this beta.
+**Start**. It is remembered, also across updates, and keeps working for this beta. A co-author
+opens a paper you share with them without a code of their own: **Open a shared paper…** on the
+invite screen opens it, and lists it under Recent papers.
 
-**Updates.** When a new version is published, the app tells you at start-up and offers a
-**Download** button (Help → **Check for Updates…** checks on demand). Install the new
-version over the old one; your papers are not affected.
+**Updates.** The app keeps itself up to date. It looks for a new version when it starts and
+every few hours, downloads it in the background, and asks whether to restart: **Restart Now**
+finishes the update, and with **Later** the new version installs when you quit Modular Papers.
+Your papers are saved first and stay as they are. Help → **Check for Updates…** checks on
+demand. On a Mac, keep the app in the Applications folder, where it can update itself. Version
+1.0.0-beta.8 and earlier offer a **Download** button instead: install the new version over the
+old one, once, and later versions arrive by themselves.
 
 ### The start window
 
@@ -135,7 +141,9 @@ The app opens on a start window:
   suggests a `Modular Papers` folder in your OneDrive, or in Documents on a computer without
   OneDrive. It creates the folder with a starter project and opens it.
 - **Open paper…**: choose a folder that contains a `project.yaml` (a paper made with
-  Modular Papers).
+  Modular Papers). For a folder with a paper inside it, the app offers to open that paper, and
+  for a folder with a Word manuscript, to import the manuscript. You can also drop a paper's
+  folder on the start window to open it, or a `.docx` file to import it.
 - **Import Word manuscript…**: make a new paper from a `.docx` file, with its sections,
   figures, tables and Zotero or EndNote citations (see
   [Start from a Word manuscript](#start-from-a-word-manuscript)).
@@ -203,19 +211,24 @@ saved as `IMPORT-SUMMARY.md` in the paper's folder.
 | In the Word file | In the paper |
 |---|---|
 | The Title, Subtitle, Author and Abstract styles, or the lines above the first heading | Title and authors in `project.yaml`, with affiliations matched by their ¹ ² marks; subtitle and abstract in `documents/paper.yaml` |
-| Each top-level section (Heading 1): Introduction, Discussion … | A section module, in an outline section of the same name |
-| Each Heading 2 under **Results** | A result module |
+| A lone heading above the sections (a title in Heading 1 over sections in Heading 2) | The paper's title |
+| Each section: Abstract, Introduction, Results, Methods, Discussion …, at the heading level that holds those names | A section module, in an outline section of the same name |
+| A section name typed as a line of its own, in bold or in capitals ("**Results**", "MATERIALS AND METHODS"), in a manuscript without heading styles | A section, as for a heading |
+| Each heading one level down under **Results**, or each short line in bold there | A result module |
 | A **Methods** subsection whose heading shares its words with a result ("Early growth measurements" for "Hypoxia accelerates early growth") | That result's methods part; the outline's Methods section collects the parts in results order |
 | The other Methods subsections (Statistics …) | A shared Methods module, in their place |
 | A picture with a caption above or below it ("Figure 1. …", or Word's Caption style) | A figure of its module: the picture file is copied next to the module, and the caption text after "Figure 1." becomes the figure's caption |
 | A table with a "Table 1. …" caption | A table of its module; a table without a caption stays in the text |
 | A cross-reference to a caption (Word's Insert → Cross-reference) | A figure or table reference (`@fig:…`, `@tbl:…`) that renumbers itself; "Figure 1a" becomes `@fig:growth/a` |
+| Figure and table numbers typed as text: "Fig. 1A", "Figs. 2 and 3", "Figure 1b–d", "Table 1", "Supplementary Fig. S1" | The same references, matched to the figures and tables by the numbers in their captions; "Fig. 1A, B" becomes `[@fig:growth/A; @fig:growth/B]` |
 | Citations inserted with Zotero, Mendeley or EndNote | Citations such as `[@ferreira2019, p. 3]`, each work once in `references.bib`, keyed by first author and year |
+| Next to those, citations typed as text, such as "(Ferreira et al., 2019)" or "Ferreira and Chen (2019)" | Citations of the `references.bib` entry with the same first author and year, when exactly one entry has them |
 | Bold, italics, super- and subscripts, lists, footnotes, equations | The same, in Markdown |
-| The reference list | Rebuilt from the citations; `IMPORT-SUMMARY.md` keeps the Word list |
+| The reference list | Rebuilt from the citations; `IMPORT-SUMMARY.md` keeps the Word list. With every citation typed as text, the list stays as a References module, so exports print it |
 
-The citation style starts as APA 7 when Word showed citations as (Author, year), and as Nature
-otherwise; choose your journal's style under **⚙** (see [Format for a journal](#8-format-for-a-journal)).
+The citation style starts as APA 7 when the manuscript cites as (Author, year), through Zotero,
+Mendeley or EndNote or as typed text, as IEEE when it cites as [1], and as Nature otherwise;
+choose your journal's style under **⚙** (see [Format for a journal](#8-format-for-a-journal)).
 
 **Tracked changes and comments**
 
@@ -236,12 +249,18 @@ and the author list arrive as **By hand** items, with the new text shown.
 
 **What to check**
 
+- **Section headings**: when the import finds fewer than two sections, the summary says so and
+  the paper has few modules. Apply Heading 1 to each section name in Word and Heading 2 to each
+  result's heading, then import the saved file.
 - **Citations typed as text**, such as "(Smith, 2020)", "[3]" or a typed superscript number,
   stay as they were typed, and the summary lists each one. Add those references to
-  `references.bib` and replace the typed text with `[@key]`; the Word reference list at the end
-  of `IMPORT-SUMMARY.md` helps here.
-- **Figure and table numbers typed by hand**, such as "Fig. 2", stay as text in this version.
-  Replace them with `@fig:…` so that they renumber.
+  `references.bib` and replace the typed text with `[@key]`; the Word reference list (the
+  References module, or the end of `IMPORT-SUMMARY.md`) helps here. Once the citations cite
+  `references.bib`, remove the References module: the paper then builds its own list.
+- **Typed citations matched by author and year**: the summary lists each one with the
+  citation it became; check that each names the right work.
+- **Figure and table numbers typed as text** that match no caption, such as "Fig. 5" of
+  another paper, stay as typed; the summary quotes them.
 - **Methods parts**: the summary names each Methods subsection that moved into a result. To move
   one elsewhere, cut its `::: {.part name="methods"}` block and paste it into the right module.
 - **Figures** that came without a caption, and pictures Word stored as EMF or WMF (charts drawn in
@@ -253,9 +272,11 @@ and the author list arrive as **By hand** items, with the new text shown.
 **Tips**
 
 - Insert citations with Zotero, Mendeley or EndNote before you import: their fields come
-  across as citations with all their reference data, and typed references stay as text.
-- Mention figures and tables with Insert → Cross-reference in Word: those mentions come across
-  as references that renumber themselves.
+  across as citations with all their reference data. A typed citation becomes a citation where
+  its first author and year match one of those references, and stays as text elsewhere.
+- Mention figures and tables with Insert → Cross-reference in Word, or as "Fig. 1A" and
+  "Table 1" with captions numbered the same way: those mentions come across as references that
+  renumber themselves.
 - Give each result a Heading 2 under a Heading 1 named "Results", and name each Methods
   subsection with words from its result's heading: the import then moves each subsection into
   its result.
@@ -270,21 +291,39 @@ the first section. Its editor has:
 | Field | What to enter |
 |---|---|
 | **Title** and **Subtitle** | As they should be printed |
-| **Authors** | **Add author** for each person: a name, and their affiliations, one per line. The arrows change the order; × removes an author |
+| **Running title** | The short title journals print at the top of each page. PDFs print it at the top of each page, and so do Word files in the built-in layouts (a journal's Word template keeps its own header). The preview shows it above the title |
 | **Date** | Any text, e.g. "1 December 2026" or "Draft, December 2026" |
-| **Abstract** | Markdown, as in modules: it can cite (`[@key]`) and refer to figures (`@fig:id`), and is numbered with the rest of the paper |
+| **Authors** | **Add author** for each person: a name, their affiliations (one per line), their **ORCID iD** and **Email**. Tick **Corresponding author** for each author readers write to, and **Contributed equally** for authors who share a position. The arrows change the order; × removes an author |
+| **Abstract** | Written as a module's text, with the same toolbar: bold, italics, superscript, **Citation** and **Reference**, and suggestions as you type `@`. It can cite (`[@key]`) and refer to figures (`@fig:id`), and is numbered with the rest of the paper. The count above it shows its words, and the journal's limit once you fill in **Abstract word limit** |
+| **Keywords** | Separated by commas, e.g. `hypoxia, metabolism, oxygen sensing` |
 
-Click **Save title page**. Each value is saved where it belongs:
+The Title page saves as you type, as the module editor does: a few seconds after each pause,
+when you close it, and when you switch to another window. **Save title page** saves at once and
+closes the editor; the **Save as I type** switch in the footer turns this saving off for both
+editors. An author with an ORCID iD of the wrong form, an email address without its domain, or
+no name waits in red until the field is complete, and the other fields save meanwhile. Each
+value is saved where it belongs:
 
-- The title, subtitle, date and abstract belong to the document you are working on (its file in
-  `documents/`), so your article and your thesis chapter can each have their own.
+- The title, subtitle, running title, date, abstract, keywords and word limit belong to the
+  document you are working on (its file in `documents/`), so your article and your thesis
+  chapter can each have their own.
 - The authors are shared by all documents in the paper (they are saved in `project.yaml`).
   For a document with a different author list, a thesis chapter with only you on it for
   instance, tick **Use a different author list for this document**: the list is then saved
   with that document only, and the other documents keep the shared one. Untick it to go back
   to the shared list.
 
-Affiliations are printed under the author names, numbered (¹, ²) when there is more than one.
+When a co-author changes the title page at the same time, in a shared folder, the editor joins
+their change with yours. Where you both changed the same line, saving stops and a banner says
+so: **Save title page** then replaces their version with yours.
+
+The byline marks each author as journals do. Affiliations are numbered (¹, ²) when there is
+more than one, and printed under the names. A corresponding author is marked \*, and the line
+under the affiliations reads *\*Correspondence:* with their name and email address. Authors who
+contributed equally are marked †, with the note *†These authors contributed equally to this
+work.* An ORCID iD prints as a green **iD** after the name, linked to the author's ORCID record.
+The keywords follow the abstract as *Keywords:*. Word files keep the keywords, the authors'
+names and the running title in their properties as well (**File → Info** in Word).
 
 You can also edit `project.yaml` in any text editor (File → **Show in Finder/Explorer** takes
 you to the folder); the app notices the change straight away:
@@ -294,9 +333,12 @@ title: Hypoxia rewires central metabolism in Escherichia coli
 authors:
   - name: Ana Ferreira
     affiliation: Institute of Example Microbiology
+    orcid: 0000-0002-1825-0097
+    email: ana.ferreira@example.org
+    corresponding: true
   - name: Tomás Lindqvist
 bibliography: references.bib
-csl: nature          # nature, ieee, apa, or a path to any .csl style file
+csl: nature          # a bundled style (nature, cell, plos-one, apa…) or a .csl file
 ```
 
 ### Bring in your bibliography
@@ -308,8 +350,29 @@ folder. Zotero then rewrites the file whenever you add a reference, and Modular 
 up the change immediately. Mendeley, EndNote, Paperpile and JabRef can all export BibTeX
 too.
 
+**Capitals in titles.** Many citation styles print article titles in sentence case, and keep a
+capital only where the `.bib` file puts the word in braces: `{Escherichia} coli in {Germany}`.
+Zotero and Better BibTeX write the braces; some other programs leave them out. When titles
+lack them, the **References** tab offers **Protect capitals**, which adds the braces to those
+titles in the `.bib` file. References added from EndNote get them as they are added.
+
 Each entry has a **citation key** (e.g. `smith2020`). That key is what you type in the
 text.
+
+### Add references by DOI or BibTeX
+
+To add a few references without a reference manager, open the **References** tab and click
+**Add by DOI or BibTeX**. Paste DOIs, one per line (`10.1038/nature12373`, `doi:10.1038/…` or
+the `https://doi.org/…` address), and click **Look up**: the app asks doi.org for each
+reference, and Crossref when doi.org has no entry, so this lookup needs an internet connection.
+BibTeX entries copied from a journal's page or Google Scholar work too, one or many at a time.
+The **Insert citation** dialog has the same field under **DOI or BibTeX**, and cites the
+references at the cursor once they are added.
+
+Each new entry gets a citation key in the form your `.bib` file already uses (`smith2020`,
+`Smith_2020` or `smith2020hypoxia`), and the capitals of its title are protected. A reference
+the file has already, with the same DOI, or the same title and year, keeps its entry, and the
+app names its key.
 
 ### Cite straight from Zotero or EndNote<a id="cite-from-zotero-or-endnote"></a>
 
@@ -371,6 +434,7 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 | **+** next to it | Create a new document |
 | **⚙** | Document settings: citation style, figure labels, figure placement |
 | **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown |
+| Magnifier, next to **Export ▾** | **Find in the whole paper** (⇧⌘F, or Ctrl+Shift+F on Windows): search and replace in every module (see [Write the text](#write-the-text)) |
 | **?** | This user guide, [Coming from Word](#coming-from-word), the keyboard shortcuts, and **Show the tour again** |
 | **Library** (left) | All your modules. The *References* tab lists your bibliography |
 | **Outline** (middle) | The structure of the current document, with its word counts. Drag cards here. The **Title page** card at the top holds the title, authors, date and abstract |
@@ -379,6 +443,12 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 
 On a narrow window or a tablet the three panels become tabs (Library / Outline / Preview)
 at the top.
+
+**With the keyboard.** Press Tab once in a new window for the skip links: **Skip to the
+outline**, **Skip to the library** and **Skip to the preview**. A dialog or menu takes the focus
+when it opens, Tab moves around inside it, and Esc closes it and returns you to the button that
+opened it. In a menu, the arrow keys, Home and End move between the items. Each card's buttons
+name their module for a screen reader, for example *Edit module “Growth under hypoxia”*.
 
 ## 5. Write modules<a id="write-modules"></a>
 
@@ -399,8 +469,13 @@ A good rule: **one module per thing you might want to move on its own.**
 1. In the Library, click **+ New**.
 2. Type a title, choose **Result (text + figures)** or **Section text**, click **Create and
    edit**.
-3. The module editor opens on the right. Result modules get their own folder
+3. The module editor opens in place of the Library and the Outline, with the preview beside
+   it, so you see the paper change as you write. Result modules get their own folder
    (`modules/results/<id>/`) so their figures and data live next to them.
+
+**Focus** at the top of the editor hides the preview and gives the text the whole window;
+click it again to bring the preview back. The app remembers the choice. On a narrow window the
+editor takes the whole window.
 
 To edit a module later, **double-click** its card (in the Library or the Outline) or click
 its **pencil** icon.
@@ -418,6 +493,10 @@ the box or press the shortcut Word uses:
 | x₂ | ⌘= | Ctrl+= | Subscript, as in H₂O |
 | **H** | ⌥⌘1 (⌥⌘2 and ⌥⌘3 for smaller ones) | Ctrl+Alt+1 (2 and 3) | A subheading inside the module |
 | Bulleted list | ⇧⌘L | Ctrl+Shift+L | Turns the selected lines into a bulleted list |
+| Numbered list | ⇧⌘7 | Ctrl+Shift+7 | Turns the selected lines into a numbered list |
+| **fn** | ⌥⌘N | Ctrl+Alt+F | A footnote after the word at the cursor, with the cursor inside it for the note's text |
+| Comment | ⌥⌘M | Ctrl+Alt+M | A comment on the selected text (below) |
+| **Ω** | | | The symbol palette (below) |
 | **Citation** | | | Opens **Insert citation** (below) |
 | **Reference** | | | Opens **Insert reference** (below) |
 | **Find** | ⌘F, and ⌥⌘F to replace | Ctrl+F, and Ctrl+H to replace | Opens **Find and replace** (below) |
@@ -427,10 +506,44 @@ Press a button or its shortcut a second time to remove the formatting again. Wit
 selected, bold, italic, superscript and subscript apply to the word at the cursor, as in
 Word; between words, they apply to the text you type next. Each button writes Markdown, a
 light formatting syntax, into the text; the table at the end of this section shows what it
-writes, and you can also type it yourself.
+writes, and you can also type it yourself. Subscript on a formula subscripts its counts: select
+`H2O2` or `CO2`, click **x₂**, and they read H₂O₂ and CO₂.
+
+**How the text reads.** The text box shows the module much as the paper prints it: a figure
+reference reads as its number in the open document (*Fig. 2b*), a citation as its number or as
+*Dubois et al. 2020*, italics and bold without their marks, a heading without its `#`, and a
+methods or discussion part as a labelled box. The Markdown under each of them comes back where
+the cursor or the selection touches it, so you can still edit it. **Show marks** above the text
+shows all the Markdown, as the file holds it, and **Code font** writes in letters of one width,
+as in a code editor. The app remembers both.
+
+**Symbols.** Click **Ω** for µ, °, °C, ±, ×, the minus sign, ≈, ≤, Greek letters, arrows and
+other marks, in groups: Units, Mathematics, Greek, Arrows and Marks. Click one to put it in at
+the cursor. As you type, `+-` (or `+/-`) becomes ±, `->` becomes →, `<=` becomes ≤, `>=` becomes
+≥ and `!=` becomes ≠. To type these as written, untick **Replace as you type** at the bottom of
+the palette; the app remembers it.
+
+**Footnotes.** Click **fn** after a word: the note's text goes between the brackets of
+`^[…]`, and the note prints at the foot of the page in Word and at the end of the paper in the
+preview, the PDF and the web page. Footnotes are numbered 1, 2, 3, except in a paper whose
+citation style numbers its citations, as Nature and Vancouver do: there the notes are marked
+\*, †, ‡, §, ‖ and #, so the notes stand apart from the citation numbers.
+
+**Tab** indents a list item, nesting it under the item above, and Shift+Tab moves it back.
+In a paragraph, Tab leaves the text as it is, because an indented paragraph prints as code.
 
 While the cursor is in the text box, ⇧⌘= (Ctrl+Shift+= on Windows) makes a superscript;
 elsewhere in the window it enlarges the page, like **View → Zoom In**.
+
+**Enter** starts a new paragraph, as in Word: the text shows a blank line between paragraphs.
+**Shift+Enter** starts a new line within the same paragraph, and the lines print as one
+paragraph. In a bulleted list, **Enter** starts the next item.
+
+**Pasting from Word** or a web page keeps italics, bold, superscript, subscript, paragraphs and
+bulleted lists: "10⁶ cells ml⁻¹" arrives as `10^6^ cells ml^-1^`, and an italic species name as
+`*Escherichia coli*`. **Cells pasted from Excel**, Numbers or Google Sheets arrive as a table,
+with the first row as its header; for a numbered table with a caption, paste them under
+**Tables** instead (see [Add tables](#add-tables)).
 
 **Insert citation.** Click **Citation**, then search the document's bibliography by author,
 title, year or key. Tick one or several references and click **Insert citation** (or press
@@ -453,6 +566,29 @@ type a word and every match is highlighted; **Enter** goes to the next one. Fill
 with**, then click **Replace** or **Replace all**. **Match case**, **Whole words** and **Regular
 expression** narrow the search. **Esc** closes the panel.
 
+**Find in the whole paper.** Click the magnifier next to **Export ▾** (⇧⌘F, or Ctrl+Shift+F on
+Windows), also while you write. It searches the titles, text and figure and table captions of
+every module, and lists the matches by module in the order the paper prints them. Click a match
+to open its module there. Fill in **Replace with** and click **Replace all…**: the app says how
+many matches in how many modules it will change, and **Undo** in the message afterwards brings
+the text back.
+
+**Comments.** Select some text and click the speech bubble (⌥⌘M, or Ctrl+Alt+M on Windows),
+write the comment and click **Add comment**. The text shows a small mark with your initials
+where the comment is, and the list under the text shows each comment with the words it is on;
+click those words to select them in the text. **Reply** answers a comment, and **Resolve** takes
+the comment and its replies out of the text, leaving the text. A Word export carries the
+comments to Word's margin, each reply as a comment of its own beside the comment it answers;
+the preview, the PDF and the word counts leave them out.
+
+**Split or merge.** To split a module that has grown into two findings, put the cursor at the
+start of the second one, click **Split or merge…** above the text, type a title for the new
+module and click **Split**. The text from that line on becomes a new module right after this
+one, in every document, and the figures and tables that only that text cites go with it. To
+join two modules, open the first one and click **Merge "…" into this**: the next module's
+text, figures and tables join the end of this one, and its module file goes. The message
+afterwards offers **Undo**.
+
 **Word count.** Below the text box you see the number of words in the module and in the current
 selection. The Outline shows the document's counts under its header, split as journals count
 words: the main text, the abstract, the Methods, the figure and table legends
@@ -471,7 +607,17 @@ stays in the editor until a save succeeds. **⌘S** (**Ctrl+S** on Windows and L
 
 To save only when you choose, turn off **Save as I type** in the editor's footer. The app
 remembers the switch, and it applies to every module. With it off, **⌘S** or **Save** saves,
-and closing the editor asks first if there are unsaved changes.
+and closing the editor asks first if there are unsaved changes. So do **Close Paper** and
+quitting the app: **Save**, **Don't Save** or **Cancel**.
+
+**Earlier versions.** Click **Earlier versions…** above the text box to see the versions of the
+module that this computer keeps: each save made here and each version that arrived from a
+co-author or another app, the newest 50 for up to 60 days. Saves within five minutes of each
+other count as one version, and a save that removes most of the text starts a version of its
+own. Click a version to compare it with the text in the editor: underlined text comes back when
+you restore it, and struck-out text goes. **Restore this version** puts it in the editor, where
+it saves like your typing, and the saved text it replaces stays in the list. Each computer keeps
+its own versions, outside the paper's folder.
 
 The Markdown behind the buttons, for reference:
 
@@ -480,6 +626,8 @@ The Markdown behind the buttons, for reference:
 | *italic*, **bold** | `*italic*`, `**bold**` |
 | A subheading inside the module | `# Subheading` (it is placed one level below the module title automatically) |
 | A bulleted list | lines starting with `- ` |
+| A numbered list | lines starting with `1. `, `2. ` |
+| A footnote | `^[The note's text.]` right after the word |
 | Superscript / subscript | `10^6^`, `H~2~O` (or type ⁶ and ₂ directly) |
 | Math | `$\Delta G = -RT \ln K$` |
 | A figure reference | `@fig:growth` → "Fig. 2" |
@@ -488,6 +636,31 @@ The Markdown behind the buttons, for reference:
 | A table reference | `@tbl:rates` → "Table 1" |
 | A citation | `[@smith2020]`; several: `[@smith2020; @lee2021]`; with a page: `[@smith2020, p. 33]` |
 | "Smith et al. (2020) showed…" (author–date styles) | `@smith2020 showed…` |
+
+### Numbered equations
+
+Write a display equation between `$$` and `$$`, and give it a label in braces after the
+closing `$$`, on the same line or the line below:
+
+```
+Growth follows the Monod model,
+
+$$ \mu = \mu_{max} \frac{S}{K_s + S} $$ {#eq:monod}
+
+where $S$ is the substrate concentration.
+```
+
+The label starts with `eq:`, and you type it in the text to refer to the equation: `@eq:monod`
+prints "Eq. 1", and `[@eq:monod; @eq:yield]` prints "Eqs. 1 and 2". Equations take numbers in
+the order the paper prints them, and equations in the supplement take their own series: S1, S2.
+An equation without a label prints without a number. Typing **@** offers each labelled equation
+with its current number.
+
+In the preview, the PDF and the web page, the number stands at the right margin. In Word, each
+numbered equation is a borderless table with the equation in the middle and its number at the
+right, as Word users lay them out. For "Equation (1)" or "Eq. (1)", pick a style under
+**Equation references** in **⚙**. **Problems** lists each reference to an unknown equation
+label, and each label that two equations share.
 
 ### Add figures
 
@@ -499,8 +672,12 @@ The Markdown behind the buttons, for reference:
    `fig:growth`. Pick something meaningful; it never appears in the paper.
 4. Write the **caption** *without* a number. "Fig. 1 |" is added for you. Bold panel
    letters work: `**a**, Growth curves. **b**, Doubling times.`
-5. Optional: a **width** such as `80%`, and the **Supplementary** box for figures that
-   belong to this result but should appear in the supplement (as "Supplementary Fig. S1").
+5. Optional: a **printed width**, and the **Supplementary** box for figures that belong to
+   this result but should appear in the supplement (as "Supplementary Fig. S1"). The width
+   list offers **Page width**, the one-column, 1.5-column and two-column widths of the main
+   journals in millimetres, and **Other width…** for your own, such as `80mm` or `80%`. With a
+   width in millimetres, **Problems** says when a PNG or JPEG picture has too few pixels for
+   300 dpi at that width, and how many it needs.
 6. The figure is saved once it has a valid id and an image file: with **Save as I type**
    on, a few seconds after your last change; otherwise when you click **Save**. Until then, its
    highlighted fields say what it still needs, and the rest of the module saves as usual.
@@ -674,9 +851,19 @@ Under **Tables**, click **+ Add table**, give it an id starting with `tbl:` and 
 then either:
 
 - **paste or type a Markdown table** in the box, or
+- **paste cells from Excel**, Numbers or Google Sheets into the box: they become a table, with
+  the first row as its header, or
 - type the name of a **CSV file** (e.g. `rates.csv`) that you have saved in the module's
   folder. The folder path is shown at the top of the editor. Excel and R can save CSV
   directly; the first row becomes the header, and numeric columns are right-aligned.
+
+Columns of means with their spread, such as `43.8 ± 2.1`, line up and keep the ± with its
+numbers on one line.
+
+**Notes** under the table hold its abbreviations and footnotes, such as *μ, growth rate;
+λ, lag time*, and print in small type below it. **Landscape page** prints a wide table on a
+page of its own turned sideways: in Word, the table and its notes get a landscape section, and
+the PDF turns that page.
 
 ### Methods and discussion parts
 
@@ -717,7 +904,7 @@ go.
   Results ("Hypoxia accelerates early growth" as a subheading above each result).
 - **Collapse** a long section with its arrow.
 - **Remove a section** via **▾** → *Remove section*. This only takes it out of the
-  document; your modules are kept.
+  document; your modules are kept. A note at the bottom of the window offers **Undo**.
 
 ### Add modules to the document
 
@@ -738,6 +925,10 @@ per document). The **Unused** filter shows modules not yet in this document.
   (**Esc** cancels).
 - Remove a module from this document with the **×** on its card. The module stays in the
   Library and in your other documents.
+- **Undo:** after you remove a card or move it to another section, a note at the bottom of the
+  window says what changed, with **Undo**. **⌘Z** (**Ctrl+Z** on Windows and Linux) undoes the
+  latest outline changes one by one, while the cursor is outside the text fields and no editor
+  is open. A change a co-author makes to the outline meanwhile clears what there is to undo.
 
 ### The supplement
 
@@ -774,7 +965,7 @@ flashes when its number changes, so you can see the effect of a move immediately
 
 The bar at the bottom says "None. All references resolve." when everything is consistent.
 Otherwise click it to see the list; click a problem to select (and sometimes open) the
-module concerned.
+module concerned. A problem on a line of the text opens the module at that line.
 
 | Problem | What it means | What to do |
 |---|---|---|
@@ -783,17 +974,28 @@ module concerned.
 | *Citation key "…" is not in the bibliography* | Typo, or the reference is not yet in your .bib file | Cite it from Zotero or EndNote with **Insert citation**, or fix the key |
 | *fig:x is never referenced in the text* | Journals require every figure to be cited | Add a reference, or remove the figure |
 | *Figure file "…" not found* | The image is missing from the module folder | Upload it again in the editor |
+| *Add the citation style file "…" to the paper folder, or choose another style in Document settings* | The document's style file is missing: deleted, or not synced yet. The preview shows pandoc's default style until it is back | Choose another style in ⚙, or add the file; Word, PDF and HTML exports need the style |
 | *Figure file "….ai" for fig:x: Re-save this .ai file with "Create PDF Compatible File" ticked, or export a PDF* | Illustrator saved the file without its PDF content | Re-save it in Illustrator with the box ticked, or export a PDF |
 | *Figure file "….eps" for fig:x: Export this figure from Illustrator or Prism as a PDF…* | EPS files show in LaTeX PDFs only | Export a PDF and choose it for the figure |
 | *Figure file "…" for fig:x has 2 pages; set page: to a number from 1 to 2* | The figure's `page:` names a page past the end of its file | Correct the page number in the module file |
 | *Source file "…" for fig:x: add this file to the module's folder…* (or *Data file*) | The figure's `source:` or `data:` names a file that the module's folder lacks | Choose the file again under the figure in the editor, or correct its name |
 | *No included module has a "methods" part to collect* | A collector has nothing to gather yet | Informational; add methods parts or remove the collector |
+| *fig:x prints at 180 dpi at 89mm wide…* | The picture has too few pixels for the figure's printed width; journals ask for 300 dpi | Export the image larger, or use a PDF or SVG |
+| *Line 12 starts with a tab or four spaces, so it prints as code* | An indented paragraph prints in a code font, as written | Remove the indent |
+| *Line 8 joins the list item above it* | A paragraph right under a list, without an empty line, prints as part of the last item | Leave an empty line before it |
+| *Line 3 still has the starter text "…"* | The example text of an earlier version is still in the module | Replace it with your text |
+| *tbl:x has no cells yet* or *holds text that is not a table* | The table's box is empty, or holds text that prints as one line | Paste the cells from Excel into its box, or name a CSV file |
+| *The module's title is empty* | The module has a title line with nothing in it; its card shows its id in grey | Give it a title, or delete the title line for a module that prints without one |
 
 ### References tab
 
 In the Library, the **References** tab lists your bibliography in the order it is cited in
 the current document, with its number. Uncited entries show "–", and keys cited but missing
-from the .bib file are shown in red. The copy icon puts `[@key]` on your clipboard.
+from the .bib file are shown in red. The copy icon puts `[@key]` on your clipboard. When some
+titles have capitals that a citation style could lower, **Protect capitals** above the list adds
+braces around those words in the .bib file (see [Bring in your bibliography](#bring-in-your-bibliography)).
+**Add by DOI or BibTeX** adds references to the .bib file (see [Add references by DOI or
+BibTeX](#add-references-by-doi-or-bibtex)).
 
 ## 8. Format for a journal<a id="format-for-a-journal"></a>
 
@@ -803,22 +1005,56 @@ your thesis chapter can look different. (The title, authors and abstract are edi
 
 | Setting | Choices and advice |
 |---|---|
-| **Citation style** | *Nature* (numbered, superscript), *IEEE* (numbered, brackets), *APA 7* (author–date), or **Custom .csl file…**. Over 10,000 journal styles are free at the [Zotero Style Repository](https://www.zotero.org/styles): download the `.csl` file, put it in your project folder (e.g. `styles/cell.csl`) and enter that path |
+| **Citation style** | About 35 styles come with the app, such as *Nature*, *Cell*, *PLOS ONE*, *The Lancet*, *ACS* and *APA 7*, followed by the paper's own `.csl` files. Type part of a name to narrow the list; **Search all styles…** finds any of over 10,000 journal styles online (see [Choose the citation style](#choose-the-citation-style)) |
 | **Figures & tables** | *After their module* (drafting); *At first mention* (preprints, theses); *End of document*, after the references (what many journals want for submission) |
 | **Figure label** | "Figure" or "Fig." (plurals are automatic). Also the table and supplementary labels, e.g. "Extended Data Fig." |
 | **Caption style** | "Figure 1. Caption", "Fig. 1 \| Caption" or "Figure 1: Caption" |
 | **Number sections** | 1, 1.1, 1.2… (common in theses) |
 | **References / Supplement heading** | e.g. "Literature cited", "Supporting Information" |
-| **PDF paper size** | A4 or US Letter |
-| **Word layout** | *Standard* (pandoc's plain layout), *Manuscript for review* (double-spaced, line numbers, page numbers), or **Journal template…** for your journal's own `.docx` or `.dotx` file |
+| **Paper size** | A4 or US Letter, for the PDF and the Word file |
+| **Word layout** | *Standard* (black serif text, ruled tables), *Manuscript for review* (double-spaced, line numbers, page numbers), or **Journal template…** for your journal's own `.docx` or `.dotx` file |
 | **Figures in Word** | *Embedded* (each figure with its legend), or *Legends only* for journals that take the figures as separate files (see [Send figures to a journal](#send-figures-to-a-journal)) |
+
+### Choose the citation style
+
+⚙ → **Citation style** lists the styles that come with Modular Papers, about 35 of them for the
+life and physical sciences: *Nature*, *Cell*, *Science*, *PLOS ONE*, *eLife*, *PNAS*, *The
+Lancet*, *NEJM*, *AMA*, *ACS*, *APA*, *Chicago* and more. Under them, **This paper's styles**
+lists the `.csl` files in the paper's `styles/` folder. Type part of a journal's or a style's name
+in the field above the list to narrow it, then click a style. Each line says whether the style
+numbers its citations or cites by author and year. In a style that numbers its citations,
+footnotes are marked \*, †, ‡ and so on, so the notes stand apart from the citation numbers.
+
+For any other journal, type part of its name and click **Search all styles…** (or press Enter).
+Modular Papers looks the name up among the more than 10,000 journal styles of the
+[Zotero Style Repository](https://www.zotero.org/styles) and lists the matches. Click one to
+download it into the paper's `styles/` folder, where co-authors find it as well, then click
+**Save settings**. The search needs an internet connection; the bundled styles and the paper's
+own styles work offline.
+
+Many journal styles are *dependent* styles: a journal's name and a link to the style whose rules
+it shares, its *parent*. *Current Biology*, for example, uses the rules of *Cell*. Modular Papers
+finds the parent among the bundled styles or in the `styles/` folder, and downloads it together
+with the journal's style when the paper lacks it. For a dependent `.csl` file added by hand
+without its parent, ⚙ offers **Download parent style**.
+
+To use a `.csl` file from elsewhere, put it in the paper's `styles/` folder, and it joins the
+list. **Another .csl file in the paper…** takes the path of a style file in any other folder of
+the paper.
+
+When the style file a document names is missing (deleted, or not synced yet), the Problems list
+names it, and the preview shows the citations in pandoc's default style. Word, PDF and HTML
+exports stop with a message naming the file: choose another style in ⚙, or add the file to the
+paper folder.
 
 ### Choose the layout of the Word file
 
 Most co-authors and supervisors read the Word export, so its layout matters. Choose it in ⚙ →
 **Word layout**:
 
-- **Standard** keeps pandoc's plain, single-spaced layout.
+- **Standard** gives a clean, single-spaced layout: black serif text, bold headings, upright
+  captions, tables with a rule above, below and under the header row, and citations in the
+  colour of the text.
 - **Manuscript for review** gives the layout journals and supervisors expect for review:
   double-spaced text, line numbers that run through the whole document, page numbers in the
   footer and 2.5 cm (1 in) margins. Reviewers can then point to "line 112" in their comments.
@@ -826,14 +1062,31 @@ Most co-authors and supervisors read the Word export, so its layout matters. Cho
   **Choose a .docx or .dotx file…** and pick the file: Modular Papers copies it into the paper's
   `templates/` folder and shows its name, with **Replace** for a newer version.
 
-Click **Save settings**, and the next Word export has the new layout.
+Both built-in layouts print on the **Paper size** chosen above, A4 or US Letter. Click
+**Save settings**, and the next Word export has the new layout.
 
 pandoc takes a template's styles (fonts, spacing, headings), margins, header and footer, and
-skips its sample text. To give a template your own fonts, open it in Word, change the
-**styles** (Home → Styles → right-click *Normal*, *Heading 1*, *Title*, *Image Caption*,
-*Table Caption*… → *Modify*) and save it; change the styles rather than the text. A Word
-export of your paper also makes a good starting point: restyle it this way and save it as a
-Word template (`.dotx`).
+skips its sample text. Journals often give these styles names of their own, such as
+*Els-1storder-head* for a first-level heading, so Modular Papers matches each part of the paper
+to the template style with the closest name. Once you choose a template, ⚙ lists these matches
+under **Template styles**: *Title →* Els-Title, *Heading 1 →* Els-1storder-head, and so on. To
+change a match, pick another style from its list, where the styles of the template's sample text
+come first; **Automatic** returns to the closest name. Your choices are saved in the document's
+settings as `docx.styles`, and a new template starts again from automatic matches. A part with
+no close match in the template keeps Modular Papers' own style.
+
+The Word export also fits three things to the template:
+
+- **Table rules.** When the template's table style draws no lines, tables get a rule above,
+  below and under the header row.
+- **Two columns.** With a two-column template, the title, authors and abstract stay one column
+  wide across the top of the first page, and figures wider than a column shrink to its width.
+- **Page size.** A template without a page size takes the **Paper size** chosen above.
+
+To give a template your own fonts, open it in Word, change the **styles** (Home → Styles →
+right-click *Normal*, *Heading 1*, *Title*, *Image Caption*, *Table Caption*… → *Modify*) and
+save it; change the styles rather than the text. A Word export of your paper also makes a good
+starting point: restyle it this way and save it as a Word template (`.dotx`).
 
 ## 9. Several versions of one paper<a id="several-versions"></a>
 
@@ -928,6 +1181,38 @@ heading "Figure legends". The PDF and the web page keep their figures. A co-auth
 legend in such a Word file comes back as a change to the figure's caption (see
 [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)).
 
+### Submit to a journal and revise
+
+When you send the paper to a journal, click **Export ▾ → Mark as submitted…**. Name the
+submission, for example "Submitted to Nature", check the date and click **Mark as submitted**.
+Modular Papers keeps the document as it was sent, with its figures and reference list, in the
+paper folder, so each co-author who shares the folder can compare with the same submission.
+Mark each round in turn: the first submission, then each revision.
+
+**The Word file with your changes.** Journals ask for the revised manuscript with its changes
+marked. Click **Export ▾ → Word with changes since submission…**, choose a submission (the
+newest comes selected) and click **Download .docx**. The file has the document's Word layout,
+and each change since that submission is a tracked change under your name:
+
+- words, sentences and whole paragraphs inserted or deleted, in the text, the headings, the
+  legends and the title;
+- edited table cells, added or removed table rows, and changed equations;
+- citations and entries of the reference list, including citations whose numbers changed;
+- a figure whose picture changed, as its new picture inserted.
+
+Accept or reject the changes in Word as usual. This Word file goes to the journal; to bring a
+co-author's edits back into the paper, have them edit a copy of a plain Word export (see
+[Co-authors who use Word](#co-authors-who-use-word-import-their-edits)). **Remove**, next to a
+submission in the same dialog, takes back a submission marked by mistake.
+
+**The letter to the reviewers.** Click **Export ▾ → Response to reviewers…**, paste a
+reviewer's report and click **Split into points**: each numbered or bulleted item becomes a
+point, followed by a box for your reply. Where the split took one item apart, click **Join with
+the point above**. Then paste the next reviewer's report, and, if the journal asks for one,
+write an opening paragraph. The letter saves as you type, as a Markdown file in `responses/`
+that co-authors can also edit in a text editor. Click **Download .docx** for the letter as a
+Word file: a heading for each reviewer, and each point indented in italics above your reply.
+
 ## 11. Recipes for common revisions<a id="recipes"></a>
 
 **New data arrives that becomes the second result.**
@@ -956,6 +1241,11 @@ new card into place.
 Make a copy of the document (+ → *A copy of…*), then in ⚙ choose the new journal's citation
 style, figure label, caption style and placement. Both versions stay available.
 
+**A paragraph you deleted yesterday turns out to be needed.**
+Open the module and click **Earlier versions…**. Pick a version from before the deletion: the
+paragraph shows underlined. Copy it from there into the text, or click **Restore this version**
+to bring back the whole module as it was.
+
 **You want to drop a result for a shorter version.**
 In a copy of the document, click × on that card. The Problems bar lists any sentences
 elsewhere that still refer to its figures ("Fig. ??"), so nothing dangling slips through.
@@ -966,7 +1256,8 @@ elsewhere that still refer to its figures ("Fig. ??"), so nothing dangling slips
   folder. You can also edit modules in any text editor (VS Code, Obsidian, TextEdit,
   Notepad); the app notices changes within a second and updates. If a module you have open
   in the app's editor changes on disk, the editor shows the new version by itself, and what
-  you type meanwhile stays. If the change arrives while you have edits waiting for a save, a
+  you type meanwhile stays. If the change arrives while you have edits waiting for a save, the
+  editor saves them at once, combined with the other version. With **Save as I type** off, a
   banner offers **Reload from disk** or **Keep my edits**; kept edits are combined with the
   other version at the next save.
 - **Use Git (or a synced folder) to share the project.** With Git, every co-author clones the
@@ -974,59 +1265,21 @@ elsewhere that still refer to its figures ("Fig. ??"), so nothing dangling slips
   separate files, two people editing different results rarely conflict, and
   `git log modules/results/growth/module.md` shows the history of a single result.
 
-### Edit live with co-authors<a id="edit-live"></a>
-
-With live editing, co-authors who share the paper folder write in it at the same time: each
-sees the others' typing and cursors as they work, as in an online document, while the paper
-stays in your folder as plain files.
-
-**Start it once for the paper.** Click **Live** at the top right, enter the address of a
-*relay* (see below), and click **Start live editing**. The app adds a `live:` setting with a
-new key to `project.yaml`; once Dropbox or OneDrive brings that file to your co-authors, their
-app joins. Add your name in the same dialog: co-authors see it beside your cursor.
-
-What you see in a live session:
-
-- **Live** at the top right turns green, with a badge for each co-author in the session.
-  Click it to see who is there and what each one has open.
-- **Module cards** show a badge for each co-author editing that module.
-- **In the editor**, co-authors' cursors and selections appear in their colour; point at a
-  cursor to see the name. Your typing reaches them at once, and **Undo** takes back your own
-  changes. The title, status, tags, figures and tables save a moment after each change, and
-  co-authors see them too.
-- **Outlines** and document settings reach the others within a second or two.
-
-One computer in the session writes the paper's files, so the sync service sees a single
-author and makes no conflicted copies. The others' copies of the files arrive through the
-sync service as usual. A change made outside the app, in a text editor, joins the live text.
-If the relay is out of reach, your edits wait on your computer and reach co-authors once it
-answers.
-
-**Stay out on this computer** in the Live dialog edits this computer's copy through the shared
-folder, as without live editing, while the others carry on. **Stop for everyone** removes the
-`live:` setting from `project.yaml`, and every computer leaves the session.
-
-**The relay.** A relay passes messages between the computers in a session. It sees encrypted
-bytes only: the key is in `project.yaml`, so whoever has the paper folder can join, and
-nobody else. Share the folder with your co-authors alone. To run a relay, use a computer all
-of you can reach (a lab server, or a small cloud machine) and run:
-
-```bash
-modpaper relay --port 8787
-```
-
-Put it behind your web server's HTTPS (any reverse proxy that forwards WebSockets) and give
-co-authors `wss://relay.your-lab.org`, or let the relay serve HTTPS itself with
-`--tls-cert cert.pem --tls-key key.pem`. Inside one network, `ws://10.0.0.5:8787` works too.
-One relay serves many papers; `/health` reports how many sessions it carries.
-
 ### Sharing the folder with Dropbox, OneDrive, Google Drive or iCloud
 
-Put the paper folder in a shared folder and everyone opens it with **Open paper…**. Changes
+Put the paper folder in a shared folder and everyone opens it with **Open paper…**, also
+co-authors without a beta invite code. Changes
 arrive as fast as the sync service delivers them (usually seconds) and appear within a
 second. Two habits keep things smooth: each person writes their own modules, and one person
 (usually the first author) arranges the outline. To try another order without touching it,
 make your own document with **+** (as a copy).
+
+**A paper still arriving.** The first time a shared folder syncs, or with files a sync service
+keeps online until opened, the paper's files can arrive after its folder. The app then shows
+*The paper's outline is still on its way*, looks again every few seconds, and opens the editor
+once the outline is in. To keep the whole paper on your computer, right-click its folder: in
+OneDrive choose **Always keep on this device**, in Dropbox **Make available offline**, in Google
+Drive **Available offline**, and in iCloud **Download Now**.
 
 **If two people save the same file at once**, the sync service keeps both versions: one as the
 file, the other as a copy named, for example, `module (Ana's conflicted copy 2026-11-28).md`.
@@ -1048,16 +1301,55 @@ The automatic part works best on a computer that had the paper open before the c
 app keeps a short history of the paper's files on each computer (outside the shared folder) to
 know what both versions started from. Your saves within five minutes of each other count as
 one version in that history, so hours of saving as you type keep it short, and it keeps the
-version both computers last had. Without it, every difference is offered as a choice.
+version both computers last had. Without it, every difference is offered as a choice. The same
+history fills **Earlier versions** in the editor (see [Write the text](#write-the-text)).
 
 **The app keeps a co-author's change when you save.** If a module you're editing was changed
 on another computer meanwhile, saving combines your edits with theirs and asks only about the
-places you both changed. With **Save as I type** on, this combining happens at each save: a
-co-author's change to another sentence appears in your editor a few seconds later, and your
-cursor and newest typing stay in place. Where you both changed the same words, the editor shows
-both versions, and saving resumes once you choose. If a co-author rearranged the outline at the
+places you both changed. With **Save as I type** on, this combining happens as soon as their
+change arrives: a co-author's change to another sentence appears in your editor a few seconds
+later, your waiting edits are saved with it, and your cursor and newest typing stay in place.
+Where you both changed the same words, the editor shows both versions, and saving resumes once
+you choose. If you close the paper or quit before choosing, the app asks first. If a co-author rearranged the outline at the
 moment you did, your change is merged into theirs, or, when you both changed the same part,
 their version is shown and the app asks you to make your change again.
+
+**Two versions of an outline.** When a sync service keeps two versions of a document's file
+and both rearranged the outline, **Resolve…** merges them entry by entry: a module one person
+moved goes where they put it, a section one person renamed keeps its new name, modules added
+on either side join, and every module is listed once. Only when you both moved the same module
+to different places does it ask, offering the two outlines as one choice. A merged file that
+would list a module twice, or name a setting twice, is refused with what to change.
+
+### See who wrote what<a id="see-who-wrote-what"></a>
+
+Each time you save a module, Modular Papers records which words you wrote, in a small file
+beside the module: `discussion.authors.json` next to `discussion.md`, or `module.authors.json`
+in a result's folder. The sync service carries it to your co-authors along with the module.
+
+- **New text.** When a co-author's change arrives, the module's card is marked **new text**.
+  Open the module to see the words they added since you last opened it, highlighted in their
+  colour; point at the highlight to see who wrote it. Words they deleted show struck through
+  where they stood, in the colour of whoever wrote what replaced them. The marks stay until you
+  next open the module, and the line under the text names the co-authors, for example
+  *Highlighted: text Ben added; struck through: text deleted since you last opened this
+  module*. Text changed in another app has a faint dotted grey underline, without a name. When
+  your save meets a co-author's change to the same words, the editor names them too.
+- **Show authors.** Click **Show authors** above the text to tint each author's words in their
+  colour, yours included, with the authors listed under the text. Text without a colour was
+  written before authors were recorded, or in another app. The app remembers this setting.
+- **What counts as yours.** Everything you type is yours, also where you retype a co-author's
+  sentence with some of the same words. A change from a Word review that you accept is recorded
+  under the name Word kept with it (the reviewer's), and it is not highlighted as new for you.
+- **Your name.** Your words are recorded under the name marked *(you)* in that list; click
+  **Change your name** to choose another. The desktop app starts with the name on your beta
+  invite.
+- **The colours stay in the editor.** Exports, the preview and the module files hold the text
+  alone.
+
+When two computers save a module at the same moment, the sync service may keep two versions of
+its authors file. The app joins them by itself and removes the copy, so this file needs no
+**Resolve…**.
 
 ### Co-authors who use Word: import their edits
 
@@ -1075,7 +1367,22 @@ modules, with references still automatic:
    Comments show the text they were made on. Each module card shows how many items are left.
 5. For each change click **Accept** or **Reject**, or **Accept all**. An accepted change is
    written into the right module at once, and the preview updates. For a comment, click
-   **Done** once you've dealt with it. **Undo** reopens a rejected or done item.
+   **Done** once you've dealt with it, or **Keep in the text** to answer it later: the comment,
+   with its replies, goes onto the words it is about in the module, where you can reply to it
+   (see [Write the text](#write-the-text)), and your next Word export carries it back to the
+   co-author. **Undo** reopens a rejected or done item, and takes an accepted change back out
+   of the text, keeping your edits around it; after **Accept all**, the note at the bottom of
+   the window offers **Undo** for all of them. A change whose text you edited after accepting
+   it stays: change it in the module editor, where **Earlier versions…** has the text as it was.
+
+**Accept all** first shows the text as it will read: each paragraph a change touches, with
+the deleted words struck through and the new words underlined. A change that deletes a
+module's title, a section heading, the paper's title, a heading inside a module or the start
+of a methods or discussion part waits under **Left for you to decide**, with the reason; tick
+it to accept it as well. A title or section heading keeps its text when a change would leave
+it empty, also when you accept that change on its own: the item says why, and you change the
+title or heading by hand if it should go. The comments still open can go into the text with the
+changes, as with **Keep in the text**.
 
 What comes back:
 
@@ -1152,12 +1459,13 @@ a module's id**, change `id:` in its file and in the documents that list it.
 | macOS: "'Modular Papers' is an app downloaded from the Internet. Are you sure you want to open it?" | Click **Open**. macOS asks this once for each app from the internet |
 | macOS: "Apple could not verify 'Modular Papers' is free of malware", or "'Modular Papers' is damaged" | These messages come from versions before 1.0.0-beta.7, which were not signed: install the latest version from the [Releases page](https://github.com/wsmiles86/modular-papers-downloads/releases/latest) |
 | Windows: "Windows protected your PC" | Click **More info → Run anyway** (once) |
+| A red bar says "The paper's folder has moved" | The folder was moved or renamed, or OneDrive, Dropbox or the drive is offline. Put the folder back, or let the sync service reconnect: the bar goes, the editor reads the files again, and waiting edits are saved |
+| "“…” holds no paper" when opening a folder | Choose the folder with the paper's `project.yaml` file. Where a paper or a Word manuscript is inside the folder, the message offers to open or import it |
+| "The disk is full" in the editor | Your change waits in the editor. Free some space on the disk (empty the Trash, for one), then save again |
 | A citation prints as the key, e.g. "(smith2020?)" | The key is not in this document's .bib file (or the file is missing); check the Problems bar and the References tab |
 | A figure prints as "Fig. ??" | See the Problems bar: the figure's module is missing from this document, or the id is misspelled |
 | Text appears in the wrong place after editing a module file by hand | A `:::` line opening or closing a part is probably missing; the Problems bar names the module |
 | Preview shows an error box | Read the message (it is pandoc's); usually invalid Markdown or an unreadable image |
-| **Live** stays orange: "Could not reach the live relay" | Check the relay's address in `project.yaml` (`live: relay:`) and that the relay runs; your edits wait and reach co-authors once it answers |
-| A co-author's typing does not appear | Both computers need the same `project.yaml` (with its `live:` key) from the shared folder; the co-author's **Live** dialog shows whether they stay out on that computer |
 | The citation dialog asks to start Zotero, or to turn on a setting | Start Zotero 7 or later, and turn on *Settings → Advanced → Allow other applications on this computer to communicate with Zotero* |
 | EndNote: "Could not read … .enl" | Choose the library's `.enl` file in the citation dialog's EndNote tab; EndNote 20 and later, and X9, keep libraries this app reads |
 
@@ -1176,8 +1484,10 @@ OUTLINE        drag cards (or Space + arrows)     × removes from this document
                H = module titles as subheadings    ▾ = rename, add collector, remove
                drop into "Supplementary information" for S-numbered figures
 
-EDITOR         double-click a card · toolbar: B I x² x₂ H, list, Citation, Reference, Find
-               ⌘B ⌘I ⇧⌘= ⌘= (Ctrl on Windows) · ⌘F finds · type @ for suggestions
+EDITOR         double-click a card: the editor opens beside the preview · Focus hides the preview
+               toolbar: B I x² x₂ Ω, H, lists, fn (footnote), comment, Citation, Reference, Find
+               ⌘B ⌘I ⇧⌘= ⌘= (Ctrl on Windows) · ⌘F finds · ⇧⌘F finds in the whole paper
+               type @ for suggestions · +- gives ± · Show marks, Code font · Split or merge…
                saves as you type ("Save as I type" in the footer) · Ctrl/⌘+S saves at once
                Esc saves and closes · word counts below the text and in the Outline
 
@@ -1186,7 +1496,8 @@ FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (
                New figure from panels: drop panel files, drag them into place, letters in reading order
                @fig:id/name prints the panel's letter · Match the text order · Finish in Illustrator
 
-TITLE PAGE     first card of the outline: title, subtitle, authors and affiliations, date, abstract
+TITLE PAGE     first card of the outline: title, subtitle, running title, authors, date, abstract, keywords
+               ORCID iD, email, * corresponding, † equal contribution · saves as you type
                authors are shared by all documents unless "Use a different author list" is ticked
 
 DOCUMENT       ⚙ citation style, labels, figure placement, Word layout or journal template
@@ -1194,15 +1505,20 @@ DOCUMENT       ⚙ citation style, labels, figure placement, Word layout or jour
                Export ▾ Figures for submission… → one TIFF or PDF per figure, legends, source data
 
 WORD REVIEW    Export ▾ Word → co-author edits it → Export ▾ Import Word review…
-               Review tab: Accept / Reject / Accept all · comments: Done · Undo
+               Review tab: Accept / Reject / Accept all (shows the result first) · Undo
+               comments: Done, or Keep in the text to answer in the next Word export
+
+SUBMISSION     Export ▾ Mark as submitted… · Word with changes since submission…
+               Response to reviewers…: paste a report → Split into points → reply under each
 
 SHARED FOLDER  a co-author's change to an open module joins your text at the next save
                red banner "two versions after syncing" → Resolve… → choose where both
                changed → Save merged version (both versions kept in .modpaper/conflicts)
-
-LIVE           Live (top right) → relay address → Start live editing; co-authors join via project.yaml
-               cursors with names in the text · badges on module cards · Stay out / Stop for everyone
+               "new text" on a card: a co-author's words, highlighted in their colour once opened,
+               and their deletions struck through
+               Show authors (above the text) colours each author's words · Change your name
 
 CITE FROM      Citation → Zotero or EndNote tab → search → Add and cite
 ZOTERO/ENDNOTE entries carry a zotero/endnote field and follow their records
+               DOIs or BibTeX: References tab → Add by DOI or BibTeX, or Citation → DOI or BibTeX
 ```

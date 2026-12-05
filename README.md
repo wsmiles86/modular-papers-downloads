@@ -26,7 +26,8 @@ software to install.
   administrator rights).
 
 The app opens on a start window: **New paper**, **Open paper…**, your recent papers, and
-**Try the demo paper**. When a new version is out, the app tells you.
+**Try the demo paper**. The app downloads each new version by itself and installs it when you
+restart.
 
 ## Learn it
 
@@ -50,6 +51,8 @@ The app opens on a start window: **New paper**, **Open paper…**, your recent p
 - **Share the paper folder** with Dropbox, OneDrive, Google Drive or iCloud. If two people save
   the same file at once, the app combines both versions where it can and asks only where you
   both changed the same words.
+- **See who wrote what**: each co-author's words can show in their own colour, and a
+  co-author's new words stay highlighted until you next open the module.
 
 ## License
 

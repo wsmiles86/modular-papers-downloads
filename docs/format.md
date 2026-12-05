@@ -16,6 +16,7 @@ my-project/
   documents/                # one manifest per output document
     journal.yaml
     thesis-ch3.yaml
+  responses/                # letters of response to reviewers, one per submission
   build/                    # exports (safe to delete, ignore in git)
 ```
 
@@ -26,14 +27,25 @@ title: Hypoxia rewires central metabolism in Escherichia coli
 authors:
   - name: Ana Ferreira
     affiliation: Institute of Example Microbiology   # or a list of several
+    orcid: 0000-0002-1825-0097   # optional; or https://orcid.org/0000-0002-1825-0097
+    email: ana.ferreira@example.org   # optional
+    corresponding: true        # optional; one or more authors
+    equalContribution: true    # optional; marks the author †
   - Tomás Lindqvist            # a plain string works too
 bibliography: references.bib   # default
-csl: nature                    # bundled: nature, ieee, apa; or a path to any .csl file
+csl: nature                    # a bundled style's name, or the path of a .csl file (see Citation style)
 modulesDir: modules            # default
 documentsDir: documents        # default
 ```
 
 Affiliations are printed under the author names, numbered (¹, ²) when there is more than one.
+The byline marks a `corresponding` author \*, and the line under the affiliations reads
+"\*Correspondence:" with each corresponding author's name and `email`. Authors with
+`equalContribution` are marked †, with the note "†These authors contributed equally to this
+work." An `orcid` prints as an **iD** after the name, linked to the author's ORCID record; its
+last character is checked as the iD's check digit. An author key of the wrong form (an `orcid`
+that fails the check, `corresponding: yes please`) is reported, and the author is printed
+without it.
 Hidden folders (names starting with a dot) and `node_modules` are skipped when looking for modules.
 
 ### Live editing
@@ -44,11 +56,16 @@ live:
   key: 3q2-7wEXAMPLEkey0Y1mJ4u9n1u8zL5pXz0b2cRvT6s   # 43 characters, made by Start live editing
 ```
 
-With `live:`, the app on each computer that opens the paper joins its live session (see the
-user guide's *Edit live with co-authors*). The key encrypts every message, and derives the
-session's name on the relay; the relay sees neither the key nor the text. Removing the
-setting ends the session on every computer. Each computer's choice to stay out, and the name
-shown beside its cursor, are kept with that computer's preferences, outside the paper folder.
+This version of the app leaves live editing out and opens a paper with this setting as usual,
+through the shared folder. A later version may bring live editing back, through a relay or a
+hosted service.
+
+With `live:`, a server started with live editing on (as the tests start one)
+joins the paper's live session on each computer that opens it. The key encrypts every message,
+and derives the session's name on the relay; the relay sees neither the key nor the text.
+Removing the setting ends the session on every computer. Each computer's choice to stay out,
+and the name shown beside its cursor, are kept with that computer's preferences, outside the
+paper folder.
 
 ### Bibliography entries from Zotero and EndNote
 
@@ -93,7 +110,7 @@ figures:
     source: growth.pzfx        # optional: the Illustrator (.ai) or Prism (.pzfx, .prism) file behind it
     data: [growth.csv, growth.xlsx]  # optional: its data files, one name or a list
     caption: Growth curves under normoxia and hypoxia.
-    width: 80%                 # optional
+    width: 89mm                # optional: the printed width, in mm, cm or % of the page width
     supplementary: true        # optional: number this figure in the S series
     data: [growth.xlsx, raw.csv]   # optional: source data files in this folder (or one name)
   - id: fig:model
@@ -132,6 +149,8 @@ tables:
     file: rates.csv            # .csv (comma or semicolon), .tsv (tab), first row = header;
                                # or .md (a pipe table; it then belongs to this module and is not a module itself)
     caption: Fitted growth parameters.
+    notes: "μ, growth rate; λ, lag time."   # optional: printed in small type under the table
+    landscape: true            # optional: on a page of its own turned sideways
   - id: tbl:inline
     markdown: |                # or write the table inline
       | a | b |
@@ -149,6 +168,16 @@ Overnight cultures were diluted to OD600 0.02 …
 The faster early growth suggests …
 :::
 ```
+
+A table's `notes` print under it in the preview, PDF and HTML, and in Word as paragraphs in the
+*Table Notes* style. With `landscape: true`, Word puts the table, its caption and its notes in
+a section of their own with the page turned sideways, and the Chromium PDF prints them on a
+landscape page. Columns of means with their spread (`43.8 ± 2.1`) are aligned right, with
+no-break spaces around the ±.
+
+A figure's `width` in millimetres or centimetres (`89mm`, `8.9cm`) is its printed width, and the
+Problems list names a PNG or JPEG figure with fewer pixels than 300 dpi needs at
+that width.
 
 Figure files can be PNG, JPG, SVG, PDF, Illustrator (.ai, saved with "Create PDF Compatible
 File" ticked) or TIFF. The preview, Word, HTML and Chromium PDF show a PDF, .ai or TIFF
@@ -237,6 +266,8 @@ Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf
 | `[@fig:a; @fig:b; @fig:c]` | Figs. 1–3 | Runs of 3+ become ranges |
 | `@tbl:rates` | Table 1 | |
 | `@fig:replicates` | Supplementary Fig. S1 | When the figure is supplementary |
+| `@eq:monod` | Eq. 1 | A labelled equation (see [Equations](#equations)) |
+| `[@eq:monod; @eq:yield]` | Eqs. 1 and 2 | Ranges as for figures |
 | `[@smith2020]`, `[@a; @b, p. 3]` | ¹ / [1] / (Smith, 2020) | Pandoc citations, styled by the CSL file |
 | `@fig:missing` | Fig. ?? | Reported in Problems |
 
@@ -244,6 +275,55 @@ Numbers are never written by hand. Each document numbers its own figures and tab
 order of **first mention** in its text, as journals require. Figures that are never
 mentioned come last (and are reported). Supplementary figures and tables get their own S
 series.
+
+### Footnotes and comments
+
+A footnote is written inline, right after its word: `growth^[Measured at 37 °C.]`. Footnotes
+are numbered 1, 2, 3 in documents whose citation style cites by author and year. Where the
+style numbers its citations (its `citation-format` is `numeric`, as in Nature or Vancouver),
+they are marked \*, †, ‡, §, ‖ and #, then doubled (\*\*, ††): Word files get Word's own
+symbol numbering, and the preview, HTML and Chromium PDF the same marks.
+
+A comment on the text is a span before the words it marks, and an empty span after them, with
+the same `id`:
+
+```markdown
+Cells grew [Give the rates here.]{.comment-start id="c1" author="Ana Ferreira" date="2026-11-28T10:15:00Z"}faster[]{.comment-end id="c1"} under hypoxia.
+```
+
+A reply is a `comment-start` span with `parent="c1"` and its own `id`. Word exports carry the
+comments as Word comments; the preview, the other exports and the word counts leave them out.
+
+### Equations
+
+A display equation with a label after its closing `$$`, on the same line or the line below,
+takes a number:
+
+```markdown
+$$ \mu = \mu_{max} \frac{S}{K_s + S} $$ {#eq:monod}
+
+$$
+Y = \frac{X}{S}
+$$
+{#eq:yield}
+```
+
+Labels start with `eq:`. Equations take numbers in the order the document prints them: the
+abstract first, then the modules, with collected parts where they are collected. Equations in
+supplementary modules take the S series. An equation without a label prints without a number,
+and so does a second equation with a label already in use.
+
+Each output places the number at the right of its equation:
+
+| Output | Number |
+|---|---|
+| Preview, HTML and the Chromium PDF | at the right margin, level with the equation |
+| Word | in the right cell of a borderless table with the equation in its middle cell; the table style "Equation Table" can be restyled in a Word template |
+| PDF made by LaTeX, and the Markdown export | as `\tag{1}` |
+| PDF made by typst, ConTeXt and the other engines | after the equation |
+
+`refStyle.eq` sets the label of references to equations (default "Eq."), and
+`refStyle.eqParentheses: true` sets their numbers in parentheses: "Eq. (1)".
 
 ### Parts
 
@@ -261,14 +341,20 @@ both).
 id: journal                    # default: the file name; no / or \, and not starting with "."
 title: Hypoxia rewires central metabolism in Escherichia coli
 subtitle: ...                  # optional
+runningTitle: Hypoxia and metabolism in E. coli   # optional; the short title in page headers
 authors: [...]                 # optional, overrides project.yaml
 date: 2026-11-27               # optional
 abstract: ...                  # optional; may reference figures and cite like the main text
-csl: nature                    # overrides project.yaml
+keywords: [hypoxia, metabolism, oxygen sensing]   # optional; a comma-separated string works too
+wordLimits:
+  abstract: 250                # optional; the Title page counts the abstract's words against it
+csl: plos-one                  # overrides project.yaml (see Citation style)
 bibliography: other.bib        # overrides project.yaml; citations are checked against this file
 referenceDoc: manuscript       # Word layout: standard | manuscript | a .docx or .dotx file
 docx:
   figures: embedded            # embedded | legends: Word exports show each figure's legend alone
+  styles:                      # optional, with a journal template: Word style → template style
+    Heading 1: Els-1storder-head
 figurePlacement: module-end    # module-end | first-mention | document-end
 numberSections: false
 referencesTitle: References
@@ -282,10 +368,12 @@ refStyle:
   captionSeparator: '|'        # "Fig. 1 | Caption"; default "." gives "Figure 1. Caption"
   link: true                   # in-text references link to the float
   panelLetters: lower          # composed figures: lower (a, b, c) | upper (A, B, C)
+  eq: Eq.                      # references to equations; default "Eq."
+  eqParentheses: false         # true gives "Eq. (1)"
   # labels can also be given as { one: Abb., many: Abbn. }
 pdf:
   engine: chromium             # or xelatex / lualatex / tectonic / typst … if installed (a program name on the PATH, not a path)
-  paper: a4                    # a4 | letter
+  paper: a4                    # a4 | letter; also the page of Word exports
   fontSize: 11pt
 structure:
   - section: Introduction
@@ -315,11 +403,45 @@ supplementary:                 # rendered after the references, S-numbered
 Sections can be nested (`children` may contain more sections). A module can appear in any
 number of documents, but only once per document.
 
+The `keywords` follow the abstract as "Keywords: …", and Word files and HTML pages keep them in
+their properties as well. The `runningTitle` prints at the top of each page of a Word export
+whose layout has no header of its own (a journal template's header stays as it is), and at the
+top of each page of a PDF made with the `chromium` engine. HTML and the preview show it above
+the title. The LaTeX and Typst engines keep it as the document's `running-title` metadata only.
+
+### Citation style
+
+`csl`, in project.yaml or a document's manifest (which takes precedence), names the citation
+style (Document settings → *Citation style*):
+
+- The name of a style bundled with Modular Papers, its file name without `.csl`: `nature`,
+  `cell`, `science`, `plos-one`, `elife`, `pnas`, `the-lancet`, `american-medical-association`,
+  `american-chemical-society`, `apa`, `chicago-author-date` and about 25 more, listed in
+  [packages/core/styles/README.md](../packages/core/styles/README.md). `vancouver`, the earlier
+  name of `nlm-citation-sequence`, works as well.
+- The path of a `.csl` file, relative to the paper folder, e.g. `styles/cell-reports.csl`.
+  Document settings download the styles chosen through *Search all styles* into `styles/`.
+  A name without an extension is read as a bundled style's name, even where the paper has a file
+  or folder of that name.
+
+A dependent style holds a journal's title and links to the independent style whose rules it uses
+(`<link rel="independent-parent" href="http://www.zotero.org/styles/cell"/>`). Exports take those
+rules from the parent's file: `<name>.csl` in the dependent style's folder, then in `styles/`,
+then among the bundled styles. Where the dependent style's `default-locale` differs from the
+parent's, the parent's rules are used in the dependent style's locale.
+
+A `csl` that names no file, or a dependent style whose parent is in none of those places, is
+reported. The preview then shows citations in pandoc's default style (Chicago author-date), and
+Word, PDF and HTML exports stop with a message naming the file. The Markdown export keeps its
+citations as `[@key]` and goes ahead.
+
 ### Word layout
 
 `referenceDoc` sets the layout of Word exports (Document settings → *Word layout*):
 
-- `standard`, or no `referenceDoc`: pandoc's plain, single-spaced layout.
+- `standard`, or no `referenceDoc`: the single-spaced layout that comes with Modular Papers,
+  with black serif text, bold headings, upright captions and tables ruled above, below and
+  under the header row.
 - `manuscript`: the manuscript layout for review that comes with Modular Papers. It has
   double-spaced text, line numbers that run through the whole document, page numbers in the
   footer and 2.5 cm (1 in) margins.
@@ -327,6 +449,18 @@ number of documents, but only once per document.
   paper folder, e.g. `templates/journal.docx`. Choosing a template in Document settings copies
   it into `templates/`. pandoc takes the template's styles, margins, header and footer
   (`--reference-doc`), and skips its sample text.
+
+The two built-in layouts print on `pdf.paper`, as does a template without a page size of its
+own.
+
+With a template, each style of the Word file (*Title*, *Heading 1*, *Body Text*, *Image
+Caption*, *Table*…) takes the look of the template style with the closest name. `docx.styles`
+replaces these automatic matches: each line names a style of the Word file and the template
+style for it, as Document settings → *Template styles* writes them. A line whose template style
+is missing from the template falls back to the automatic match. When the template's table style
+draws no lines, tables get a rule above, below and under the header row. With a two-column
+template, the title block (title, authors, date and abstract) stays one column wide, and figures
+fit the column.
 
 ### Figures in Word
 
@@ -380,6 +514,44 @@ Two folders support importing co-authors' edited copies of a Word export (see th
   was imported from; it has no export, and the editor opens it with the paper until one of its
   items is settled.
 
+## Submissions and responses to reviewers
+
+Two folders hold what the user guide describes in *Submit to a journal and revise*:
+
+- `.modpaper/submissions/<document>/<id>.json.gz`: written by **Export → Mark as submitted…**,
+  compressed with gzip. The id is the submission's date and name, such as
+  `2026-06-01-submitted-to-nature`. The record holds `label`, `date` (YYYY-MM-DD), `createdAt`
+  and the document as prepared for export, in pandoc's JSON, with its citations and reference
+  list as the citation style printed them and a fingerprint of each figure's files. The record
+  is complete in itself: the Word file of changes compares the document with it, whatever
+  changed in the bibliography or the figure files since. That Word file carries the submission
+  id as the document property `modpaper-changes-since`, and no export id; to import a
+  co-author's edits, use a copy of a plain Word export. Commit this folder if you share the
+  paper with git, so that co-authors compare with the same submissions.
+- `responses/<document>/<submission id>.md`: the letter of response to the reviewers of that
+  submission. Its front matter names the `document`, `submission`, `label` and `date`. Text
+  before the first heading opens the letter, and each `#` heading starts a reviewer. Under a
+  heading, each quoted passage (lines starting with `>`) is one of the reviewer's points, and
+  the Markdown after it, up to the next quoted passage or heading, is the reply. A line of a
+  reply that starts with `>` or `#` is written with a backslash in front (`\>`).
+
+```markdown
+---
+document: journal
+submission: 2026-06-01-submitted-to-nature
+label: Submitted to Nature
+date: 2026-06-01
+---
+
+Dear Dr Lee, we thank the reviewers for their careful reading.
+
+# Reviewer 1
+
+> 1. The growth curves rest on two replicates.
+
+We added a third replicate (Fig. 1b).
+```
+
 ## Sync conflicts
 
 When a sync service (Dropbox, OneDrive, iCloud, Google Drive, Syncthing, Nextcloud) leaves a file
@@ -390,24 +562,65 @@ as another file. The original is always the one used. Settling a conflict in the
 `modpaper conflicts --keep`) saves both versions and a `log.json` in
 `.modpaper/conflicts/<date and time>/` before writing the result and removing the copy.
 
+The two versions of a document manifest whose `structure` or `supplementary` both changed are
+merged entry by entry, each entry named by its section title, module id or collector: an entry
+keeps the place and the fields of the version that changed them, a section renamed in one
+version is matched by the entries it holds, and entries added in either version join. The rest
+of the manifest is merged line by line. Where both versions moved one entry to different
+places, or changed one field differently, the two outlines are offered as a single choice. A
+merged manifest that lists a module twice, or holds a key twice, is refused.
+
 To merge the two versions against the one they started from, each computer keeps a short history
-of the paper's text files (the last 20 versions, at most 60 days) outside the shared folder: in
+of the paper's text files (the last 50 versions, at most 60 days) outside the shared folder: in
 the desktop app's settings folder, or else in the system cache folder (`~/.cache/modular-papers`,
 `~/Library/Caches/Modular Papers`, `%LOCALAPPDATA%\Modular Papers\Cache`).
+
+## Authors files
+
+Beside each module file the editor keeps `<name>.authors.json` (`discussion.authors.json` next to
+`discussion.md`, `module.authors.json` in a result's folder). It records who wrote which part of
+the module text, for the author colours in the editor (see the user guide, *See who wrote what*).
+Each save from the editor updates it, recording the words the save added under the user's name.
+It holds:
+
+- `authors`: the names, in the order their text first appears.
+- `runs`: `[author, length]` pairs that cover the text from start to end. `author` is an index
+  into `authors`, or `null` where the author is unknown: text written before authors were
+  recorded, or in another app. Lengths count UTF-16 code units.
+- `text`: the module text the runs describe, after the front matter, with `\n` line ends. When
+  the module file has changed since (edited in another app, or synced in ahead of its authors
+  file), the runs are carried over to the module's text word by word, and words added meanwhile
+  count as by an unknown author.
+
+Exports read the module files alone, and deleting an authors file forgets its authors. A copy
+made by a sync service (`discussion.authors-ANA-LAPTOP.json`) is joined into the authors file
+by the editor and removed, with no conflict to settle. Each computer also keeps two notes per
+module beside its history, outside the shared folder: its own copy of the record, which fills
+gaps when a sync service replaces the authors file with an older version, and the module text as
+the editor there last showed it, against which a co-author's new text is found.
 
 ## Problems that are reported
 
 `modpaper check`, the Problems panel and every export report:
 
-- unknown or duplicate module ids, duplicate figure/table ids;
-- references to floats that are not defined anywhere;
-- references to floats whose module is not in this document;
+- unknown or duplicate module ids, duplicate figure/table ids, and an equation label that two
+  equations share;
+- references to floats and equations that are not defined anywhere;
+- references to floats and equations whose module is not in this document;
 - citation keys missing from the document's bibliography, and a missing bibliography file;
 - figures and tables never referenced;
-- missing image, table and source data files, citation styles and Word templates or layouts;
+- missing image, table and source data files, citation styles (and the parent of a dependent
+  style), and Word templates or layouts;
 - a figure's `source:` file missing from the module's folder;
 - figure files to export again: EPS files (for every engine besides LaTeX), Illustrator files
   saved without PDF content and damaged files; and a `page:` past the last page of its file;
 - panel files missing from the module's folder, references to a panel a composed figure
   lacks, and panels first mentioned out of letter order;
+- an author's `orcid` of another form, or with a check digit that shows a typing error;
+- a PNG or JPEG figure with fewer pixels than 300 dpi needs at its printed width in mm or cm;
+- module text that prints otherwise than it reads: a line indented by a tab or four spaces
+  (printed as code), a paragraph joined to the list item above it, and the starter text of
+  earlier versions;
+- a table whose box holds no cells, or text that is not a table;
+- a module whose `title` is an empty string;
 - `collect` nodes with nothing to collect, unclosed parts, invalid YAML.
