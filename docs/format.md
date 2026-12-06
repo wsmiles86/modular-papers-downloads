@@ -17,6 +17,8 @@ my-project/
     journal.yaml
     thesis-ch3.yaml
   responses/                # letters of response to reviewers, one per submission
+  cover-letters/            # the cover letter of each document
+  graphical-abstracts/      # the graphical abstract of each document that has one
   build/                    # exports (safe to delete, ignore in git)
 ```
 
@@ -31,6 +33,7 @@ authors:
     email: ana.ferreira@example.org   # optional
     corresponding: true        # optional; one or more authors
     equalContribution: true    # optional; marks the author †
+    roles: [Conceptualization, Investigation]   # optional; CRediT roles (see Statements)
   - Tomás Lindqvist            # a plain string works too
 bibliography: references.bib   # default
 csl: nature                    # a bundled style's name, or the path of a .csl file (see Citation style)
@@ -102,7 +105,7 @@ wherever the module goes, they go too.
 id: res-growth                 # default: the folder name (module.md) or file name
 type: result                   # result | section
 title: Hypoxia accelerates early growth
-status: draft                  # free text; draft / review / final get colours
+status: draft                  # free text; draft / review / final get colors
 tags: [growth, physiology]
 figures:
   - id: fig:growth             # must start with fig:
@@ -110,9 +113,9 @@ figures:
     source: growth.pzfx        # optional: the Illustrator (.ai) or Prism (.pzfx, .prism) file behind it
     data: [growth.csv, growth.xlsx]  # optional: its data files, one name or a list
     caption: Growth curves under normoxia and hypoxia.
+    alt: Growth curves; cells at 1% oxygen leave lag phase sooner.  # optional: alt text for screen readers
     width: 89mm                # optional: the printed width, in mm, cm or % of the page width
     supplementary: true        # optional: number this figure in the S series
-    data: [growth.xlsx, raw.csv]   # optional: source data files in this folder (or one name)
   - id: fig:model
     file: model.ai             # PNG, JPG, SVG, PDF, Illustrator (.ai) or TIFF
     page: 2                    # optional: the page or artboard of a PDF or .ai file (default 1)
@@ -175,12 +178,12 @@ a section of their own with the page turned sideways, and the Chromium PDF print
 landscape page. Columns of means with their spread (`43.8 ± 2.1`) are aligned right, with
 no-break spaces around the ±.
 
-A figure's `width` in millimetres or centimetres (`89mm`, `8.9cm`) is its printed width, and the
+A figure's `width` in millimeters or centimeters (`89mm`, `8.9cm`) is its printed width, and the
 Problems list names a PNG or JPEG figure with fewer pixels than 300 dpi needs at
 that width.
 
 Figure files can be PNG, JPG, SVG, PDF, Illustrator (.ai, saved with "Create PDF Compatible
-File" ticked) or TIFF. The preview, Word, HTML and Chromium PDF show a PDF, .ai or TIFF
+File" checked) or TIFF. The preview, Word, HTML and Chromium PDF show a PDF, .ai or TIFF
 figure as a PNG made from it (at 300 dpi for Word and HTML), and the LaTeX engines get the
 PDF itself or a PDF of the page that `page:` names (and a PNG of a TIFF); the other
 `pdf.engine` programs get PNGs, and typst the files themselves. These PNG and PDF copies are
@@ -209,10 +212,13 @@ A figure's `layout:` takes the place of its `file:`: the panels, labels, arrows 
 that the figure composer arranges on a page. The editor writes it, and the keys above read as
 follows:
 
-- Positions and sizes are in millimetres from the page's top left corner; text sizes and line
-  widths are in points. A label's `at` is the left end of its baseline (its centre or right end
-  with `align: centre` or `right`), and `rotate` turns it anticlockwise in degrees.
-- Each panel's image fits inside its frame (`at`), keeping its shape, centred.
+- Positions and sizes are in millimeters from the page's top left corner; text sizes and line
+  widths are in points. A label's `at` is the left end of its baseline (its center or right end
+  with `align: centre` or `right`), and `rotate` turns it counterclockwise in degrees.
+- Each panel's image fits inside its frame (`at`), keeping its shape, centered.
+- The keys `colour` and `letterColour` and the value `centre` keep the spelling of the
+  format's first version. A color is a name (black, white, gray or grey, red, blue, green,
+  orange, magenta, yellow, cyan) or a hex value such as `#1f77b4`.
 - Letters run in reading order: rows from top to bottom, then left to right. The document's
   `refStyle.panelLetters` sets their case.
 - A panel's `name` has two characters or more: letters, digits, `-` and `_`, starting with a
@@ -223,7 +229,7 @@ follows:
   "**a**, Growth curves." with lower-case letters, "(A) Growth curves." with upper case.
 - A scale bar's length comes from `umPerPx`, or else from the pixel size in a TIFF saved by
   Fiji, ImageJ or as an OME-TIFF. Its default place is the image's bottom right corner; `at`
-  names the left end of the bar in millimetres.
+  names the left end of the bar in millimeters.
 - Every output draws the layout as one PDF, kept in the cache folder named above: panels from
   PDF and .ai files stay vector drawings, and text uses Arial (Liberation Sans on a computer
   without Arial). Word, HTML and Chromium PDF exports get a 300 dpi PNG of it, LaTeX engines
@@ -252,7 +258,8 @@ Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf
 - "Figure legends.docx" and "Figure legends.txt": each figure's label and caption, with the
   citation numbers of the paper, in the document's Word layout;
 - the source data files (`data:`);
-- with `--tables`, each table as "Table 1.docx".
+- with `--tables`, each table as "Table 1.docx";
+- the document's `graphicalAbstract`, as "Graphical abstract.png" (or the type of its picture).
 
 ### References in the text
 
@@ -266,7 +273,7 @@ Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf
 | `[@fig:a; @fig:b; @fig:c]` | Figs. 1–3 | Runs of 3+ become ranges |
 | `@tbl:rates` | Table 1 | |
 | `@fig:replicates` | Supplementary Fig. S1 | When the figure is supplementary |
-| `@eq:monod` | Eq. 1 | A labelled equation (see [Equations](#equations)) |
+| `@eq:monod` | Eq. 1 | A labeled equation (see [Equations](#equations)) |
 | `[@eq:monod; @eq:yield]` | Eqs. 1 and 2 | Ranges as for figures |
 | `[@smith2020]`, `[@a; @b, p. 3]` | ¹ / [1] / (Smith, 2020) | Pandoc citations, styled by the CSL file |
 | `@fig:missing` | Fig. ?? | Reported in Problems |
@@ -346,8 +353,18 @@ authors: [...]                 # optional, overrides project.yaml
 date: 2026-11-27               # optional
 abstract: ...                  # optional; may reference figures and cite like the main text
 keywords: [hypoxia, metabolism, oxygen sensing]   # optional; a comma-separated string works too
-wordLimits:
-  abstract: 250                # optional; the Title page counts the abstract's words against it
+graphicalAbstract:             # optional; the Title page sets it
+  file: graphical-abstracts/journal.png   # PNG, JPEG, TIFF or PDF, in the paper folder
+  alt: Oxygen in, faster growth out.      # optional: alt text for screen readers
+journal: nature                # optional; a journal profile (see Journal profiles)
+statements:                    # optional (see Statements)
+  data: The data are available in Zenodo at https://doi.org/10.5281/zenodo.1234567.
+  funding:
+    - { funder: Wellcome Trust, grant: 212345/Z/18/Z }
+  competing: The authors declare no competing interests.
+wordLimits:                    # optional; each in place of the journal's limit
+  abstract: 250                # the Title page and the Problems list count the abstract's words against it
+  main: 3000                   # the Problems list counts the main text against it
 csl: plos-one                  # overrides project.yaml (see Citation style)
 bibliography: other.bib        # overrides project.yaml; citations are checked against this file
 referenceDoc: manuscript       # Word layout: standard | manuscript | a .docx or .dotx file
@@ -409,6 +426,67 @@ whose layout has no header of its own (a journal template's header stays as it i
 top of each page of a PDF made with the `chromium` engine. HTML and the preview show it above
 the title. The LaTeX and Typst engines keep it as the document's `running-title` metadata only.
 
+A figure's `alt` goes into PDF (tagged), Word and HTML exports with its picture, where screen
+readers read it in place of the picture; without one, they read the caption. The
+`graphicalAbstract` is sent with the figures for submission (see Figure files for a journal) and
+printed in no export. The Title page saves its picture as `graphical-abstracts/<document>.png`
+(or `.jpg`, `.tif`, `.pdf`), in place of the document's earlier one, and the Problems list says
+when a PNG or JPEG picture has fewer pixels than the journal asks for, or another shape.
+
+### Journal profiles
+
+`journal` names the journal the document is written for, by its profile's name: `biophysical-journal`,
+`cell`, `current-biology`, `elife`, `journal-of-biological-chemistry`, `nature`,
+`nature-communications`, `nucleic-acids-research`, `plos-biology`, `plos-one`, `pnas`, `science`,
+`the-embo-journal` or `the-protein-journal` (`modpaper journals` lists them). A profile holds the
+journal's citation style, figure label, caption style, panel letters, figure placement, section
+numbers and Word layout at first submission, which Document settings write into the manifest's
+own keys when the journal is chosen. The manifest's keys stay in charge: changing `csl` keeps the journal.
+
+`modpaper check`, the Problems list and every export compare the document with the profile's
+limits, where the journal sets them: the title's characters or words (the document's `title`, or
+project.yaml's), the abstract's words, the main text's words as the journal counts them (for
+example without the Methods and the legends), each main figure or table legend's words, the
+figures and tables of the main text, the references cited, the number of keywords and the running
+title's characters. Where the journal asks for an abstract of a range of words, as
+`the-protein-journal` does, an abstract with fewer words is reported too. `wordLimits` replaces the journal's limit for the abstract (`abstract`) and
+the main text (`main`); `main` without a journal counts the main text apart from the abstract,
+the Methods, the legends and the references. A `journal` that names no profile is reported.
+
+Each profile records the day its values were checked against the journal's instructions for
+authors, which Document settings link to. The profiles of `current-biology`, `elife`,
+`journal-of-biological-chemistry`, `nucleic-acids-research` and `the-embo-journal` hold the
+citation style alone until their guides are checked: they set `csl` and check no limits.
+
+For a profile whose guide is checked, `modpaper check` and the Problems panel add a submission
+checklist: the title, authors with affiliations, a corresponding author's email, the abstract,
+keywords and running title, the limits above, the sections the journal asks for (matched among
+the main text's headings, without their numbers), the statements it prints, figures and tables
+cited, figures at 300 dpi or more, citations found in the bibliography, the cover letter and
+suggested reviewers where the journal asks for them (from `cover-letters/<document>.md`), and what
+the journal takes beside the manuscript, such as a reporting summary. The checklist reports; it
+adds no problems.
+
+### Statements
+
+`statements` holds the statements journals ask for, each as Markdown: `data` (data
+availability), `code` (code availability), `competing` (competing interests), `ethics` (ethics
+approval), `contributions` (author contributions) and `funding`. `funding` is either the
+statement's text or a list of grants, each a `funder` with an optional `grant` number, which
+prints as "This work was supported by Wellcome Trust (grant 212345/Z/18/Z) and EMBO."
+Without `contributions`, the author contributions are written from each author's `roles`, the
+CRediT roles in any spelling of their dashes and "and" ("Writing - review and editing"), with
+roles outside the taxonomy printed as written: "Ana Ferreira: Conceptualization, Investigation."
+
+Each statement with text prints as an unnumbered section, under the headings "Data
+availability", "Code availability", "Author contributions", "Funding", "Competing interests" and
+"Ethics approval" in that order, before the references. A document's journal profile sets its own
+headings and order, puts some statements after the references (`nature`, `science`), prints
+those it gives one heading as one section (the data and code availability of `cell` and
+`biophysical-journal`), prints them all under one heading with each under its own subheading
+(`the-protein-journal`: "Statements and Declarations") and leaves out those the journal takes in
+its submission form (`plos-one`, `plos-biology`). Keys the Title page does not edit are kept.
+
 ### Citation style
 
 `csl`, in project.yaml or a document's manifest (which takes precedence), names the citation
@@ -416,7 +494,7 @@ style (Document settings → *Citation style*):
 
 - The name of a style bundled with Modular Papers, its file name without `.csl`: `nature`,
   `cell`, `science`, `plos-one`, `elife`, `pnas`, `the-lancet`, `american-medical-association`,
-  `american-chemical-society`, `apa`, `chicago-author-date` and about 25 more, listed in
+  `american-chemical-society`, `apa`, `chicago-author-date` and about 30 more, listed in
   [packages/core/styles/README.md](../packages/core/styles/README.md). `vancouver`, the earlier
   name of `nlm-citation-sequence`, works as well.
 - The path of a `.csl` file, relative to the paper folder, e.g. `styles/cell-reports.csl`.
@@ -552,10 +630,33 @@ Dear Dr Lee, we thank the reviewers for their careful reading.
 We added a third replicate (Fig. 1b).
 ```
 
+- `cover-letters/<document>.md`: the document's cover letter. Its front matter names the
+  `document`, the `editor` the letter greets ("Dear Dr Jane Smith,", or "Dear Editor," without
+  one), the `reviewers` the authors suggest and those to `exclude`, each with `name`,
+  `institution`, `email`, `orcid` and `reason`. The Markdown after it is the letter's
+  paragraphs; the date, the greeting and the signature of the corresponding authors are added
+  when it is exported. A passage in square brackets, such as `[Why the finding matters.]`, is
+  left to write, and the submission checklist names it.
+
+```markdown
+---
+document: journal
+editor: Dr Jane Smith
+reviewers:
+  - name: Ravi Patel
+    institution: University of Example
+    email: ravi.patel@example.edu
+    reason: Works on bacterial metabolism under low oxygen
+---
+
+Please consider our manuscript, “Hypoxia rewires central metabolism in Escherichia coli”, for
+publication as an Article in Nature.
+```
+
 ## Sync conflicts
 
 When a sync service (Dropbox, OneDrive, iCloud, Google Drive, Syncthing, Nextcloud) leaves a file
-in two versions, the copy is recognised by its name, such as `module (Ana's conflicted copy
+in two versions, the copy is recognized by its name, such as `module (Ana's conflicted copy
 2026-11-28).md`, `module-ANA-LAPTOP.md`, `module.sync-conflict-20261128-101500-ABCDEFG.md`,
 `module [Conflict].md` or `module 2.md`, and modules and documents also by having the same `id`
 as another file. The original is always the one used. Settling a conflict in the editor (or with
@@ -579,7 +680,7 @@ the desktop app's settings folder, or else in the system cache folder (`~/.cache
 
 Beside each module file the editor keeps `<name>.authors.json` (`discussion.authors.json` next to
 `discussion.md`, `module.authors.json` in a result's folder). It records who wrote which part of
-the module text, for the author colours in the editor (see the user guide, *See who wrote what*).
+the module text, for the author colors in the editor (see the user guide, *See who wrote what*).
 Each save from the editor updates it, recording the words the save added under the user's name.
 It holds:
 
@@ -598,6 +699,24 @@ by the editor and removed, with no conflict to settle. Each computer also keeps 
 module beside its history, outside the shared folder: its own copy of the record, which fills
 gaps when a sync service replaces the authors file with an older version, and the module text as
 the editor there last showed it, against which a co-author's new text is found.
+
+## Reference checks
+
+`.modpaper/reference-check.json` keeps what Crossref and doi.org answered when the author last
+clicked **Check references** in the References tab. Nothing else in the app reaches them. It is
+plain JSON, shared with co-authors who share the folder; delete it to forget the answers.
+
+- `dois`: by DOI in small letters, each with `checked` (the day, YYYY-MM-DD) and `status`:
+  `crossref` (Crossref holds the work), `elsewhere` (doi.org resolves it through another agency,
+  such as DataCite) or `missing` (doi.org knows no such DOI). A work Crossref holds adds its
+  `title`; its `fields` as BibTeX names them (`journal`, `year`, `volume`, `number`, `pages`);
+  and `notices`, each with `type` (`retraction`, `partial-retraction`, `withdrawal`, `removal`
+  or `expression-of-concern`), the notice's `doi` and its `date`, as publishers and Retraction
+  Watch record them.
+- `documents`: by document id, the day of its last check.
+
+The findings are read again from the `.bib` file each time: a corrected entry loses its finding,
+and a cited DOI that has no answer yet is listed as added since the check.
 
 ## Problems that are reported
 
@@ -618,9 +737,29 @@ the editor there last showed it, against which a co-author's new text is found.
   lacks, and panels first mentioned out of letter order;
 - an author's `orcid` of another form, or with a check digit that shows a typing error;
 - a PNG or JPEG figure with fewer pixels than 300 dpi needs at its printed width in mm or cm;
+- a `graphicalAbstract` whose picture is not in the paper folder, or, as a PNG or JPEG picture,
+  has fewer pixels or another shape than the document's journal asks for;
 - module text that prints otherwise than it reads: a line indented by a tab or four spaces
   (printed as code), a paragraph joined to the list item above it, and the starter text of
   earlier versions;
 - a table whose box holds no cells, or text that is not a table;
 - a module whose `title` is an empty string;
-- `collect` nodes with nothing to collect, unclosed parts, invalid YAML.
+- what runs over the limits of the document's journal or its own `wordLimits` (see Journal
+  profiles), and a `journal` that names no profile;
+- `collect` nodes with nothing to collect, unclosed parts, invalid YAML;
+- as information, the consistency of the writing, read in the order the paper prints it (the
+  supplement and the abstract on their own): an abbreviation used before its definition, defined
+  twice, defined and not used again, or in capitals and used without a definition (apart from
+  common ones such as DNA and PCR); a number set against its unit, a u for micro, and a unit written two
+  ways (°C, ml and mL); a species in roman, or a species or gene in italics in one place and in
+  roman in another; and a word spelled two ways, British and American or hyphenated and joined.
+
+The Problems panel also lists what the last **Check references** found (see Reference checks).
+
+`modpaper check` and the Problems panel also check each figure the document prints, at the size
+it prints: text smaller than the journal's smallest (5 pt without a journal) and lines thinner
+than its thinnest (0.25 pt without one), read from PDF and Illustrator files and from a composed
+figure's letters, labels, arrows and scale bars; and, in every figure, colors that readers with
+red–green color blindness take for one another. A figure prints at its `width` in mm, cm or
+inches; without one, a PDF figure up to 190 mm wide prints at its own size. A panel prints at the
+size its frame gives it.

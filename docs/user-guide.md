@@ -72,7 +72,7 @@ puts together. Each Word habit has its place here:
 
 1. Export the figure as a PDF (Illustrator: *File → Save a Copy…* with *Adobe PDF*; Prism:
    *File → Export…* with *PDF*), or save the `.ai` file with **Create PDF Compatible File**
-   ticked.
+   checked.
 2. In the module editor, drop that file on the figure's thumbnail, or click the thumbnail and
    choose the file.
 3. To update the figure, export it again under the same name into the module's folder (the
@@ -163,6 +163,12 @@ Paper** (back to the start window). When you export, the app asks where to save 
 needed. The first time a paper opens, a short tour points out the parts of the screen, each
 compared with Word; **Help → Show the Tour Again** (or **?** → **Show the tour again** in the
 editor) repeats it.
+
+**Help → Report a Problem…** (or **?** → **Report a problem…** in the editor) asks what happened,
+then opens an email to the developer in your email app, with your description, the app's version
+and your computer's system. For the report, the app saves a copy of its log, a file of what went
+wrong in the app, and shows it in its folder: attach that file before you send the email. The
+email goes only when you send it.
 
 Right-click in a text box for **Cut**, **Copy**, **Paste** and **Select All**, as in Word.
 On a word underlined in red, the same menu lists spelling suggestions (click one to replace
@@ -293,9 +299,11 @@ the first section. Its editor has:
 | **Title** and **Subtitle** | As they should be printed |
 | **Running title** | The short title journals print at the top of each page. PDFs print it at the top of each page, and so do Word files in the built-in layouts (a journal's Word template keeps its own header). The preview shows it above the title |
 | **Date** | Any text, e.g. "1 December 2026" or "Draft, December 2026" |
-| **Authors** | **Add author** for each person: a name, their affiliations (one per line), their **ORCID iD** and **Email**. Tick **Corresponding author** for each author readers write to, and **Contributed equally** for authors who share a position. The arrows change the order; × removes an author |
+| **Authors** | **Add author** for each person: a name, their affiliations (one per line), their **ORCID iD** and **Email**. Check **Corresponding author** for each author readers write to, and **Contributed equally** for authors who share a position. **Contributions** lists the 14 CRediT roles, such as *Conceptualization* and *Writing – original draft*: check each author's. The arrows change the order; × removes an author |
 | **Abstract** | Written as a module's text, with the same toolbar: bold, italics, superscript, **Citation** and **Reference**, and suggestions as you type `@`. It can cite (`[@key]`) and refer to figures (`@fig:id`), and is numbered with the rest of the paper. The count above it shows its words, and the journal's limit once you fill in **Abstract word limit** |
 | **Keywords** | Separated by commas, e.g. `hypoxia, metabolism, oxygen sensing` |
+| **Graphical abstract** | Where the journal chosen in ⚙ asks for one, such as Cell: **Choose…** a PNG, JPEG, TIFF or PDF picture, and write its alt text (see [Add a graphical abstract](#add-a-graphical-abstract)) |
+| **Statements** | The data and code availability, funding, competing interests, ethics approval and author contributions that journals ask for (see [Write the statements](#write-the-statements)) |
 
 The Title page saves as you type, as the module editor does: a few seconds after each pause,
 when you close it, and when you switch to another window. **Save title page** saves at once and
@@ -304,13 +312,13 @@ editors. An author with an ORCID iD of the wrong form, an email address without 
 no name waits in red until the field is complete, and the other fields save meanwhile. Each
 value is saved where it belongs:
 
-- The title, subtitle, running title, date, abstract, keywords and word limit belong to the
-  document you are working on (its file in `documents/`), so your article and your thesis
+- The title, subtitle, running title, date, abstract, keywords, word limit, graphical abstract
+  and statements belong to the document you are working on (its file in `documents/`), so your article and your thesis
   chapter can each have their own.
 - The authors are shared by all documents in the paper (they are saved in `project.yaml`).
   For a document with a different author list, a thesis chapter with only you on it for
-  instance, tick **Use a different author list for this document**: the list is then saved
-  with that document only, and the other documents keep the shared one. Untick it to go back
+  instance, check **Use a different author list for this document**: the list is then saved
+  with that document only, and the other documents keep the shared one. Uncheck it to go back
   to the shared list.
 
 When a co-author changes the title page at the same time, in a shared folder, the editor joins
@@ -324,6 +332,39 @@ contributed equally are marked †, with the note *†These authors contributed 
 work.* An ORCID iD prints as a green **iD** after the name, linked to the author's ORCID record.
 The keywords follow the abstract as *Keywords:*. Word files keep the keywords, the authors'
 names and the running title in their properties as well (**File → Info** in Word).
+
+### Add a graphical abstract
+
+Cell asks for a graphical abstract, and Biophysical Journal takes one: a single picture that sums
+up the paper. With either journal chosen in ⚙, the Title page shows **Graphical abstract** under
+the keywords, with the size the journal asks for. Make the picture in PowerPoint, Illustrator or
+BioRender, export it as PNG, JPEG, TIFF or PDF, and click **Choose…** (or the empty thumbnail) to
+add it. It is copied into the paper's `graphical-abstracts/` folder, named after the document,
+and **Replace…** puts a new version in its place. Write its **alt text** below it: a sentence
+or two on what the picture shows, for readers who use a screen reader.
+
+**Problems** says when a PNG or JPEG picture has fewer pixels than the journal asks for, or
+another shape: Cell asks for a square of 1,200 × 1,200 pixels or more. **Export ▾ → Figures for
+submission…** puts the picture in the zip as *Graphical abstract.png* (or .jpg, .tif, .pdf),
+ready to upload beside the figures. **Remove** takes it off the Title page, and the file stays
+in the folder.
+
+### Write the statements
+
+Under **Statements** on the Title page, write each statement as it should be printed, such as
+*The authors declare no competing interests.* For **Funding**, **Add grant** for each grant,
+with its funder and number: the paper prints *This work was supported by the Wellcome Trust
+(grant 212345/Z/18/Z) and EMBO.* Left empty, **Author contributions** is written from each
+author's checked **Contributions**, as the gray text in the field shows: *Ana Ferreira:
+Conceptualization, Investigation. Tomás Lindqvist: Formal analysis.*
+
+The paper prints each statement with text under its own heading, before the references. With a
+journal chosen in ⚙, the statements take the journal's headings and order, and those the journal
+places after the references print there, as in *Nature*. *The Protein Journal* prints them all
+under one heading, *Statements and Declarations*, each under its own subheading. *PLOS ONE* and
+*PLOS Biology* take the data availability, funding, competing interests and author contributions
+in their submission form, so the paper leaves those out; the Title page says so, and keeps them
+ready to copy.
 
 You can also edit `project.yaml` in any text editor (File → **Show in Finder/Explorer** takes
 you to the folder); the app notices the change straight away:
@@ -345,7 +386,7 @@ csl: nature          # a bundled style (nature, cell, plos-one, apa…) or a .cs
 
 Replace `references.bib` with your own BibTeX file. From **Zotero**, the best way is the
 free *Better BibTeX* plugin: right-click your collection → *Export Collection…* → format
-*Better BibTeX*, tick **Keep updated**, and save it as `references.bib` in the project
+*Better BibTeX*, check **Keep updated**, and save it as `references.bib` in the project
 folder. Zotero then rewrites the file whenever you add a reference, and Modular Papers picks
 up the change immediately. Mendeley, EndNote, Paperpile and JabRef can all export BibTeX
 too.
@@ -374,10 +415,36 @@ Each new entry gets a citation key in the form your `.bib` file already uses (`s
 the file has already, with the same DOI, or the same title and year, keeps its entry, and the
 app names its key.
 
+### Check references
+
+Before you submit, the **References** tab checks the references the document cites. Click
+**Check references**: the app asks Crossref about each reference with a DOI, one after another,
+and doi.org about a DOI that Crossref does not hold, so the check needs an internet connection
+and takes a moment for each reference. Crossref and doi.org hear from the app only when you
+click. The check looks for:
+
+- **Retracted papers**: a paper retracted, partly retracted or withdrawn, from the notices that
+  publishers and Retraction Watch give Crossref, such as *alvarez2019 was retracted on 3 May
+  2024*. Replace the reference, or say in the text that the paper is retracted. An expression of
+  concern is noted as information.
+- **DOIs that resolve nowhere**: a DOI that doi.org does not know, often one mistyped.
+- **DOIs of another paper**: a DOI whose record at Crossref has another title than the entry.
+- **Missing details**: an entry without what its citation prints, such as an article's journal,
+  volume or pages, or a book's publisher. Where Crossref has them, **Fill in from Crossref** adds
+  them to the .bib file. An entry that follows Zotero or EndNote is filled in there, as the app
+  says.
+
+The References tab marks each entry with what the check found, such as **Retracted**, and the
+Problems list names it: click a finding there to open the References tab. The answers stay in the paper folder, in `.modpaper/reference-check.json`,
+for the next time you open the paper and for co-authors who share the folder. Correct an entry
+and its finding goes; a reference added after the check counts as added since, until you check
+again. With a journal chosen, the checklist asks for a check, and counts it once a check covers
+every cited DOI and finds no retracted paper and no wrong DOI.
+
 ### Cite straight from Zotero or EndNote<a id="cite-from-zotero-or-endnote"></a>
 
 The **Insert citation** dialog searches your Zotero or EndNote library too. Click **Zotero**
-or **EndNote** at the top of the dialog, type an author, a title word or a year, tick the
+or **EndNote** at the top of the dialog, type an author, a title word or a year, check the
 references you want and click **Add and cite**. Each reference joins the document's `.bib`
 file and is cited at the cursor in one step.
 
@@ -435,7 +502,7 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 | **⚙** | Document settings: citation style, figure labels, figure placement |
 | **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown |
 | Magnifier, next to **Export ▾** | **Find in the whole paper** (⇧⌘F, or Ctrl+Shift+F on Windows): search and replace in every module (see [Write the text](#write-the-text)) |
-| **?** | This user guide, [Coming from Word](#coming-from-word), the keyboard shortcuts, and **Show the tour again** |
+| **?** | This user guide, [Coming from Word](#coming-from-word), the keyboard shortcuts, **Show the tour again** and **Report a problem…** |
 | **Library** (left) | All your modules. The *References* tab lists your bibliography |
 | **Outline** (middle) | The structure of the current document, with its word counts. Drag cards here. The **Title page** card at the top holds the title, authors, date and abstract |
 | **Preview** (right) | What the paper looks like right now |
@@ -512,7 +579,7 @@ writes, and you can also type it yourself. Subscript on a formula subscripts its
 **How the text reads.** The text box shows the module much as the paper prints it: a figure
 reference reads as its number in the open document (*Fig. 2b*), a citation as its number or as
 *Dubois et al. 2020*, italics and bold without their marks, a heading without its `#`, and a
-methods or discussion part as a labelled box. The Markdown under each of them comes back where
+methods or discussion part as a labeled box. The Markdown under each of them comes back where
 the cursor or the selection touches it, so you can still edit it. **Show marks** above the text
 shows all the Markdown, as the file holds it, and **Code font** writes in letters of one width,
 as in a code editor. The app remembers both.
@@ -520,7 +587,7 @@ as in a code editor. The app remembers both.
 **Symbols.** Click **Ω** for µ, °, °C, ±, ×, the minus sign, ≈, ≤, Greek letters, arrows and
 other marks, in groups: Units, Mathematics, Greek, Arrows and Marks. Click one to put it in at
 the cursor. As you type, `+-` (or `+/-`) becomes ±, `->` becomes →, `<=` becomes ≤, `>=` becomes
-≥ and `!=` becomes ≠. To type these as written, untick **Replace as you type** at the bottom of
+≥ and `!=` becomes ≠. To type these as written, uncheck **Replace as you type** at the bottom of
 the palette; the app remembers it.
 
 **Footnotes.** Click **fn** after a word: the note's text goes between the brackets of
@@ -546,7 +613,7 @@ with the first row as its header; for a numbered table with a caption, paste the
 **Tables** instead (see [Add tables](#add-tables)).
 
 **Insert citation.** Click **Citation**, then search the document's bibliography by author,
-title, year or key. Tick one or several references and click **Insert citation** (or press
+title, year or key. Check one or several references and click **Insert citation** (or press
 **Enter**). They go in at the cursor as one citation, `[@smith2020; @lee2021]`. With the cursor
 inside a citation or right next to one, the new references join it:
 `[@smith2020]` becomes `[@smith2020; @lee2021]`.
@@ -570,7 +637,7 @@ expression** narrow the search. **Esc** closes the panel.
 Windows), also while you write. It searches the titles, text and figure and table captions of
 every module, and lists the matches by module in the order the paper prints them. Click a match
 to open its module there. Fill in **Replace with** and click **Replace all…**: the app says how
-many matches in how many modules it will change, and **Undo** in the message afterwards brings
+many matches in how many modules it will change, and **Undo** in the message afterward brings
 the text back.
 
 **Comments.** Select some text and click the speech bubble (⌥⌘M, or Ctrl+Alt+M on Windows),
@@ -587,7 +654,7 @@ module and click **Split**. The text from that line on becomes a new module righ
 one, in every document, and the figures and tables that only that text cites go with it. To
 join two modules, open the first one and click **Merge "…" into this**: the next module's
 text, figures and tables join the end of this one, and its module file goes. The message
-afterwards offers **Undo**.
+afterward offers **Undo**.
 
 **Word count.** Below the text box you see the number of words in the module and in the current
 selection. The Outline shows the document's counts under its header, split as journals count
@@ -653,7 +720,7 @@ where $S$ is the substrate concentration.
 The label starts with `eq:`, and you type it in the text to refer to the equation: `@eq:monod`
 prints "Eq. 1", and `[@eq:monod; @eq:yield]` prints "Eqs. 1 and 2". Equations take numbers in
 the order the paper prints them, and equations in the supplement take their own series: S1, S2.
-An equation without a label prints without a number. Typing **@** offers each labelled equation
+An equation without a label prints without a number. Typing **@** offers each labeled equation
 with its current number.
 
 In the preview, the PDF and the web page, the number stands at the right margin. In Word, each
@@ -672,13 +739,17 @@ label, and each label that two equations share.
    `fig:growth`. Pick something meaningful; it never appears in the paper.
 4. Write the **caption** *without* a number. "Fig. 1 |" is added for you. Bold panel
    letters work: `**a**, Growth curves. **b**, Doubling times.`
-5. Optional: a **printed width**, and the **Supplementary** box for figures that belong to
+5. Write the **alt text**: what the figure shows, in a sentence or two, for readers who use a
+   screen reader, such as *Growth curves; cells at 1% oxygen leave lag phase two hours
+   sooner.* PDF, Word and HTML exports carry it with the picture, where screen readers read it
+   in place of the picture; a figure without alt text gives its caption instead.
+6. Optional: a **printed width**, and the **Supplementary** box for figures that belong to
    this result but should appear in the supplement (as "Supplementary Fig. S1"). The width
    list offers **Page width**, the one-column, 1.5-column and two-column widths of the main
-   journals in millimetres, and **Other width…** for your own, such as `80mm` or `80%`. With a
-   width in millimetres, **Problems** says when a PNG or JPEG picture has too few pixels for
+   journals in millimeters, and **Other width…** for your own, such as `80mm` or `80%`. With a
+   width in millimeters, **Problems** says when a PNG or JPEG picture has too few pixels for
    300 dpi at that width, and how many it needs.
-6. The figure is saved once it has a valid id and an image file: with **Save as I type**
+7. The figure is saved once it has a valid id and an image file: with **Save as I type**
    on, a few seconds after your last change; otherwise when you click **Save**. Until then, its
    highlighted fields say what it still needs, and the rest of the module saves as usual.
 
@@ -708,9 +779,9 @@ preview shows the new version.
 - **Graphs and drawings: export a PDF.** A PDF keeps lines and text sharp at every size. In
   Illustrator choose *File → Save a Copy…* with the format *Adobe PDF*; in Prism choose
   *File → Export…* with the format *PDF*.
-- **Illustrator files: tick "Create PDF Compatible File"** in the Illustrator Options dialog
-  when you save (Illustrator ticks it by default). The app reads that PDF content. For an .ai
-  file saved without it, the Problems panel asks you to re-save it with the box ticked, or to
+- **Illustrator files: check "Create PDF Compatible File"** in the Illustrator Options dialog
+  when you save (Illustrator checks it by default). The app reads that PDF content. For an .ai
+  file saved without it, the Problems panel asks you to re-save it with the box checked, or to
   export a PDF.
 - **Several artboards or pages:** a figure shows page 1 of its file. For another page, add
   `page:` to the figure in the module file, e.g. `page: 2` for the second artboard
@@ -788,8 +859,8 @@ so a new export from Prism shows in the figure by itself.
 **Panel letters** run in reading order: rows from top to bottom, then left to right. Move a
 panel and the letters follow. The **Panel letters** setting in **⚙** picks bold a, b, c
 (Nature) or A, B, C (PLOS, eLife, Cell, Science). A new panel with a dark corner, such as a
-fluorescence micrograph, gets a white letter; a panel's own settings change the colour, or
-leave a colour key without a letter.
+fluorescence micrograph, gets a white letter; a panel's own settings change the color, or
+leave a color key without a letter.
 
 **Panels by name.** Each panel has a short name, taken from its file name, such as
 `growth-curves`. **Insert reference** lists the panels with their current letters ("Fig. 2b —
@@ -810,7 +881,7 @@ keep their places on the page, so check them after the swap.
   in `1% O~2~`, and turn a label by 90° for an axis title.
 - **Arrow** and **Line** draw from the point you press to the point you release.
 - **Scale bar** adds a bar to the selected micrograph. The app reads the pixel size from
-  TIFFs saved by Fiji or ImageJ and from OME-TIFFs; for other images, type the micrometres
+  TIFFs saved by Fiji or ImageJ and from OME-TIFFs; for other images, type the micrometers
   per pixel. Choose a length, such as 20 µm, and the bar takes its size from the image's
   printed width. On a dark image the bar and its length come in white.
 
@@ -887,7 +958,7 @@ not collect simply stays inside the module text.
 
 ### Status and tags
 
-**Status** (draft / review / final) appears as a coloured label on the card; use it to see
+**Status** (draft / review / final) appears as a colored label on the card; use it to see
 at a glance what still needs work. **Tags** make the Library search more useful.
 
 ## 6. Arrange the paper<a id="arrange-the-paper"></a>
@@ -966,6 +1037,8 @@ flashes when its number changes, so you can see the effect of a move immediately
 The bar at the bottom says "None. All references resolve." when everything is consistent.
 Otherwise click it to see the list; click a problem to select (and sometimes open) the
 module concerned. A problem on a line of the text opens the module at that line.
+With a journal chosen, the bar also counts the parts of its submission checklist that are done
+(see [Check the paper before you submit](#check-the-paper-before-you-submit)).
 
 | Problem | What it means | What to do |
 |---|---|---|
@@ -975,17 +1048,31 @@ module concerned. A problem on a line of the text opens the module at that line.
 | *fig:x is never referenced in the text* | Journals require every figure to be cited | Add a reference, or remove the figure |
 | *Figure file "…" not found* | The image is missing from the module folder | Upload it again in the editor |
 | *Add the citation style file "…" to the paper folder, or choose another style in Document settings* | The document's style file is missing: deleted, or not synced yet. The preview shows pandoc's default style until it is back | Choose another style in ⚙, or add the file; Word, PDF and HTML exports need the style |
-| *Figure file "….ai" for fig:x: Re-save this .ai file with "Create PDF Compatible File" ticked, or export a PDF* | Illustrator saved the file without its PDF content | Re-save it in Illustrator with the box ticked, or export a PDF |
+| *Figure file "….ai" for fig:x: Re-save this .ai file with "Create PDF Compatible File" checked, or export a PDF* | Illustrator saved the file without its PDF content | Re-save it in Illustrator with the box checked, or export a PDF |
 | *Figure file "….eps" for fig:x: Export this figure from Illustrator or Prism as a PDF…* | EPS files show in LaTeX PDFs only | Export a PDF and choose it for the figure |
 | *Figure file "…" for fig:x has 2 pages; set page: to a number from 1 to 2* | The figure's `page:` names a page past the end of its file | Correct the page number in the module file |
 | *Source file "…" for fig:x: add this file to the module's folder…* (or *Data file*) | The figure's `source:` or `data:` names a file that the module's folder lacks | Choose the file again under the figure in the editor, or correct its name |
 | *No included module has a "methods" part to collect* | A collector has nothing to gather yet | Informational; add methods parts or remove the collector |
+| *The main text has 6,412 words; Nature Communications takes 6,000…* | The paper runs over a limit of the journal chosen in ⚙ (or of `wordLimits:`). The title, abstract, legends, figures and tables, references, keywords and running title are checked the same way, and so is an abstract shorter than the journal asks for | Shorten that part, or move material to the Methods or the supplement where the journal allows |
+| *Choose a journal in Document settings: "…" names none of the 14 journal profiles* | The document's `journal:` is misspelt, or names a journal Modular Papers has no profile for | Choose a journal in ⚙, or **None** |
 | *fig:x prints at 180 dpi at 89mm wide…* | The picture has too few pixels for the figure's printed width; journals ask for 300 dpi | Export the image larger, or use a PDF or SVG |
+| *ROS appears in res-x before it is defined…* (or *is defined again*, *is defined in res-x and used nowhere after*, *uses WGS without defining it*) | An abbreviation is used before its definition, defined twice, defined and not used again, or used without a definition | Define it where the paper first uses it, as "reactive oxygen species (ROS)", and use it after; or write the words out (see [Check the writing for consistency](#check-the-writing-for-consistency)) |
+| *res-x writes “5mM”…* (or *with the letter u*, *degrees Celsius both as…*) | A number set against its unit, a u for micro, or a unit written two ways | Put a space between the number and the unit, use µ, and write each unit one way |
+| *res-x writes Escherichia coli in roman…* | A species, or a gene written in italics elsewhere, is in roman here | Select it and click **I** in the toolbar |
+| *The paper writes both “colour” and “color”…* | A word is spelled two ways | Choose one spelling, and use **Find in the whole paper** (⇧⌘F) to change the others |
+| *alvarez2019 was retracted on 3 May 2024…* (or *was withdrawn*, *carries an expression of concern*) | After **Check references**: Crossref records a notice on the paper, from its publisher or Retraction Watch | Replace the reference, or say in the text that the paper is retracted (see [Check references](#check-references)) |
+| *doi.org knows no DOI …, given for smith2020* | After **Check references**: the entry's DOI resolves nowhere, often because of a typing error | Copy the DOI again from the article's page |
+| *The DOI of smith2020 leads to “…”, another title than the entry's* | After **Check references**: the DOI belongs to another paper | Copy the DOI again from the article's page |
+| *smith2020 lacks the volume and pages…* | After **Check references**: the entry lacks details its citation prints | Click **Fill in from Crossref** in the References tab, or add them to the .bib file |
+| *The graphical abstract is 900 × 600 pixels; Cell asks for a square of 1,200 × 1,200 pixels or more* | The picture on the Title page has fewer pixels than the journal chosen in ⚙ asks for, or another shape | Export the picture again at that size, and **Replace…** it on the Title page |
+| *fig:x has text of 4.5 pt at 89mm wide…* | The figure's smallest text prints below the size the journal chosen in ⚙ asks for, or 5 pt without a journal. Modular Papers reads the text of PDF, Illustrator and composed figures at the size they print | Enlarge the text where the figure was made, or print the figure wider |
+| *fig:x has lines of 0.1 pt…* or *has hairlines…* | Lines print thinner than the journal asks for, or 0.25 pt without a journal; a hairline prints as thin as the printer goes | Draw the lines 0.5 pt thick or more |
+| *fig:x uses red (#d62728) and green (#2ca02c), which look alike to readers with red–green color blindness* | About 1 man in 12 sees the two colors as one. Every figure is checked, pictures included | Use blue and orange, or magenta and green, or tell the parts apart by shape or label as well |
 | *Line 12 starts with a tab or four spaces, so it prints as code* | An indented paragraph prints in a code font, as written | Remove the indent |
 | *Line 8 joins the list item above it* | A paragraph right under a list, without an empty line, prints as part of the last item | Leave an empty line before it |
 | *Line 3 still has the starter text "…"* | The example text of an earlier version is still in the module | Replace it with your text |
 | *tbl:x has no cells yet* or *holds text that is not a table* | The table's box is empty, or holds text that prints as one line | Paste the cells from Excel into its box, or name a CSV file |
-| *The module's title is empty* | The module has a title line with nothing in it; its card shows its id in grey | Give it a title, or delete the title line for a module that prints without one |
+| *The module's title is empty* | The module has a title line with nothing in it; its card shows its id in gray | Give it a title, or delete the title line for a module that prints without one |
 
 ### References tab
 
@@ -995,7 +1082,9 @@ from the .bib file are shown in red. The copy icon puts `[@key]` on your clipboa
 titles have capitals that a citation style could lower, **Protect capitals** above the list adds
 braces around those words in the .bib file (see [Bring in your bibliography](#bring-in-your-bibliography)).
 **Add by DOI or BibTeX** adds references to the .bib file (see [Add references by DOI or
-BibTeX](#add-references-by-doi-or-bibtex)).
+BibTeX](#add-references-by-doi-or-bibtex)), and **Check references** asks Crossref whether a
+cited paper is retracted and whether each DOI leads to its paper (see [Check
+references](#check-references)).
 
 ## 8. Format for a journal<a id="format-for-a-journal"></a>
 
@@ -1005,19 +1094,112 @@ your thesis chapter can look different. (The title, authors and abstract are edi
 
 | Setting | Choices and advice |
 |---|---|
-| **Citation style** | About 35 styles come with the app, such as *Nature*, *Cell*, *PLOS ONE*, *The Lancet*, *ACS* and *APA 7*, followed by the paper's own `.csl` files. Type part of a name to narrow the list; **Search all styles…** finds any of over 10,000 journal styles online (see [Choose the citation style](#choose-the-citation-style)) |
+| **Journal** | One of 14 journals sets the settings below to the journal's, and the Problems list checks its limits (see [Choose the journal](#choose-the-journal)) |
+| **Citation style** | About 40 styles come with the app, such as *Nature*, *Cell*, *PLOS ONE*, *The Lancet*, *ACS* and *APA 7*, followed by the paper's own `.csl` files. Type part of a name to narrow the list; **Search all styles…** finds any of over 10,000 journal styles online (see [Choose the citation style](#choose-the-citation-style)) |
 | **Figures & tables** | *After their module* (drafting); *At first mention* (preprints, theses); *End of document*, after the references (what many journals want for submission) |
 | **Figure label** | "Figure" or "Fig." (plurals are automatic). Also the table and supplementary labels, e.g. "Extended Data Fig." |
-| **Caption style** | "Figure 1. Caption", "Fig. 1 \| Caption" or "Figure 1: Caption" |
+| **Caption style** | "Figure 1. Caption", "Fig. 1 \| Caption", "Figure 1: Caption" or "Fig. 1 Caption" |
 | **Number sections** | 1, 1.1, 1.2… (common in theses) |
 | **References / Supplement heading** | e.g. "Literature cited", "Supporting Information" |
 | **Paper size** | A4 or US Letter, for the PDF and the Word file |
 | **Word layout** | *Standard* (black serif text, ruled tables), *Manuscript for review* (double-spaced, line numbers, page numbers), or **Journal template…** for your journal's own `.docx` or `.dotx` file |
 | **Figures in Word** | *Embedded* (each figure with its legend), or *Legends only* for journals that take the figures as separate files (see [Send figures to a journal](#send-figures-to-a-journal)) |
 
+### Choose the journal
+
+⚙ → **Journal** lists the journals that Modular Papers knows: *Biophysical Journal*, *Cell*,
+*Current Biology*, *eLife*, the *Journal of Biological Chemistry*, *Nature*, *Nature
+Communications*, *Nucleic Acids Research*, *PLOS Biology*, *PLOS ONE*, *PNAS*, *Science*, *The
+EMBO Journal* and *The Protein Journal*. Choosing one sets the citation style, the figure label,
+the caption style, the panel letters, where the figures go, the section numbers and the Word
+layout to what the journal asks for at first submission. Each setting stays yours to change before you click
+**Save settings**. A journal template you chose for the document stays as it is.
+
+Under the list, a line sums up the journal's limits, such as the words of the main text and
+abstract, the figures and tables and the references, with a link to the journal's instructions
+for authors and the day Modular Papers last checked them. Journals change their rules, so the
+guide has the last word. For *Current Biology*, *eLife*, the *Journal of Biological Chemistry*,
+*Nucleic Acids Research* and *The EMBO Journal*, Modular Papers has the citation style but has
+yet to check the guide: choosing one of them sets the citation style alone, and the line links to
+the guide.
+
+With a journal chosen, the Problems list names what runs over its limits: the title, the
+abstract, the main text as the journal counts it, a figure legend, the figures and tables of the
+main text, the references, the keywords and the running title. It also names an abstract shorter
+than the journal asks for, such as *The Protein Journal*'s 150 to 250 words. The line above the outline counts
+the main text against the limit, such as "2,950 of 3,000 words", and turns orange past it. The
+Title page counts the abstract against the journal's limit when you leave **Abstract word limit**
+empty, and the figure editor lists the journal's column widths first under **Printed width**.
+
+To check a paper against a limit of your own instead, write it in the document's file:
+`wordLimits: { main: 4000 }` (see [Settings that live only in the files](#settings-in-the-files)).
+
+### Check the paper before you submit
+
+With a journal chosen, the Problems bar at the bottom of the window counts what the journal asks
+for at submission, such as "8 of 14 for Nature". Click the bar to open the list, **Before you
+submit to Nature**, under the problems. It goes through the paper in order:
+
+- the Title page: the title within the journal's limit, each author with an affiliation, a
+  corresponding author with an email address, the abstract, and the keywords and running title
+  where the journal asks for them;
+- the journal's limits on the main text, the legends, the figures and tables and the references;
+- the sections the journal asks for, such as *Methods*, among the headings of the outline,
+  numbered or not;
+- the statements the journal prints, such as *Data availability* and *Competing interests*;
+- every figure and table cited in the text, each figure sharp enough to print at its width, its
+  text and lines no smaller than the journal asks for, and its colors apart for readers with
+  red–green color blindness, and each with alt text;
+- the graphical abstract, where the journal asks for one;
+- every citation found in the bibliography, and the references checked for retractions, wrong
+  DOIs and missing details (see [Check references](#check-references));
+- abbreviations, units, italics and spelling used one way throughout (see [Check the writing
+  for consistency](#check-the-writing-for-consistency));
+- the cover letter and the suggested reviewers, where the journal asks for them (see [Write the
+  cover letter](#write-the-cover-letter)).
+
+A check mark shows each part that is done, and an open circle each part still to do, with what it
+needs. Click a Title page item to open the Title page at its field, a figure item to open the
+module concerned, a cover letter item to open the letter, or the references item to open the
+References tab. An ethics or code statement
+belongs to some work only, so it counts when you write it, and so does alt text, which the
+journals' guides welcome. Where a journal takes a statement in its submission form, as *PLOS ONE* does, the list
+says so: write it on the Title page and copy it into the form.
+
+The list ends with what the journal takes beside the manuscript, under **Sent with the paper, made
+elsewhere**: a reporting summary or a key resources table, for example. The count
+covers the paper itself.
+
+The checklist comes with each journal whose guide Modular Papers has checked.
+
+### Check the writing for consistency
+
+Reviewers read for slips that a spell checker passes over. Modular Papers reads the text for
+them as the paper prints it, the main text first and then the supplement, and lists what it
+finds under **Problems** as information, with the module it is in:
+
+- **Abbreviations** defined at first use: an abbreviation used before its definition, such as
+  *ROS appears in res-growth before it is defined in res-stress as “reactive oxygen species
+  (ROS)”*; one defined twice; one defined and used nowhere after; and one in capitals used
+  without a definition, apart from those journals leave undefined, such as DNA, PCR and ATP. The
+  supplement defines its abbreviations on its own, and the abstract is left out, as journals ask
+  for its abbreviations to be defined again in the main text.
+- **Units**: a number set against its unit, such as *5mM* for *5 mM*; the letter u in place of
+  the micro sign, such as *2 uM* for *2 µM* (**Ω** in the toolbar has µ); and a unit written two
+  ways in one paper, such as *37 °C* and *37°C*, or *ml* and *mL*.
+- **Italics**: a species written in roman, such as *Escherichia coli* or *E. coli* without
+  italics, and a species or gene written in italics in one place and in roman in another, such
+  as *arcA*.
+- **Spelling**: a word spelled two ways, British and American, such as *colour* and *color*,
+  or hyphenated and joined, such as *knock-out* and *knockout*.
+
+Each finding names what to change; a name or a style of your field can look like a slip too, so
+weigh each one. With a journal chosen, the checklist shows the first finding, and counts the item
+once the checks find nothing.
+
 ### Choose the citation style
 
-⚙ → **Citation style** lists the styles that come with Modular Papers, about 35 of them for the
+⚙ → **Citation style** lists the styles that come with Modular Papers, about 40 of them for the
 life and physical sciences: *Nature*, *Cell*, *Science*, *PLOS ONE*, *eLife*, *PNAS*, *The
 Lancet*, *NEJM*, *AMA*, *ACS*, *APA*, *Chicago* and more. Under them, **This paper's styles**
 lists the `.csl` files in the paper's `styles/` folder. Type part of a journal's or a style's name
@@ -1054,7 +1236,7 @@ Most co-authors and supervisors read the Word export, so its layout matters. Cho
 
 - **Standard** gives a clean, single-spaced layout: black serif text, bold headings, upright
   captions, tables with a rule above, below and under the header row, and citations in the
-  colour of the text.
+  color of the text.
 - **Manuscript for review** gives the layout journals and supervisors expect for review:
   double-spaced text, line numbers that run through the whole document, page numbers in the
   footer and 2.5 cm (1 in) margins. Reviewers can then point to "line 112" in their comments.
@@ -1138,6 +1320,9 @@ Export → Figures for Submission…**) and choose:
 | **Source data** | the files each figure lists under `data:` (see below) |
 | **Tables** | each table as a Word file, "Table 1.docx" |
 
+A graphical abstract chosen on the Title page goes in as well, as "Graphical abstract.png" (or
+the type of its picture), and the dialog says so.
+
 Click **Download .zip**: the browser saves `journal-figures.zip` (named after the document), and
 the desktop app opens its Save dialog. The dialog shows the first file names before you
 download, and opens with your last choices the next time.
@@ -1181,6 +1366,32 @@ heading "Figure legends". The PDF and the web page keep their figures. A co-auth
 legend in such a Word file comes back as a change to the figure's caption (see
 [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)).
 
+### Write the cover letter
+
+Click **Export ▾ → Cover letter…**. A new letter starts as a draft made from the paper: a
+sentence that offers the manuscript to the journal by its title and article type, the main
+finding as the abstract states it ("Here we show that…"), a passage in square brackets for you to
+write, and the declaration that the work is under consideration nowhere else. Write over the
+draft. The letter saves as you type, as a Markdown file in `cover-letters/` in the paper folder,
+where co-authors find it too.
+
+- **To** names the editor for the greeting, such as "Dear Dr Jane Smith,". Left empty, the letter
+  opens with "Dear Editor,".
+- The corresponding authors on the Title page sign the letter, each with the affiliation and
+  email address written there. Where the journal asks for each author's email address and ORCID
+  iD in the letter, as *The Protein Journal* does, the letter lists them.
+- **Suggest a reviewer** adds a row for a reviewer's name, institution, email address, ORCID iD
+  and expertise. **Add a reviewer to exclude** adds one the journal should leave out, with the
+  reason.
+- **Start again from the paper** writes a new draft in place of the paragraphs and keeps the
+  reviewers.
+
+The line under the letter counts its words, against the journal's limit where it sets one, such
+as *PLOS Biology*'s 600 words. **Download .docx** saves the letter as a Word file: the date, the
+greeting, your paragraphs, the signature and the reviewers. For a journal that asks for a cover
+letter or suggested reviewers, the [submission checklist](#check-the-paper-before-you-submit)
+names what each still needs.
+
 ### Submit to a journal and revise
 
 When you send the paper to a journal, click **Export ▾ → Mark as submitted…**. Name the
@@ -1222,7 +1433,7 @@ methods paragraph slots into Methods in second place, and citations renumber.
 
 **A reviewer asks to move a figure to the supplement.**
 If the whole result should move, drag its card into *Supplementary information*. If only
-one figure should move, open the module, tick **Supplementary** on that figure and save.
+one figure should move, open the module, check **Supplementary** on that figure and save.
 Its in-text references now read "Supplementary Fig. S…".
 
 **Two results should become one.**
@@ -1329,14 +1540,14 @@ in a result's folder. The sync service carries it to your co-authors along with 
 
 - **New text.** When a co-author's change arrives, the module's card is marked **new text**.
   Open the module to see the words they added since you last opened it, highlighted in their
-  colour; point at the highlight to see who wrote it. Words they deleted show struck through
-  where they stood, in the colour of whoever wrote what replaced them. The marks stay until you
+  color; point at the highlight to see who wrote it. Words they deleted show struck through
+  where they stood, in the color of whoever wrote what replaced them. The marks stay until you
   next open the module, and the line under the text names the co-authors, for example
   *Highlighted: text Ben added; struck through: text deleted since you last opened this
-  module*. Text changed in another app has a faint dotted grey underline, without a name. When
+  module*. Text changed in another app has a faint dotted gray underline, without a name. When
   your save meets a co-author's change to the same words, the editor names them too.
 - **Show authors.** Click **Show authors** above the text to tint each author's words in their
-  colour, yours included, with the authors listed under the text. Text without a colour was
+  color, yours included, with the authors listed under the text. Text without a color was
   written before authors were recorded, or in another app. The app remembers this setting.
 - **What counts as yours.** Everything you type is yours, also where you retype a co-author's
   sentence with some of the same words. A change from a Word review that you accept is recorded
@@ -1344,7 +1555,7 @@ in a result's folder. The sync service carries it to your co-authors along with 
 - **Your name.** Your words are recorded under the name marked *(you)* in that list; click
   **Change your name** to choose another. The desktop app starts with the name on your beta
   invite.
-- **The colours stay in the editor.** Exports, the preview and the module files hold the text
+- **The colors stay in the editor.** Exports, the preview and the module files hold the text
   alone.
 
 When two computers save a module at the same moment, the sync service may keep two versions of
@@ -1378,7 +1589,7 @@ modules, with references still automatic:
 **Accept all** first shows the text as it will read: each paragraph a change touches, with
 the deleted words struck through and the new words underlined. A change that deletes a
 module's title, a section heading, the paper's title, a heading inside a module or the start
-of a methods or discussion part waits under **Left for you to decide**, with the reason; tick
+of a methods or discussion part waits under **Left for you to decide**, with the reason; check
 it to accept it as well. A title or section heading keeps its text when a change would leave
 it empty, also when you accept that change on its own: the item says why, and you change the
 title or heading by hand if it should go. The comments still open can go into the text with the
@@ -1467,6 +1678,7 @@ a module's id**, change `id:` in its file and in the documents that list it.
 | Text appears in the wrong place after editing a module file by hand | A `:::` line opening or closing a part is probably missing; the Problems bar names the module |
 | Preview shows an error box | Read the message (it is pandoc's); usually invalid Markdown or an unreadable image |
 | The citation dialog asks to start Zotero, or to turn on a setting | Start Zotero 7 or later, and turn on *Settings → Advanced → Allow other applications on this computer to communicate with Zotero* |
+| Something else goes wrong | **Help → Report a Problem…** writes to the developer, with the app's log to attach |
 | EndNote: "Could not read … .enl" | Choose the library's `.enl` file in the citation dialog's EndNote tab; EndNote 20 and later, and X9, keep libraries this app reads |
 
 ## 15. Cheat sheet<a id="cheat-sheet"></a>
@@ -1492,13 +1704,16 @@ EDITOR         double-click a card: the editor opens beside the preview · Focus
                Esc saves and closes · word counts below the text and in the Outline
 
 FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (adds a figure)
-               Source file (.ai, .pzfx) and Data files · desktop app: Open, Edit source, Show in Finder
+               Alt text for screen readers · Source file (.ai, .pzfx) and Data files
+               desktop app: Open, Edit source, Show in Finder
                New figure from panels: drop panel files, drag them into place, letters in reading order
                @fig:id/name prints the panel's letter · Match the text order · Finish in Illustrator
 
 TITLE PAGE     first card of the outline: title, subtitle, running title, authors, date, abstract, keywords
-               ORCID iD, email, * corresponding, † equal contribution · saves as you type
-               authors are shared by all documents unless "Use a different author list" is ticked
+               ORCID iD, email, * corresponding, † equal contribution, CRediT contributions · saves as you type
+               Statements: data, code, funding (grants), competing interests, ethics, author contributions
+               Graphical abstract, where the journal asks for one: Choose… a picture, and its alt text
+               authors are shared by all documents unless "Use a different author list" is checked
 
 DOCUMENT       ⚙ citation style, labels, figure placement, Word layout or journal template
                + new document (empty or a copy) · Export ▾ PDF / Word / HTML / Markdown
@@ -1508,15 +1723,16 @@ WORD REVIEW    Export ▾ Word → co-author edits it → Export ▾ Import Word
                Review tab: Accept / Reject / Accept all (shows the result first) · Undo
                comments: Done, or Keep in the text to answer in the next Word export
 
-SUBMISSION     Export ▾ Mark as submitted… · Word with changes since submission…
+SUBMISSION     Export ▾ Cover letter… → draft from the paper, suggested reviewers, .docx
+               Export ▾ Mark as submitted… · Word with changes since submission…
                Response to reviewers…: paste a report → Split into points → reply under each
 
 SHARED FOLDER  a co-author's change to an open module joins your text at the next save
                red banner "two versions after syncing" → Resolve… → choose where both
                changed → Save merged version (both versions kept in .modpaper/conflicts)
-               "new text" on a card: a co-author's words, highlighted in their colour once opened,
+               "new text" on a card: a co-author's words, highlighted in their color once opened,
                and their deletions struck through
-               Show authors (above the text) colours each author's words · Change your name
+               Show authors (above the text) colors each author's words · Change your name
 
 CITE FROM      Citation → Zotero or EndNote tab → search → Add and cite
 ZOTERO/ENDNOTE entries carry a zotero/endnote field and follow their records
