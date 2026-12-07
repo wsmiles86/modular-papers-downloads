@@ -25,6 +25,7 @@ my-project/
 ## project.yaml
 
 ```yaml
+format: 1                      # the version of the file format (see Format version)
 title: Hypoxia rewires central metabolism in Escherichia coli
 authors:
   - name: Ana Ferreira
@@ -50,6 +51,24 @@ last character is checked as the iD's check digit. An author key of the wrong fo
 that fails the check, `corresponding: yes please`) is reported, and the author is printed
 without it.
 Hidden folders (names starting with a dot) and `node_modules` are skipped when looking for modules.
+
+### Format version
+
+`format` is the version of the paper's file format, which this file describes. Papers made with
+1.0 are format 1, and so are papers made with the betas, which keep no `format` key. Later
+versions of the app open every paper of format 1:
+
+- A key that a later version adds, and that an earlier version may pass over, keeps the format
+  number. An earlier version then leaves the key as written when it saves the file.
+- A change that would make an earlier version misread a paper raises the number. The later
+  version upgrades each older paper as it opens it, after copying the paper's text files (YAML,
+  Markdown, BibTeX, CSV and TSV, among others) to `.modpaper/upgrades/<time> format <number>/`.
+- A version leaves a paper of a newer format than its own as it is: it names the paper's format
+  and asks for the newer version. Should a co-author's newer version raise the format of a paper
+  open in an earlier one, the earlier one saves nothing more to it.
+
+The tests open a paper made with this version, frozen in `packages/core/test/format-1/`, and
+check that it reads as it did when it was frozen.
 
 ### Live editing
 
@@ -106,6 +125,8 @@ id: res-growth                 # default: the folder name (module.md) or file na
 type: result                   # result | section
 title: Hypoxia accelerates early growth
 status: draft                  # free text; draft / review / final get colors
+owner: Ana Ferreira            # optional: the author writing it, shown in the Tasks tab
+due: 2027-01-15                # optional: the day it is due, YYYY-MM-DD
 tags: [growth, physiology]
 figures:
   - id: fig:growth             # must start with fig:
@@ -171,6 +192,11 @@ Overnight cultures were diluted to OD600 0.02 …
 The faster early growth suggests …
 :::
 ```
+
+A module's `owner` names one author, as the author list writes the name, and its `due` is a day
+written year-month-day. A module is done once its `status` is `final`; the Tasks tab lists the
+others by owner and date, and the Problems list names each one past its `due` day. A value of
+another shape is a warning, and the module loads without it.
 
 A table's `notes` print under it in the preview, PDF and HTML, and in Word as paragraphs in the
 *Table Notes* style. With `landscape: true`, Word puts the table, its caption and its notes in
@@ -433,6 +459,39 @@ printed in no export. The Title page saves its picture as `graphical-abstracts/<
 (or `.jpg`, `.tif`, `.pdf`), in place of the document's earlier one, and the Problems list says
 when a PNG or JPEG picture has fewer pixels than the journal asks for, or another shape.
 
+### Theses
+
+A thesis is a document with `chapters:` in place of `structure:`: each chapter is a document of
+this paper, or of another paper folder, built as its paper builds it.
+
+```yaml
+title: Oxygen and the bacterial cell
+numberSections: true            # numbers each chapter's sections: 2.1, 2.2
+csl: apa                        # the citation style, labels and figure placement of every chapter
+chapters:
+  - document: journal           # a document of this paper
+  - paper: ../growth-paper      # another paper's folder, from this paper's folder (or a full path)
+    document: journal
+    title: Growth under low oxygen   # optional; default: the document's title, without "Chapter 3:"
+thesis:
+  degree: Doctor of Philosophy  # "A thesis submitted for the degree of Doctor of Philosophy"
+  institution: University of Example
+  department: Department of Microbiology
+  declaration: I declare that this thesis is my own work.   # a page of its own after the title page
+  references: end               # end: one list after the last chapter | chapter: a list after each
+  lineSpacing: 1.5              # 1 to 3
+  margins: { top: 25, right: 25, bottom: 25, left: 35 }     # millimeters, 5 to 80; left is the binding edge
+```
+
+The title page, the declaration, the abstract and the contents come first, each on a page of its
+own; then each chapter on a new page, headed "Chapter 2" and its title, with its figures, tables
+and equations numbered after it (Figure 2.3) and its ids given the prefix `ch2-` in the HTML.
+A chapter takes the thesis's `csl`, `refStyle`, `figurePlacement`, `referencesTitle`, `docx`
+and `pdf`, and leaves out its document's `journal` and `wordLimits`. With `references: end`, the
+works of all chapters' bibliographies form one list; a citation key that two papers give to
+different works is a problem (`thesis-cite-clash`). The PDF contents give each heading's page,
+and the Word file holds a contents field (levels 1 and 2) filled with linked headings.
+
 ### Journal profiles
 
 `journal` names the journal the document is written for, by its profile's name: `biophysical-journal`,
@@ -440,8 +499,13 @@ when a PNG or JPEG picture has fewer pixels than the journal asks for, or anothe
 `nature-communications`, `nucleic-acids-research`, `plos-biology`, `plos-one`, `pnas`, `science`,
 `the-embo-journal` or `the-protein-journal` (`modpaper journals` lists them). A profile holds the
 journal's citation style, figure label, caption style, panel letters, figure placement, section
-numbers and Word layout at first submission, which Document settings write into the manifest's
-own keys when the journal is chosen. The manifest's keys stay in charge: changing `csl` keeps the journal.
+numbers and Word layout at first submission. While `journal` names a profile, those values take
+the place of the manifest's own `csl`, `refStyle` (`fig`, `suppFig`, `captionSeparator`,
+`panelLetters`), `figurePlacement`, `numberSections`, `docx.figures` and `referenceDoc` keys,
+wherever the paper is built: Document settings show them locked. A `referenceDoc` naming a Word
+template file stays, as the journal's own layout, and so does each key the profile leaves open.
+Document settings write the journal's values into those keys when the journal is chosen, and
+keep them there when the journal goes, so the manifest's own keys then give the same format.
 
 `modpaper check`, the Problems list and every export compare the document with the profile's
 limits, where the journal sets them: the title's characters or words (the document's `title`, or
@@ -486,6 +550,33 @@ those it gives one heading as one section (the data and code availability of `ce
 `biophysical-journal`), prints them all under one heading with each under its own subheading
 (`the-protein-journal`: "Statements and Declarations") and leaves out those the journal takes in
 its submission form (`plos-one`, `plos-biology`). Keys the Title page does not edit are kept.
+
+### Deposits
+
+`deposit` holds what Export ▾ → Deposit data and code… and `modpaper deposit` send to Zenodo,
+and the record Zenodo gives back. The app writes it at each upload.
+
+```yaml
+deposit:
+  license: cc-by-4.0      # cc-by-4.0 | cc0-1.0 | mit
+  files:                  # files of the paper folder beside the figures' source data
+    - data/counts.csv
+  code: analysis          # a folder of the paper, deposited as code.zip
+  zenodo:                 # the deposit on Zenodo; sandbox: holds the trial run's
+    id: 1234567
+    doi: 10.5281/zenodo.1234567
+    conceptDoi: 10.5281/zenodo.1234566   # after publishing: the DOI of every version
+    url: https://zenodo.org/records/1234567
+    published: true
+```
+
+A deposit holds each figure's `data` files, named as for a journal ("Source Data Fig. 1.csv"),
+then `files`, then `code.zip`. Its title is "Source data and code for" and the paper's title;
+its creators, affiliations, ORCID iDs and keywords come from the authors and keywords. An upload
+to Zenodo writes the DOI into `statements.data`, and with `code` into `statements.code`, in
+place of a Zenodo DOI the statement gives already. An upload after publishing starts a new
+version. The token stays out of the paper folder: the app keeps it on the computer, and
+`modpaper deposit` reads `ZENODO_TOKEN` or `ZENODO_SANDBOX_TOKEN`.
 
 ### Citation style
 
@@ -747,6 +838,8 @@ and a cited DOI that has no answer yet is listed as added since the check.
 - what runs over the limits of the document's journal or its own `wordLimits` (see Journal
   profiles), and a `journal` that names no profile;
 - `collect` nodes with nothing to collect, unclosed parts, invalid YAML;
+- in a thesis, a chapter whose folder holds no paper, whose document is not in its paper or is a
+  thesis itself, a thesis with no chapters, and each chapter's own problems after "Chapter 2:";
 - as information, the consistency of the writing, read in the order the paper prints it (the
   supplement and the abstract on their own): an abbreviation used before its definition, defined
   twice, defined and not used again, or in capitals and used without a definition (apart from

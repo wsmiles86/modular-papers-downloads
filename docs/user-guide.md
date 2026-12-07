@@ -118,9 +118,9 @@ Apple silicon; **Processor** means Intel.
 2. The installer works in one click: it installs Modular Papers for your user account only,
    without administrator rights, adds a desktop shortcut and a Start menu entry, and starts it.
 
-**Your invite code.** During the beta, the app asks for the invite code you were sent the first
-time it starts. Paste the whole code (line breaks from an email don't matter) and click
-**Start**. It is remembered, also across updates, and keeps working for this beta. A co-author
+**Your invite code.** The app asks for the invite code you were sent the first time it starts.
+Paste the whole code (line breaks from an email don't matter) and click **Start**. It is
+remembered, also across updates. A co-author
 opens a paper you share with them without a code of their own: **Open a shared paper…** on the
 invite screen opens it, and lists it under Recent papers.
 
@@ -153,10 +153,12 @@ The app opens on a start window:
   paper is copied to `Documents/Modular Papers/Demo paper` and opened. Drag the result cards
   around and watch the figure numbers and the preview change.
 
-The **File** menu has the same commands, plus **Save** (**⌘S** on a Mac, **Ctrl+S** on
-Windows) for the module or Title page you are editing, **Export** (PDF, Word or Web Page, for
-the document shown), **Show in Finder/Explorer** (opens the paper's folder) and **Close
-Paper** (back to the start window). When you export, the app asks where to save the file.
+The **File** menu has the same commands, **Open the Demo Paper** among them, plus
+**Save** (**⌘S** on a Mac, **Ctrl+S** on Windows) for the module or Title page you are editing,
+**Export** (PDF, Word, Web Page, Figures for Submission, Preprint, Slides, Poster, and Deposit
+Data and Code, for the document shown), **Import Word Review…**, **Show in Finder/Explorer**
+(opens the paper's folder) and **Close Paper** (back to the start window). When you export, the
+app asks where to save the file.
 **Edit → Find…** (**⌘F**, **Ctrl+F**) searches the module you are editing.
 
 **Help → User Guide** opens this guide in a window of its own, with no internet connection
@@ -169,6 +171,9 @@ then opens an email to the developer in your email app, with your description, t
 and your computer's system. For the report, the app saves a copy of its log, a file of what went
 wrong in the app, and shows it in its folder: attach that file before you send the email. The
 email goes only when you send it.
+
+**Help → Licenses** opens the folder with the license of Modular Papers and the licenses of the
+programs it includes, such as pandoc.
 
 Right-click in a text box for **Cut**, **Copy**, **Paste** and **Select All**, as in Word.
 On a word underlined in red, the same menu lists spelling suggestions (click one to replace
@@ -395,7 +400,8 @@ too.
 capital only where the `.bib` file puts the word in braces: `{Escherichia} coli in {Germany}`.
 Zotero and Better BibTeX write the braces; some other programs leave them out. When titles
 lack them, the **References** tab offers **Protect capitals**, which adds the braces to those
-titles in the `.bib` file. References added from EndNote get them as they are added.
+titles in the `.bib` file. References added with **Add by DOI or BibTeX**, or from EndNote, get
+them as they are added.
 
 Each entry has a **citation key** (e.g. `smith2020`). That key is what you type in the
 text.
@@ -961,6 +967,22 @@ not collect simply stays inside the module text.
 **Status** (draft / review / final) appears as a colored label on the card; use it to see
 at a glance what still needs work. **Tags** make the Library search more useful.
 
+### Tasks and deadlines<a id="tasks-and-deadlines"></a>
+
+Under the title in the module editor, **Owner** names the author writing the module, chosen
+from the paper's author list, and **Due** gives the day it is due. Both are saved in the module
+file, next to its status, so co-authors who share the folder see them as soon as it syncs. A
+module is done once its status is **final**.
+
+The **Tasks** tab in the Library lists the modules still to finish. **By owner** groups them
+under each author, the soonest due first; **By date** sorts them into past due, due within 7
+days, due later and no due date. Each row shows the module's status and how its date stands,
+such as "3 days left" or "2 days late", and a click opens the module. The tab lists the modules
+of every document, and modules outside the documents that have an owner or a due date.
+
+A module due within a week shows its date on its card in the outline, and a module past its
+date and not yet final appears in **Problems**. The dates follow your computer's calendar.
+
 ## 6. Arrange the paper<a id="arrange-the-paper"></a>
 
 All of this happens in the **Outline** and is saved to the document file as soon as you let
@@ -1073,6 +1095,7 @@ With a journal chosen, the bar also counts the parts of its submission checklist
 | *Line 3 still has the starter text "…"* | The example text of an earlier version is still in the module | Replace it with your text |
 | *tbl:x has no cells yet* or *holds text that is not a table* | The table's box is empty, or holds text that prints as one line | Paste the cells from Excel into its box, or name a CSV file |
 | *The module's title is empty* | The module has a title line with nothing in it; its card shows its id in gray | Give it a title, or delete the title line for a module that prints without one |
+| *"…" was due on 5 December 2026, with … as its owner* | The module's due date has passed and its status is not yet final (see [Tasks and deadlines](#tasks-and-deadlines)) | Set its status to final once it is done, or give it a later date |
 
 ### References tab
 
@@ -1112,16 +1135,23 @@ your thesis chapter can look different. (The title, authors and abstract are edi
 Communications*, *Nucleic Acids Research*, *PLOS Biology*, *PLOS ONE*, *PNAS*, *Science*, *The
 EMBO Journal* and *The Protein Journal*. Choosing one sets the citation style, the figure label,
 the caption style, the panel letters, where the figures go, the section numbers and the Word
-layout to what the journal asks for at first submission. Each setting stays yours to change before you click
-**Save settings**. A journal template you chose for the document stays as it is.
+layout to what the journal asks for at first submission, and locks them: ⚙ shows each of them
+with a lock, and the preview and every export follow the journal, so *Nature* gets "Fig. 1 |"
+and *PLOS ONE* "Fig 1.". The settings the journal leaves open, such as the table label and the
+references heading, stay yours to choose. For the Word layout, the journal's own Word template
+is a choice too, and a template you chose for the document stays as it is.
+
+To choose your own settings, pick **None** under **Journal**: the settings unlock and keep the
+journal's values, ready for you to change, and the Problems list stops checking the journal's
+limits. Choosing another journal sets that journal's settings in their place.
 
 Under the list, a line sums up the journal's limits, such as the words of the main text and
 abstract, the figures and tables and the references, with a link to the journal's instructions
 for authors and the day Modular Papers last checked them. Journals change their rules, so the
 guide has the last word. For *Current Biology*, *eLife*, the *Journal of Biological Chemistry*,
 *Nucleic Acids Research* and *The EMBO Journal*, Modular Papers has the citation style but has
-yet to check the guide: choosing one of them sets the citation style alone, and the line links to
-the guide.
+yet to check the guide: choosing one of them sets and locks the citation style alone, and the
+line links to the guide.
 
 With a journal chosen, the Problems list names what runs over its limits: the title, the
 abstract, the main text as the journal counts it, a figure legend, the figures and tables of the
@@ -1199,7 +1229,9 @@ once the checks find nothing.
 
 ### Choose the citation style
 
-⚙ → **Citation style** lists the styles that come with Modular Papers, about 40 of them for the
+With a journal chosen, ⚙ shows the journal's style, locked (see [Choose the
+journal](#choose-the-journal)). Otherwise ⚙ → **Citation style** lists the styles that come
+with Modular Papers, about 40 of them for the
 life and physical sciences: *Nature*, *Cell*, *Science*, *PLOS ONE*, *eLife*, *PNAS*, *The
 Lancet*, *NEJM*, *AMA*, *ACS*, *APA*, *Chicago* and more. Under them, **This paper's styles**
 lists the `.csl` files in the paper's `styles/` folder. Type part of a journal's or a style's name
@@ -1232,7 +1264,8 @@ paper folder.
 ### Choose the layout of the Word file
 
 Most co-authors and supervisors read the Word export, so its layout matters. Choose it in ⚙ →
-**Word layout**:
+**Word layout**. With a journal chosen, the choice is the journal's layout or the journal's own
+Word template:
 
 - **Standard** gives a clean, single-spaced layout: black serif text, bold headings, upright
   captions, tables with a rule above, below and under the header row, and citations in the
@@ -1275,8 +1308,10 @@ starting point: restyle it this way and save it as a Word template (`.dotx`).
 Click **+** next to the document menu:
 
 - **Start from an empty outline** (Introduction, Results, Discussion and Methods, with
-  collectors already set up), or
-- **Start from a copy** of an existing document and change it.
+  collectors already set up),
+- **Start from a copy** of an existing document and change it, or
+- start **a thesis** whose chapters are documents of this paper or of other papers (see
+  [A thesis from several papers](#a-thesis-from-several-papers)).
 
 Switch between documents with the menu at the top. Modules are **shared, not copied**: fix a
 typo in a result and every document that uses it is fixed. Typical uses:
@@ -1286,16 +1321,59 @@ typo in a result and every document that uses it is fixed. Typical uses:
 - a *thesis chapter* (numbered sections, APA) next to the *article*;
 - a *grant progress report* reusing selected results.
 
+### A thesis from several papers<a id="a-thesis-from-several-papers"></a>
+
+A thesis by publication gathers your papers as its chapters. Click **+** next to the document
+menu, give the thesis its title, and under **Start from** choose **A thesis, with documents of
+this paper or of other papers as its chapters**. The Outline then gives way to **Chapters**,
+under the Title page:
+
+- **A document of this paper…**: choose one of this paper's documents, and click **Add**.
+- **A document of another paper…**: the papers in the folders beside this one are listed, each
+  with its documents. For a paper in another place on your computer, type its folder's path
+  from this paper's folder, such as `../growth-paper`, or its full path, and click **Find**.
+- The buttons on each chapter rename it, move it up or down, or take it out of the thesis; its
+  paper keeps the document. A chapter takes its document's title as its heading, without a
+  "Chapter 3:" of the paper's own, until you give it another.
+
+The thesis builds each chapter from its paper as the paper stands at that moment, so a
+correction made in a paper reaches the thesis at its next preview or export. Each chapter starts
+on a new page under "Chapter 2" and its heading, numbers its sections, figures, tables and
+equations after the chapter (section 2.1, Figure 2.3), and takes the thesis's citation style,
+figure labels and figure placement.
+
+Before the first chapter come the title page (the title, the authors, "A thesis submitted for
+the degree of …", the department and institution, and the date), the declaration, the abstract
+and the contents, each on a page of its own. The contents list each chapter and its sections:
+the PDF gives their page numbers, and the Word file a contents field linked to its headings,
+whose page numbers Word fills in when it asks to update the fields as the file opens.
+
+**Document settings** (⚙) of a thesis start with its **Thesis** settings: the degree,
+institution, department and declaration, the line spacing (single, 1.5 lines or double), the
+page margins in millimeters, whose left one (35 mm unless you change it) is the binding edge,
+and where the references go: **one list at the end**, with each work cited in any chapter
+listed once, or **after each chapter**.
+
+For a thesis, **Export ▾** offers PDF, Word, web page and Markdown. Slides, a poster, a preprint
+and a journal's figure files come from each paper's own document.
+
+The **Problems** list names a chapter the thesis cannot build, such as a folder without a paper
+or a document since renamed, and gives each chapter's own problems after "Chapter 2:". When two
+papers' bibliographies give one citation key to different works, the list at the end holds one
+of them, and Problems says so: give one of them another key in its paper.
+
 ## 10. Export PDF and Word<a id="export"></a>
 
 Click **Export ▾** and choose:
 
 | Format | Use it for |
 |---|---|
-| **PDF** | Reading, sharing drafts, preprints |
+| **PDF** | Reading and sharing drafts; for a preprint server, see [Post a preprint](#post-a-preprint) |
 | **Word (.docx)** | Journal submission systems, co-authors who comment in Word |
 | **Web page (.html)** | Quick sharing; opens in any browser |
 | **Assembled Markdown (.md)** | The whole document as one Markdown file with every number filled in; citations stay as `[@key]`, so you can convert it further with `pandoc --citeproc` |
+| **Slides (.pptx)** and **Poster… (.pptx)** | A talk or a conference poster to finish in PowerPoint or Keynote; see [Make slides and a poster](#make-slides-and-a-poster) |
+| **Deposit data and code…** | The figures' source data and the analysis code in Zenodo, under a DOI that the data availability statement gives; see [Deposit the data and code](#deposit-the-data-and-code) |
 
 The file downloads through your browser, and a copy is also saved in the project's `build/`
 folder. The `build/` folder can be deleted at any time.
@@ -1366,6 +1444,110 @@ heading "Figure legends". The PDF and the web page keep their figures. A co-auth
 legend in such a Word file comes back as a change to the figure's caption (see
 [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)).
 
+### Post a preprint
+
+Click **Export ▾ → Preprint…** (in the desktop app, also **File → Export → Preprint…**) and
+choose the preprint server. Each figure follows the paragraph that first cites it, as readers
+of a preprint expect, whatever the document's **Figures & tables** setting.
+
+| Server | What downloads |
+|---|---|
+| **bioRxiv** | A PDF set for reviewers: double spaced, with each line numbered in the left margin from 1 to the end, and page numbers |
+| **medRxiv** | The same PDF. medRxiv's upload page also asks for statements of its own, such as ethics approval and funding |
+| **arXiv** | A .zip of LaTeX: `main.tex`, with the references formatted in the document's citation style, and the figures in a `figures` folder |
+
+For bioRxiv and medRxiv, a document with a supplement downloads as `journal-preprint.zip`
+(named after the document): the paper as `journal-preprint.pdf`, and the supplement as
+`journal-supplement.pdf` for the upload page's supplementary material, each numbered from line
+1. A document without a supplement downloads as `journal-preprint.pdf`. The dialog opens with
+your last choice of server the next time.
+
+For arXiv, upload `journal-arxiv.zip` unchanged: arXiv compiles `main.tex` with pdflatex.
+
+- **Figures.** PNG, JPEG and PDF figures go in as they are, and Illustrator and TIFF figures as
+  PDF or PNG copies. SVG drawings become PDF files, sharp at every size. A composed figure goes
+  in as one picture with all its panels. arXiv's pdflatex reads PDF, PNG and JPEG files, so a
+  message after the download names a GIF or WebP image to save as PNG or JPEG, and an EPS figure
+  to export as PDF.
+- **Symbols.** Greek letters, math symbols such as ≥ and ±, superscript digits and thin spaces
+  print as LaTeX math. A message after the download names any other character pdflatex lacks,
+  such as an emoji; write it as LaTeX math, such as `$\alpha$`, or choose another character.
+- **Equations and numbers.** Numbered equations keep their numbers, and figures and tables keep
+  their labels, such as "Fig. 1 |", in their captions.
+
+### Make slides and a poster
+
+Click **Export ▾ → Slides** (in the desktop app, **File → Export → Slides…**) for a talk.
+It downloads as the PowerPoint file `journal-slides.pptx`, named after the document, which
+holds:
+
+- **A title slide** with the title, the authors and their affiliations.
+- **A slide per result** of the main text, in the document's order, titled with the result's
+  title. Its figures and tables sit side by side, each with the label and first sentence of its
+  caption, such as "Fig. 1 | Growth under hypoxia", right below it. A result without figures or
+  tables shows its text on the slide.
+- **Speaker notes** on each result's slide: the result's text, with citations and figure numbers
+  as the paper prints them.
+
+Click **Export ▾ → Poster…** for a conference poster, and choose its size: **A0 portrait**
+(841 × 1189 mm) in three columns, or **48 × 36 inches landscape** in four. The poster is one
+slide at that size: the title, authors and affiliations in a band across the top, then the
+abstract and each result with its figures down the columns, and the references along the
+bottom. The text takes the largest size that fits, from 36 pt down to 18 pt, and a short paper
+that fills its columns only partway takes one column fewer, which gives its figures more room.
+When the results run past the last column even at 18 pt, a message after the download says so:
+shorten them in PowerPoint, or choose the larger size. The dialog opens with your last size the
+next time.
+
+Each title, paragraph, figure and table is a shape of its own, so you can move, resize and
+restyle it as you would any slide. Figures go in as PNG pictures, at 200 dpi on slides and
+300 dpi on the poster.
+
+### Deposit the data and code<a id="deposit-the-data-and-code"></a>
+
+Many journals ask for the data behind each figure and the analysis code in a public repository,
+under a DOI that the data availability statement gives. Click **Export ▾ → Deposit data and
+code…** (in the desktop app, **File → Export → Deposit Data and Code…**) to send them to
+[Zenodo](https://zenodo.org), the free repository for research that CERN runs.
+
+The dialog lists what the deposit holds:
+
+- **The figures' source data**: the files each figure lists under **Data files**, named as
+  journals ask, such as *Source Data Fig. 1.csv*, or *Source Data Fig. 1 (2).csv* for a
+  figure's second file.
+- **Other files** you add by their path in the paper folder, such as `data/counts.csv`.
+- **The code**: name a folder of the paper, such as `analysis`, under **Code folder**, and it
+  goes in as `code.zip`. Hidden folders, `node_modules`, `__pycache__` and the package folders of
+  Python and R environments stay out.
+
+Choose the **License**: CC BY 4.0 lets others reuse the files with credit, CC0 1.0 places them in
+the public domain, and MIT suits code. The deposit takes its title, "Source data and code for"
+and the paper's title, and its authors, affiliations, ORCID iDs and keywords from the Title page;
+the dialog shows them under the files.
+
+Make a trial run first. With **Zenodo sandbox** chosen, the deposit goes to Zenodo's test site,
+whose DOIs resolve nowhere, so the statements stay as they are. Each site takes a token of its
+own, and the sandbox an account of its own: sign in there, create a personal access token on the
+site's Applications page with the deposit:write and deposit:actions scopes, paste it under
+**Token** and click **Save**. The token stays on this computer, outside the paper folder, so
+shared folders and co-authors' copies leave it out.
+
+1. **Reserve DOI and upload** makes a draft on Zenodo, uploads the files and reserves the DOI.
+   On Zenodo, the data availability statement gains *The source data are available in Zenodo at
+   https://doi.org/10.5281/zenodo.1234567.*, and with a code folder the code availability
+   statement gains a sentence of its own. In a statement that gives a Zenodo DOI already, the new
+   DOI takes the old one's place.
+2. **Check it on Zenodo** opens the draft, where you can add a longer description, related works
+   or more files.
+3. **Publish…** makes the deposit public. Zenodo keeps a published deposit and its files for
+   good, so check the draft first.
+
+After a change to the data, **Upload again** sends the files to the draft once more, under the
+same DOI. After publishing, **Upload a new version** makes a new version of the deposit with a
+DOI of its own, which the statements then give. The document's file keeps the files, the code
+folder, the license and each deposit's DOI under `deposit:` (see
+[the format](format.md#deposits)).
+
 ### Write the cover letter
 
 Click **Export ▾ → Cover letter…**. A new letter starts as a draft made from the paper: a
@@ -1424,6 +1606,33 @@ write an opening paragraph. The letter saves as you type, as a Markdown file in 
 that co-authors can also edit in a text editor. Click **Download .docx** for the letter as a
 Word file: a heading for each reviewer, and each point indented in italics above your reply.
 
+### Check the proof
+
+Once the paper is accepted, the publisher sends a proof: the paper typeset as the journal prints
+it, as a PDF. Click **Export ▾ → Check proof…** and **Choose the proof…**. Modular Papers reads
+the proof's text and looks for each word of the paper in it, in order, and lists each
+difference with the proof's page, the module or legend it is in, and the words around it: the
+proof's words struck through, the paper's words underlined.
+
+- **What the check passes over.** Running heads, page numbers and line numbers, words broken at
+  line ends, ligatures such as "fi", the kind of quote and dash, and the order of a two-column
+  page are passed over, as are figures and tables the proof sets on another page and footnotes
+  at the foot of a page. Equations, and the authors' numbers and "and" between their names, are
+  left out of the comparison.
+- **What it lists.** Words the proof changed, words it leaves out, and words only the proof has,
+  as with a sentence the copy editor added. Passages only in the proof, such as the journal's
+  header and the dates of receipt, are listed apart, folded under the differences.
+- **Open** opens the module of a difference. Where the paper is right, the proof needs
+  correcting; where the proof is right, change the module, and **Choose another proof…** after
+  the next proof compares again.
+- **Copy corrections** copies the list for the publisher, one correction per line, such as
+  *Page 3 (Hypoxia accelerates early growth): change "faster" to "more quickly" in "…and grew
+  faster during the…"*. Paste it into the publisher's corrections form or email.
+
+The check compares the proof with the paper as it stands now, so check before you change the
+paper for other reasons. A proof made of pictures of pages holds no text to compare; the check
+says so.
+
 ## 11. Recipes for common revisions<a id="recipes"></a>
 
 **New data arrives that becomes the second result.**
@@ -1479,11 +1688,18 @@ elsewhere that still refer to its figures ("Fig. ??"), so nothing dangling slips
 ### Sharing the folder with Dropbox, OneDrive, Google Drive or iCloud
 
 Put the paper folder in a shared folder and everyone opens it with **Open paper…**, also
-co-authors without a beta invite code. Changes
+co-authors without an invite code. Changes
 arrive as fast as the sync service delivers them (usually seconds) and appear within a
 second. Two habits keep things smooth: each person writes their own modules, and one person
 (usually the first author) arranges the outline. To try another order without touching it,
 make your own document with **+** (as a copy).
+
+**Co-authors on different versions.** Papers made with 1.0 open in every later version of the
+app. Should a later version change how the paper's files are written, it upgrades the paper as it
+opens it, after copying the paper's text files to `.modpaper/upgrades/` in the paper folder;
+co-authors then open the paper with that version or a later one. An earlier version leaves an
+upgraded paper as it is and says that the paper needs a newer version of Modular Papers: click
+**Check for Updates…** in that message.
 
 **A paper still arriving.** The first time a shared folder syncs, or with files a sync service
 keeps online until opened, the paper's files can arrive after its folder. The app then shows
@@ -1553,8 +1769,8 @@ in a result's folder. The sync service carries it to your co-authors along with 
   sentence with some of the same words. A change from a Word review that you accept is recorded
   under the name Word kept with it (the reviewer's), and it is not highlighted as new for you.
 - **Your name.** Your words are recorded under the name marked *(you)* in that list; click
-  **Change your name** to choose another. The desktop app starts with the name on your beta
-  invite.
+  **Change your name** to choose another. The desktop app starts with the name on your invite
+  code.
 - **The colors stay in the editor.** Exports, the preview and the module files hold the text
   alone.
 
@@ -1671,6 +1887,7 @@ a module's id**, change `id:` in its file and in the documents that list it.
 | macOS: "Apple could not verify 'Modular Papers' is free of malware", or "'Modular Papers' is damaged" | These messages come from versions before 1.0.0-beta.7, which were not signed: install the latest version from the [Releases page](https://github.com/wsmiles86/modular-papers-downloads/releases/latest) |
 | Windows: "Windows protected your PC" | Click **More info → Run anyway** (once) |
 | A red bar says "The paper's folder has moved" | The folder was moved or renamed, or OneDrive, Dropbox or the drive is offline. Put the folder back, or let the sync service reconnect: the bar goes, the editor reads the files again, and waiting edits are saved |
+| "This paper needs a newer version of Modular Papers" | A co-author's newer version upgraded the paper. Click **Check for Updates…** in the message (or Help → **Check for Updates…**), then open the paper again |
 | "“…” holds no paper" when opening a folder | Choose the folder with the paper's `project.yaml` file. Where a paper or a Word manuscript is inside the folder, the message offers to open or import it |
 | "The disk is full" in the editor | Your change waits in the editor. Free some space on the disk (empty the Trash, for one), then save again |
 | A citation prints as the key, e.g. "(smith2020?)" | The key is not in this document's .bib file (or the file is missing); check the Problems bar and the References tab |
@@ -1697,6 +1914,7 @@ OUTLINE        drag cards (or Space + arrows)     × removes from this document
                drop into "Supplementary information" for S-numbered figures
 
 EDITOR         double-click a card: the editor opens beside the preview · Focus hides the preview
+               Owner and Due beside Status · Library → Tasks: what is left, by owner or by date
                toolbar: B I x² x₂ Ω, H, lists, fn (footnote), comment, Citation, Reference, Find
                ⌘B ⌘I ⇧⌘= ⌘= (Ctrl on Windows) · ⌘F finds · ⇧⌘F finds in the whole paper
                type @ for suggestions · +- gives ± · Show marks, Code font · Split or merge…
@@ -1716,8 +1934,11 @@ TITLE PAGE     first card of the outline: title, subtitle, running title, author
                authors are shared by all documents unless "Use a different author list" is checked
 
 DOCUMENT       ⚙ citation style, labels, figure placement, Word layout or journal template
-               + new document (empty or a copy) · Export ▾ PDF / Word / HTML / Markdown
+               + new document (empty, a copy, or a thesis of chapters from your papers)
+               Export ▾ PDF / Word / HTML / Markdown
                Export ▾ Figures for submission… → one TIFF or PDF per figure, legends, source data
+               Export ▾ Slides · Poster… → a slide per result, or one slide at A0 or 48 × 36 in
+               Export ▾ Deposit data and code… → source data and code in Zenodo, DOI in the statements
 
 WORD REVIEW    Export ▾ Word → co-author edits it → Export ▾ Import Word review…
                Review tab: Accept / Reject / Accept all (shows the result first) · Undo
