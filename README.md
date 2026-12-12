@@ -51,7 +51,7 @@ restart.
 - **Share the paper folder** with Dropbox, OneDrive, Google Drive or iCloud. If two people save
   the same file at once, the app combines both versions where it can and asks only where you
   both changed the same words.
-- **See who wrote what**: each co-author's words can show in their own colour, and a
+- **See who wrote what**: each co-author's words can show in their own color, and a
   co-author's new words stay highlighted until you next open the module.
 
 ## License

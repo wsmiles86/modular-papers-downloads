@@ -25,7 +25,7 @@ my-project/
 ## project.yaml
 
 ```yaml
-format: 1                      # the version of the file format (see Format version)
+format: 1                      # the version of the file format: 1, or 2 once a figure uses shapes (see Format version)
 title: Hypoxia rewires central metabolism in Escherichia coli
 authors:
   - name: Ana Ferreira
@@ -67,8 +67,20 @@ versions of the app open every paper of format 1:
   and asks for the newer version. Should a co-author's newer version raise the format of a paper
   open in an earlier one, the earlier one saves nothing more to it.
 
-The tests open a paper made with this version, frozen in `packages/core/test/format-1/`, and
-check that it reads as it did when it was frozen.
+**Format 2** adds the figure composer's `shapes:`, a `panel:` that a label, an arrow or a shape
+moves with, and an arrow's `dash:` and `opacity:` (see
+[Figures arranged from panels](#figures-arranged-from-panels)); and a module's `datasets:`, a
+figure's or a panel's `graph:`, and the `@stat:` and `@data:` references that print results in
+the text (see [Data, tests and graphs](#data-tests-and-graphs)); and a figure's `planned: true`,
+for a figure still to be made. Version 1.0 would print such a
+figure without them, so a paper becomes format 2 only once it uses one of these keys, and opening
+it changes nothing. The first save of a module with one of them copies the paper's text files to
+`.modpaper/upgrades/<time> format 1/`, then writes `format: 2` to project.yaml before the module.
+A paper without them stays format 1 and opens in version 1.0. A format-1 paper whose modules hold
+these keys, typed in by hand, is reported until project.yaml says `format: 2`.
+
+The tests open a paper made with each format, frozen in `packages/core/test/format-1/` and
+`packages/core/test/format-2/`, and check that each reads as it did when it was frozen.
 
 ### Live editing
 
@@ -141,6 +153,14 @@ figures:
     file: model.ai             # PNG, JPG, SVG, PDF, Illustrator (.ai) or TIFF
     page: 2                    # optional: the page or artboard of a PDF or .ai file (default 1)
     caption: The proposed model.
+  - id: fig:knockout
+    planned: true              # format 2: a figure still to be made, with no file, panels or graph
+    supplementary: true
+    caption: Growth of the knockout strain.  # numbered and referred to as any figure
+  - id: fig:yields
+    file: yields-edited.pdf    # a copy saved by Edit drawing
+    editedFrom: yields.pdf     # optional: the original the copy was made from (see Edited copies)
+    caption: Acetate yields.
   - id: fig:panels
     caption: Growth under hypoxia.  # the legend's opening; panel lines follow it
     layout:                    # in place of file: panels arranged by the figure composer
@@ -158,6 +178,7 @@ figures:
           file: cells.tif
           at: [92, 0, 88, 60]
           letterColour: white  # optional: black (default) or white for a dark image
+          editedFrom: cells-raw.pdf  # optional: the original of an edited copy (see Edited copies)
         - name: key
           file: key.png
           at: [0, 62, 30, 10]
@@ -166,6 +187,12 @@ figures:
         - { text: "1% O~2~", at: [10, 4], size: 7, align: left, rotate: 0, colour: black }
       arrows:                  # optional: arrows, or lines with head: none
         - { from: [40, 30], to: [48, 22], width: 0.75, head: end, colour: white }
+        - { from: [10, 50], to: [80, 50], head: none, dash: [3, 2], opacity: 0.5, panel: growth-curves }  # format 2
+      shapes:                  # optional (format 2): rect, ellipse, path or bracket, drawn in this order
+        - { kind: rect, at: [60, 8, 20, 14], fill: orange, stroke: none, opacity: 0.4, panel: growth-curves }
+        - { kind: ellipse, at: [120, 20, 12, 8], stroke: white, width: 1, dash: [3, 2] }
+        - { kind: path, points: [[5, 50], [15, 45], [25, 52]], smooth: true }
+        - { kind: bracket, points: [[20, 8], [40, 8]], text: "**", size: 7, legs: 1 }
       scalebars:               # optional: on TIFF, PNG and JPEG panels
         - { panel: micrographs, length: 20, unit: µm, umPerPx: 0.32, label: true, colour: white }
 tables:
@@ -252,7 +279,7 @@ follows:
   A reference by letter, `@fig:panels/b`, names the panel that has the letter now, printed in
   the document's case.
 - The legend is `caption` followed by each lettered panel's `legend`, in letter order:
-  "**a**, Growth curves." with lower-case letters, "(A) Growth curves." with upper case.
+  "**a**, Growth curves." with lowercase letters, "(A) Growth curves." with uppercase.
 - A scale bar's length comes from `umPerPx`, or else from the pixel size in a TIFF saved by
   Fiji, ImageJ or as an OME-TIFF. Its default place is the image's bottom right corner; `at`
   names the left end of the bar in millimeters.
@@ -262,6 +289,115 @@ follows:
   the PDF, and *Figures for submission* a TIFF, PDF or PNG.
 - A figure with both `file:` and `layout:` was finished in Illustrator: the outputs show its
   file, and its panel names still give the letters in references and the legend.
+- `shapes` are drawn over the panels, in their order. A `rect` or `ellipse` fills its frame
+  `at`, with `radius` rounding a rectangle's corners in millimeters. A `path` runs through its
+  `points`; `closed: true` returns it to the first point, and `smooth: true` draws a curve
+  through them. A `bracket` joins its two `points` with `legs` (default 1 mm) towards what it
+  spans, and centers its `text` above it at `size` points (default 7).
+- A shape's `fill` defaults to none and its `stroke` to black, with `width` 0.75 pt. `dash`
+  lists the lengths drawn and left out, in points, and `opacity` runs from 0 (see-through) to 1
+  (solid, the default). Arrows take `dash` and `opacity` as well.
+- `panel:` on a label, an arrow or a shape names the panel it moves with: when the composer
+  moves or resizes that panel, the item keeps its place on the panel's picture. Its position
+  stays in millimeters on the page. A `panel:` that names none of the figure's panels is
+  reported, and the item stays where it is.
+
+### Edited copies
+
+Edit drawing saves its changes to a figure's or a panel's PDF, Illustrator or SVG file as a copy
+beside it, `<name>-edited.pdf`. A page after the first adds its number (`multi-p2-edited.pdf`),
+and an Illustrator or SVG file adds its kind (`growth-ai-edited.pdf`), so each page and each file
+gets a copy of its own; a name that another figure or panel of the folder already shows takes a
+number (`growth-edited-2.pdf`). The editor then sets the figure's (or the panel's) `file:` to the
+copy and `editedFrom:` to the original, and drops its `page:`, as the copy has one page. The
+copy's document information names the original by its SHA-256 (`ModularPapersSource`), and the
+Problems list says when the original no longer matches, such as after a new export from Prism.
+
+A copy edited again keeps its name; the copy before goes to `.modpaper/edits/<time> <name>`,
+where the five newest of each name stay. Back to the original writes the original's name in
+`file:` again and drops `editedFrom:`. The key belongs to format 1: version 1.0 shows the copy
+as a plain figure file.
+
+### Data, tests and graphs
+
+A module's `datasets:` name tables of data in files of its folder, with the statistical tests run
+on each. A figure's `graph:` (in place of its `file:`), or a panel's `graph:` in a figure arranged
+from panels, draws one of them. The editor writes both.
+
+```yaml
+datasets:
+  - id: data:growth
+    file: growth.xlsx          # .csv, .tsv, .xlsx or .pzfx in the module's folder
+    sheet: Hypoxia             # optional: a sheet, or a Prism data table by its title
+    range: A1:D12              # optional: only these cells
+    table: column              # column | grouped | xy | survival | contingency
+    shape: wide                # wide (default) | long, with its columns named by role:
+    # columns: { group: Strain, y: Weight }
+    paired: false              # rows are matched subjects: paired or repeated measures
+    exclude: [B4]              # cells left out of graphs and tests
+    summary: mean ± sd         # how @data: prints a group
+    tests:
+      - id: stat:growth-anova
+        test: anova
+        compare: tukey         # comparisons after a test of three or more groups
+figures:
+  - id: fig:growth
+    caption: Growth under hypoxia. Mean ± s.d., n = 5.
+    graph:
+      data: data:growth
+      kind: dot                # see the table of graphs below
+      error: sd                # sd | sem | ci95 | range | none
+      points: true
+      size: [60, 45]           # millimeters; default 60 × 45; a panel's frame sets it instead
+      y: { title: "OD~600~", min: 0 }
+      show: [stat:growth-anova]   # tests drawn as brackets (comparisons) or lines (fits)
+      marks: stars             # stars (default) | p
+```
+
+**Tables.** A `wide` table has a column for each group, as in Prism: the first row holds the
+groups' names, and each row below holds one value of each group (one subject, with `paired:
+true`). A `long` table has a row for each value, as in R, and `columns` names its columns by
+role: `y`, `x`, `group`, `row`, `subject`, `time`, `event` and `count`. The kinds of table:
+
+| `table` | Wide layout | Graphs (`kind`) | Tests (`test`) |
+|---|---|---|---|
+| `column` | a column per group | `bar`, `dot`, `box`, `violin`, `before-after` | `welch-t`, `student-t`, `paired-t`, `one-sample-t`, `mann-whitney`, `wilcoxon`, `one-sample-wilcoxon`, `anova`, `welch-anova`, `rm-anova`, `kruskal-wallis`, `friedman`, `normality`, `equal-variance` |
+| `grouped` | row titles in column A; each group's replicates in columns under its name | `grouped-bar`, `grouped-dot` | `two-way-anova`, `rm-two-way-anova` |
+| `xy` | X in column A; each series' replicates in columns under its name | `xy` | `pearson`, `spearman`, `linear-regression`, `dose-response` |
+| `survival` | time in column A; a column per group with 1 for an event and 0 for censored | `survival` | `log-rank` |
+| `contingency` | row titles in column A; a column per outcome, with counts | `counts` | `fisher`, `chi-square` |
+
+A test's `groups` names the groups (or series) it reads, in order; by default it reads all of
+them. `compare` follows a test of three or more groups: `tukey`, `dunnett` (against `control`, by
+default the first group), `dunn`, `holm-sidak`, `sidak`, `holm`, `bonferroni`, `bh` or `none`. A
+two-way ANOVA compares the groups within each row, with `sidak` (the default), `holm-sidak`,
+`holm`, `bonferroni`, `bh` or `none`. A comparison's confidence interval matches its correction,
+as in Prism: Tukey's, Dunnett's, Bonferroni's and Šidák's intervals cover the comparisons
+together at 95%, and the step-wise `holm`, `holm-sidak` and `bh` give no interval. `mu` is the
+value a one-sample test compares with (default 0), `hill1: true` fits a dose–response curve with
+a Hill slope of 1, and `correct: false` leaves out Yates's correction of a 2 × 2 chi-square
+test. A dose–response curve is fitted on the log10 of the doses in X, without a dose of 0, as
+R's drc package fits it; an X with negative values, or a title that names logs, such as
+`log[dose]`, holds log10 doses already (log molar, as in Prism), and the curve is fitted on X as
+it is. The tests follow R's methods and defaults, and the app's tests check them against R's
+results: P values are two-tailed, and a t test is Welch's unless the test says `student-t`.
+
+**Graphs** use Arial at 7 points, lines of 0.5 to 0.75 points, and Okabe and Ito's colors, which
+people with color blindness tell apart; `colours` gives each group's color in their place. `groups`
+draws only these groups, in this order. A bracket shows a comparison's adjusted P value as
+stars, by GraphPad's thresholds (ns, \* below 0.05, \*\* below 0.01, \*\*\* below 0.001,
+\*\*\*\* below 0.0001), or with `marks: p` as the P value in the document's style. Every
+output draws a graph as it draws a figure arranged from panels: as a vector drawing, checked for
+text size and line width as other figures are. *Figures for submission* adds each graph's data
+file to the zip, as it does a figure's `data:` files.
+
+A dataset's file is read again whenever it changes, so a workbook saved in Excel updates its
+graphs and the results in the text. A CSV or TSV file's numbers use a decimal comma when more of
+them show one than show a decimal point: 3,14 and 1.234,5, or in a file of commas a quoted
+"0,512" or "1,5" (a quoted "1,234" there is 1234). A column whose values show the other mark, and
+none the file's, is read with its own mark, and the Problems list names the column. A Prism project saved as a Prism XML file (`.pzfx`) gives
+each data table as a sheet, with the values Prism excludes left out; Prism 10's `.prism` files
+cannot be read yet.
 
 ### Figure files for a journal
 
@@ -302,7 +438,20 @@ Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf
 | `@eq:monod` | Eq. 1 | A labeled equation (see [Equations](#equations)) |
 | `[@eq:monod; @eq:yield]` | Eqs. 1 and 2 | Ranges as for figures |
 | `[@smith2020]`, `[@a; @b, p. 3]` | ¹ / [1] / (Smith, 2020) | Pandoc citations, styled by the CSL file |
+| `@stat:growth-t` | *P* = 0.0031 | A test's P value, in the document's style of P values |
+| `@stat:growth-t/full` | *t*(5.84) = 4.21, *P* = 0.0031 | The statistic, its degrees of freedom and P |
+| `@stat:growth-anova/hypoxia-vs-normoxia` | *P* = 0.012 | A comparison's adjusted P; `/full` adds the difference, of means or, after Dunn's test, of mean ranks |
+| `@stat:growth-2way/interaction/full` | *F*(2, 54) = 4.11, *P* = 0.022 | An effect of a two-way ANOVA: `rows`, `columns` or `interaction` |
+| `@stat:growth-t/method` | Welch's two-tailed *t* test | For the legend or the Methods |
+| `@stat:growth-t/n` | *n* = 4 per group | |
+| `@stat:growth-t/estimate` | −10.7 (95% CI −13.6 to −7.8) | A difference of means, slope, correlation, EC50, hazard ratio or odds ratio |
+| `@data:growth/hypoxia` | 32.8 ± 1.5 | A group, by the dataset's `summary`; very small or large values with a power of ten, as (1.45 ± 0.06) × 10⁻¹¹ |
+| `@data:growth/hypoxia/n` | 4 | Also `mean`, `sd`, `sem`, `median`, `min` and `max` |
 | `@fig:missing` | Fig. ?? | Reported in Problems |
+
+Group and comparison names are written as the editor shows them in `@` references: in lowercase,
+with a hyphen in place of each space or sign ("Hypoxia + drug" is `hypoxia-plus-drug`). A result that cannot
+be computed prints "??", and Problems says why.
 
 Numbers are never written by hand. Each document numbers its own figures and tables in
 order of **first mention** in its text, as journals require. Figures that are never
@@ -413,6 +562,11 @@ refStyle:
   panelLetters: lower          # composed figures: lower (a, b, c) | upper (A, B, C)
   eq: Eq.                      # references to equations; default "Eq."
   eqParentheses: false         # true gives "Eq. (1)"
+  pValue:                      # results in the text: default *P* = 0.012, exact down to 0.0001
+    letter: P                  # P | p
+    italic: true
+    leadingZero: true          # false gives P = .012
+    floor: 0.0001              # below it, "P < 0.0001"
   # labels can also be given as { one: Abb., many: Abbn. }
 pdf:
   engine: chromium             # or xelatex / lualatex / tectonic / typst … if installed (a program name on the PATH, not a path)
@@ -819,6 +973,7 @@ and a cited DOI that has no answer yet is listed as added since the check.
 - references to floats and equations whose module is not in this document;
 - citation keys missing from the document's bibliography, and a missing bibliography file;
 - figures and tables never referenced;
+- a planned figure (`planned: true`), still to be made;
 - missing image, table and source data files, citation styles (and the parent of a dependent
   style), and Word templates or layouts;
 - a figure's `source:` file missing from the module's folder;
@@ -826,13 +981,20 @@ and a cited DOI that has no answer yet is listed as added since the check.
   saved without PDF content and damaged files; and a `page:` past the last page of its file;
 - panel files missing from the module's folder, references to a panel a composed figure
   lacks, and panels first mentioned out of letter order;
+- labels, arrows and shapes that move with a panel the figure lacks, and keys of format 2 in a
+  paper of format 1;
+- a dataset whose file is missing, outside the paper folder or unreadable, a table with text
+  among its numbers or a group too small for its test, a test that cannot be computed and why,
+  a graph that names a dataset or test its module lacks, and a dataset or test id used twice;
+- an edited copy whose original changed after the copy was made;
 - an author's `orcid` of another form, or with a check digit that shows a typing error;
 - a PNG or JPEG figure with fewer pixels than 300 dpi needs at its printed width in mm or cm;
 - a `graphicalAbstract` whose picture is not in the paper folder, or, as a PNG or JPEG picture,
   has fewer pixels or another shape than the document's journal asks for;
 - module text that prints otherwise than it reads: a line indented by a tab or four spaces
-  (printed as code), a paragraph joined to the list item above it, and the starter text of
-  earlier versions;
+  (printed as code), a paragraph joined to the list item above it, the starter text of
+  earlier versions, and front matter below an empty line or without its closing `---`
+  (printed as text);
 - a table whose box holds no cells, or text that is not a table;
 - a module whose `title` is an empty string;
 - what runs over the limits of the document's journal or its own `wordLimits` (see Journal
@@ -854,5 +1016,6 @@ it prints: text smaller than the journal's smallest (5 pt without a journal) and
 than its thinnest (0.25 pt without one), read from PDF and Illustrator files and from a composed
 figure's letters, labels, arrows and scale bars; and, in every figure, colors that readers with
 red–green color blindness take for one another. A figure prints at its `width` in mm, cm or
-inches; without one, a PDF figure up to 190 mm wide prints at its own size. A panel prints at the
-size its frame gives it.
+inches; without one, a graph prints at its `size`, a figure arranged from panels at its layout's
+`width`, and a PDF figure up to 190 mm wide at its own size. A panel prints at the size its frame
+gives it.

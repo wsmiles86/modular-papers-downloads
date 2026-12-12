@@ -122,7 +122,9 @@ Apple silicon; **Processor** means Intel.
 Paste the whole code (line breaks from an email don't matter) and click **Start**. It is
 remembered, also across updates. A co-author
 opens a paper you share with them without a code of their own: **Open a shared paper…** on the
-invite screen opens it, and lists it under Recent papers.
+invite screen opens it, and lists it under Recent papers. New papers, imported manuscripts and the
+demo paper need a code: with a shared paper open, **Enter Invite Code…** in their message closes
+the paper, after asking about unsaved edits, and shows the invite screen.
 
 **Updates.** The app keeps itself up to date. It looks for a new version when it starts and
 every few hours, downloads it in the background, and asks whether to restart: **Restart Now**
@@ -141,14 +143,16 @@ The app opens on a start window:
   suggests a `Modular Papers` folder in your OneDrive, or in Documents on a computer without
   OneDrive. It creates the folder with a starter project and opens it.
 - **Open paper…**: choose a folder that contains a `project.yaml` (a paper made with
-  Modular Papers). For a folder with a paper inside it, the app offers to open that paper, and
-  for a folder with a Word manuscript, to import the manuscript. You can also drop a paper's
+  Modular Papers). For a folder with a paper inside it, the app offers to open that paper (for a
+  folder with more than three, **Choose One…** opens the folder to pick from), and for a folder
+  with a Word manuscript, to import the manuscript. You can also drop a paper's
   folder on the start window to open it, or a `.docx` file to import it.
 - **Import Word manuscript…**: make a new paper from a `.docx` file, with its sections,
   figures, tables and Zotero or EndNote citations (see
   [Start from a Word manuscript](#start-from-a-word-manuscript)).
 - **Recent papers**: click to reopen; the × removes a paper from the list (it doesn't
-  delete it).
+  delete it). A paper on a drive or in a cloud folder that is not connected shows again once
+  its folder is back.
 - **Try the demo paper** (recommended first): a short, entirely fictional microbiology
   paper is copied to `Documents/Modular Papers/Demo paper` and opened. Drag the result cards
   around and watch the figure numbers and the preview change.
@@ -158,7 +162,7 @@ The **File** menu has the same commands, **Open the Demo Paper** among them, plu
 **Export** (PDF, Word, Web Page, Figures for Submission, Preprint, Slides, Poster, and Deposit
 Data and Code, for the document shown), **Import Word Review…**, **Show in Finder/Explorer**
 (opens the paper's folder) and **Close Paper** (back to the start window). When you export, the
-app asks where to save the file.
+app asks where to save the file, then names the folder it saved the file in.
 **Edit → Find…** (**⌘F**, **Ctrl+F**) searches the module you are editing.
 
 **Help → User Guide** opens this guide in a window of its own, with no internet connection
@@ -417,9 +421,10 @@ The **Insert citation** dialog has the same field under **DOI or BibTeX**, and c
 references at the cursor once they are added.
 
 Each new entry gets a citation key in the form your `.bib` file already uses (`smith2020`,
-`Smith_2020` or `smith2020hypoxia`), and the capitals of its title are protected. A reference
-the file has already, with the same DOI, or the same title and year, keeps its entry, and the
-app names its key.
+`Smith_2020` or `smith2020hypoxia`), and the capitals of its title are protected. A `%`, `#`
+or unpaired `$` that a journal's page leaves bare gets a backslash, `30\%`, so that the paper
+prints it. A reference the file has already, with the same DOI, or the same title and year,
+keeps its entry, and the app names its key.
 
 ### Check references
 
@@ -460,16 +465,22 @@ file and is cited at the cursor in one step.
   key is the one Zotero or Better BibTeX keeps for the reference, or one made from the first
   author, year and title word (`chen2021hypoxia`).
 - **EndNote 20, 21 or 2025**, and older versions such as X9 that keep a copy of the library
-  in its `.Data` folder. The dialog finds a library in your Documents
-  folder by itself; with several, choose one, or type the path of the `.enl` file. EndNote may
-  stay open: the app reads a copy of the library.
+  in its `.Data` folder. The dialog shows the library it searches, which it finds in your
+  Documents folder by itself. To search another library, choose it from the list or type the
+  path of its `.enl` file, then click **Use this library**; this computer keeps the choice for
+  every paper. EndNote may stay open: the app reads a copy of the library. The search also
+  reads the journal and the DOI, and finds a title typed or pasted with other punctuation,
+  accents or Greek letters than the library's (TGF-beta finds TGF-β). With more than 50
+  matches, the closest 50 show, and the dialog counts the rest.
 
 **Entries follow their records.** An entry added this way names its record in a `zotero` or
 `endnote` field. While the paper is open, the app compares these entries with Zotero and
 EndNote every few seconds: correct a title or add a page range there, and the entry in the
 `.bib` file changes too, with the citation key the paper already uses. Edit such entries in
 Zotero or EndNote; the **References** tab marks them **Zotero** or **EndNote**. Entries you
-wrote yourself, or exported with Better BibTeX, stay as they are.
+wrote yourself, or exported with Better BibTeX, stay as they are. So do entries from an EndNote
+library the dialog no longer searches; delete the citation of one you added by mistake, and the
+bibliography leaves out its entry.
 
 With co-authors, each computer keeps the entries from its own Zotero or EndNote up to date.
 Group libraries in Zotero suit a shared reference list best: everyone's Zotero has the same
@@ -584,7 +595,7 @@ writes, and you can also type it yourself. Subscript on a formula subscripts its
 
 **How the text reads.** The text box shows the module much as the paper prints it: a figure
 reference reads as its number in the open document (*Fig. 2b*), a citation as its number or as
-*Dubois et al. 2020*, italics and bold without their marks, a heading without its `#`, and a
+*Dubois et al. 2020*, a test's result as the value it prints (*P* = 0.0031), italics and bold without their marks, a heading without its `#`, and a
 methods or discussion part as a labeled box. The Markdown under each of them comes back where
 the cursor or the selection touches it, so you can still edit it. **Show marks** above the text
 shows all the Markdown, as the file holds it, and **Code font** writes in letters of one width,
@@ -604,13 +615,15 @@ citation style numbers its citations, as Nature and Vancouver do: there the note
 
 **Tab** indents a list item, nesting it under the item above, and Shift+Tab moves it back.
 In a paragraph, Tab leaves the text as it is, because an indented paragraph prints as code.
+Press Tab again to go on to the next field, or Shift+Tab to go back to the one before.
 
 While the cursor is in the text box, ⇧⌘= (Ctrl+Shift+= on Windows) makes a superscript;
 elsewhere in the window it enlarges the page, like **View → Zoom In**.
 
 **Enter** starts a new paragraph, as in Word: the text shows a blank line between paragraphs.
 **Shift+Enter** starts a new line within the same paragraph, and the lines print as one
-paragraph. In a bulleted list, **Enter** starts the next item.
+paragraph. In a bulleted list, **Enter** starts the next item. Inside a footnote's `^[…]` or a
+citation's brackets, **Enter** starts a new line, and the note or citation stays whole.
 
 **Pasting from Word** or a web page keeps italics, bold, superscript, subscript, paragraphs and
 bulleted lists: "10⁶ cells ml⁻¹" arrives as `10^6^ cells ml^-1^`, and an italic species name as
@@ -624,9 +637,9 @@ title, year or key. Check one or several references and click **Insert citation*
 inside a citation or right next to one, the new references join it:
 `[@smith2020]` becomes `[@smith2020; @lee2021]`.
 
-**Insert reference.** Click **Reference** to pick figures and tables. Each one shows its
-current number in this document and its module. One goes in as `@fig:growth`, several as
-`[@fig:growth; @fig:rates]`.
+**Insert reference.** Click **Reference** to pick figures, tables and numbered equations.
+Each one shows its current number in this document and its module. One goes in as
+`@fig:growth`, several as `[@fig:growth; @fig:rates]`.
 
 **Type @** for the same lists as you write: a list pops up with every figure, table and
 citation key, showing each figure's *current* number in this document. Keep typing to filter;
@@ -641,8 +654,9 @@ expression** narrow the search. **Esc** closes the panel.
 
 **Find in the whole paper.** Click the magnifier next to **Export ▾** (⇧⌘F, or Ctrl+Shift+F on
 Windows), also while you write. It searches the titles, text and figure and table captions of
-every module, and lists the matches by module in the order the paper prints them. Click a match
-to open its module there. Fill in **Replace with** and click **Replace all…**: the app says how
+every module, and lists the matches by module in the order the paper prints them. A citation key
+or a reference such as `@fig:growth` counts only when you search for it with its `@`, and a
+part's name stays as it is. Click a match to open its module there. Fill in **Replace with** and click **Replace all…**: the app says how
 many matches in how many modules it will change, and **Undo** in the message afterward brings
 the text back.
 
@@ -657,10 +671,13 @@ the preview, the PDF and the word counts leave them out.
 **Split or merge.** To split a module that has grown into two findings, put the cursor at the
 start of the second one, click **Split or merge…** above the text, type a title for the new
 module and click **Split**. The text from that line on becomes a new module right after this
-one, in every document, and the figures and tables that only that text cites go with it. To
-join two modules, open the first one and click **Merge "…" into this**: the next module's
-text, figures and tables join the end of this one, and its module file goes. The message
-afterward offers **Undo**.
+one, in every document, and the figures and tables that only that text cites go with it. Data
+goes with the graphs that draw it, and a graph stays here when a graph that stays draws the same
+data; results in the text of either module still print. To join two modules, open the first one and click **Merge "…" into this**: the next module's
+text, figures and tables join the end of this one, and its module file goes. The next module
+leaves every document, so where a document uses it without this one, the merge stops and names
+that document: add this module to it, or take the next module out of it, then merge again. The
+message afterward offers **Undo**.
 
 **Word count.** Below the text box you see the number of words in the module and in the current
 selection. The Outline shows the document's counts under its header, split as journals count
@@ -680,8 +697,12 @@ stays in the editor until a save succeeds. **⌘S** (**Ctrl+S** on Windows and L
 
 To save only when you choose, turn off **Save as I type** in the editor's footer. The app
 remembers the switch, and it applies to every module. With it off, **⌘S** or **Save** saves,
-and closing the editor asks first if there are unsaved changes. So do **Close Paper** and
-quitting the app: **Save**, **Don't Save** or **Cancel**.
+and closing the editor asks first if there are unsaved changes. So do **Close Paper**,
+**View → Reload** and quitting the app: **Save**, **Don't Save** or **Cancel**. If that save
+fails, the app gives the reason: **Go Back** keeps the edits in the editor, and **Close Without
+Saving** lets them go. A save that runs long, as on a network drive, ends before the paper
+closes: after 5 seconds the app says that it is still saving, and **Wait** goes on once the
+edits are saved.
 
 **Earlier versions.** Click **Earlier versions…** above the text box to see the versions of the
 module that this computer keeps: each save made here and each version that arrived from a
@@ -712,8 +733,18 @@ The Markdown behind the buttons, for reference:
 
 ### Numbered equations
 
-Write a display equation between `$$` and `$$`, and give it a label in braces after the
-closing `$$`, on the same line or the line below:
+Click **Equation** in the text toolbar. Type the equation in TeX, as LaTeX and Word's LaTeX
+equations take it, such as `\mu = \mu_{max} \frac{S}{K_s + S}`, and give it a label, such as
+`monod`. Click **Insert equation**: the equation goes in at the cursor as a paragraph of its
+own, and the text shows its number, "(1)", after it. Text you select before you click becomes
+the equation, so an equation typed between `$$` and `$$` becomes a numbered one.
+
+To change an equation, put the cursor in it and click **Equation**. A new label takes this
+module's references with it; **Problems** lists references in other modules that still use the
+old label.
+
+The button writes the equation as you can also type it: between `$$` and `$$`, with its label in
+braces after the closing `$$`, on the same line or the line below:
 
 ```
 Growth follows the Monod model,
@@ -723,8 +754,8 @@ $$ \mu = \mu_{max} \frac{S}{K_s + S} $$ {#eq:monod}
 where $S$ is the substrate concentration.
 ```
 
-The label starts with `eq:`, and you type it in the text to refer to the equation: `@eq:monod`
-prints "Eq. 1", and `[@eq:monod; @eq:yield]` prints "Eqs. 1 and 2". Equations take numbers in
+The label starts with `eq:`. To refer to the equation, click **Reference** and pick it, or type
+`@eq:monod`: it prints "Eq. 1", and `[@eq:monod; @eq:yield]` prints "Eqs. 1 and 2". Equations take numbers in
 the order the paper prints them, and equations in the supplement take their own series: S1, S2.
 An equation without a label prints without a number. Typing **@** offers each labeled equation
 with its current number.
@@ -743,8 +774,12 @@ label, and each label that two equations share.
    the Finder or Explorer onto the **Figures** list: each file becomes a new figure.
 3. Check the **id**: it must start with `fig:` and is what you will type in the text, e.g.
    `fig:growth`. Pick something meaningful; it never appears in the paper.
-4. Write the **caption** *without* a number. "Fig. 1 |" is added for you. Bold panel
-   letters work: `**a**, Growth curves. **b**, Doubling times.`
+4. Write the **caption** *without* a number. "Fig. 1 |" is added for you. Start it with a
+   title for the whole figure, then describe the panels: `Growth under hypoxia. **a**, Growth
+   curves. **b**, Doubling times.` Bold works: write `**Growth under hypoxia.**` for a journal
+   such as *Science* that sets the title in bold. With a journal chosen in ⚙ whose guide asks
+   for a title, **Problems** names a legend that starts with a panel or has no title. The box
+   grows as you write, up to about half the window, and then scrolls.
 5. Write the **alt text**: what the figure shows, in a sentence or two, for readers who use a
    screen reader, such as *Growth curves; cells at 1% oxygen leave lag phase two hours
    sooner.* PDF, Word and HTML exports carry it with the picture, where screen readers read it
@@ -755,9 +790,10 @@ label, and each label that two equations share.
    journals in millimeters, and **Other width…** for your own, such as `80mm` or `80%`. With a
    width in millimeters, **Problems** says when a PNG or JPEG picture has too few pixels for
    300 dpi at that width, and how many it needs.
-7. The figure is saved once it has a valid id and an image file: with **Save as I type**
-   on, a few seconds after your last change; otherwise when you click **Save**. Until then, its
-   highlighted fields say what it still needs, and the rest of the module saves as usual.
+7. The figure is saved once it has a valid id and an image file, or once it is planned (see
+   [Plan a figure still to be made](#plan-a-figure-still-to-be-made)): with **Save as I type**
+   on, a few seconds after your last change; otherwise when you click **Save**. Until then, a
+   line in red under it says what it still needs, and the rest of the module saves as usual.
 
 The badge next to the id shows the figure's number in the current document.
 
@@ -765,9 +801,31 @@ The badge next to the id shows the figure's number in the current document.
 > module's folder under the same file name each time. The preview and exports always use
 > the latest file.
 
+### Plan a figure still to be made
+
+Refer to a figure before it exists, such as a supplementary figure whose experiment is still
+running:
+
+1. Under **Figures**, click **Plan a figure**. A row with a dashed **Planned** box appears.
+2. Give it an **id**, such as `fig:knockout`, and a caption. Check **Supplementary** if it
+   belongs in the supplement.
+3. Refer to it in the text as to any other figure: type `@fig:knockout`, or pick it under
+   **Reference**. It takes its number, such as "Supplementary Fig. S2", and the numbers stay in
+   order as figures are added.
+
+Until the figure is made, the preview, Word and PDF show a dashed box reading "Planned figure"
+with its id, above its numbered legend. **Problems** lists each planned figure. The **Tasks** tab
+lists them under **Planned figures**; click one to open its module. **Figures for Submission**
+leaves planned figures out and says which.
+
+When the figure is ready, click its **Planned** box and choose the file, or drop the file on
+the box. **Arrange panels…** and **Graph from data…** in its row make it from panels or from
+data instead. The figure is then no longer planned, and its number stays.
+
 ### Figures from Illustrator and Prism
 
-Add the files that Illustrator and Prism save, unchanged. Each output gets a form it can show:
+Add the files that Illustrator and Prism save, unchanged. Without Prism, draw the graph in the
+app instead (see [Graphs from data](#graphs-from-data)). Each output gets a form it can show:
 
 | Your figure file | Preview, Word, web page and PDF | PDF made by a LaTeX engine |
 |---|---|---|
@@ -857,9 +915,10 @@ so a new export from Prism shows in the figure by itself.
    shape). Panels snap to a 1 mm grid and to each other's edges. The arrow keys move a
    selected panel by 0.5 mm, or by 5 mm with Shift. **Align** lines up the selected panels,
    and **Grid** sets them out in columns.
-5. Write each panel's legend line in the panel list. The figure's legend is the caption
-   followed by the panel lines in letter order: "**a**, Growth curves. **b**, Doubling
-   times." for Nature, "(A) Growth curves. (B) Doubling times." for PLOS.
+5. Write each panel's legend line in the panel list; its box grows to show a long line. The
+   figure's legend is the caption followed by the panel lines in letter order: "**a**, Growth
+   curves. **b**, Doubling times." for Nature, "(A) Growth curves. (B) Doubling times." for
+   PLOS.
 6. Click **Done**. The figure saves with the module, and the preview shows it.
 
 **Panel letters** run in reading order: rows from top to bottom, then left to right. Move a
@@ -891,6 +950,26 @@ keep their places on the page, so check them after the swap.
   per pixel. Choose a length, such as 20 µm, and the bar takes its size from the image's
   printed width. On a dark image the bar and its length come in white.
 
+**Shapes**
+
+- **Rectangle** (M) and **Ellipse** (L) draw from the point you press to the point you
+  release. Hold Shift for a square or a circle, or click for a shape 12 × 8 mm.
+- **Pencil** (N) draws a line by hand, smoothed when you let go.
+- **Bracket** (B) draws a significance bracket over the bars it compares, with its stars or P
+  value, such as `**` or `P = 0.003`, centered over it. Hold Shift to keep it level.
+- A shape's details on the right set its fill, outline, line width, dashes and opacity. Arrows
+  take dashes and an opacity too.
+
+**Several items at once.** Shift-click adds an item to the selection, and a box dragged across
+the page selects what it touches. ⌘C and ⌘V (Ctrl on Windows) copy and paste, ⌘D duplicates,
+and **To front**, **Forward**, **Backward** and **To back** set the order the items are drawn
+in. **Moves with** ties a label, an arrow or a shape to a panel: when the panel moves or is
+resized, the item keeps its place on the panel's picture.
+
+> The first shape, item that moves with a panel, or dashed or see-through arrow makes the paper
+> format 2 when it saves. Co-authors then need Modular Papers 1.1 or later; version 1.0 shows a
+> message with **Check for Updates…** and saves nothing to the paper.
+
 **Resolution and scale.** The panel list shows each image's resolution at its printed size;
 journals ask for 300 dpi or more for photographs. For a PDF panel it shows the scale, such as
 "shown at 64%": the graph's text then prints at 64% of the size Prism gave it, so an 8 pt axis
@@ -903,13 +982,13 @@ widths, on a computer without Arial). Word, the web page, the PDF and **Export �
 submission** all take their copy from that PDF. **Exact preview** in the composer shows the
 figure as the exports draw it.
 
-**Finish in Illustrator.** For artwork beyond panels, labels and arrows, click **Finish in
-Illustrator** in the desktop app. The app saves the figure as `growth-composed.pdf` in the
-module's folder, opens it in Illustrator, and uses that file for the figure from then on:
-save in Illustrator, and the preview shows your changes. The layout stays in the module, and
-**Back to the layout** in the composer uses the panels again, leaving the Illustrator file in
-the folder. On Windows, the app shows the saved PDF in Explorer; open it in Illustrator with
-*File → Open*.
+**Finish in Illustrator.** For artwork beyond what the composer and
+[Edit drawing](#edit-a-figures-drawing) do, click **Finish in Illustrator** in the desktop app.
+The app saves the figure as `growth-composed.pdf` in the module's folder, opens it in
+Illustrator, and uses that file for the figure from then on: save in Illustrator, and the
+preview shows your changes. The layout stays in the module, and **Back to the layout** in the
+composer uses the panels again, leaving the Illustrator file in the folder. On Windows, the app
+shows the saved PDF in Explorer; open it in Illustrator with *File → Open*.
 
 | In Illustrator | In the composer |
 |---|---|
@@ -919,8 +998,186 @@ the folder. On Windows, the app shows the saved PDF in Explorer; open it in Illu
 | The Align panel | **Align** and **Grid** |
 | The Type tool | **Text**, with superscript and subscript |
 | The Line Segment tool with an arrowhead | **Arrow** and **Line** |
+| The Rectangle, Ellipse and Pencil tools | **Rectangle**, **Ellipse**, **Pencil** and **Bracket** |
+| The Direct Selection tool on a graph from Prism | **Edit drawing…** on the panel |
 | Panel letters typed one by one | Letters in reading order, updated as panels move, and printed in the text's references |
 | *File → Save a Copy…* as PDF | Each export draws the figure afresh |
+
+### Edit a figure's drawing<a id="edit-a-figures-drawing"></a>
+
+**Edit drawing…** opens a PDF, Illustrator or SVG figure to change it as in Illustrator: move
+an axis title, recolor a series, reword a label, reshape a line or draw a box around a region.
+The file stays as it is, and your changes go into a copy beside it.
+
+1. Click **Edit drawing…** under the figure in the module editor, or on a panel in **Arrange
+   panels**. The page opens as the exports draw it.
+2. Click an object to select it; a line of text is selected whole. Shift-click adds an object,
+   and a box dragged across the page selects what it touches. **Select group** takes the group
+   an object belongs to, and **Same fill**, **Same outline** and **Same text size** select every
+   object like it, such as all the points of one series.
+3. Change the selection:
+   - Drag it to move it, drag a square handle to resize it (Shift keeps its shape, Alt or
+     Option resizes it about its center), or drag the round handle above it to turn it. The
+     arrow keys move it by 0.5 mm, or by 5 mm with Shift.
+   - Its details on the right set the fill, outline, line width, dashes, opacity and text size,
+     with **To front**, **To back** and **Delete**.
+   - Double-click text to reword it in place, or type the new words in **Words**; cleared
+     words take the text away, as **Delete** does. The text keeps its font where the font has
+     the characters; otherwise it is set in Arial, as labels are. A character Arial lacks too,
+     such as an emoji, stays out of the copy, and the editor names it above the page.
+   - Double-click a path to show its points, and drag a point to move it. Esc ends.
+4. **Rectangle**, **Ellipse**, **Pencil** and **Text** add shapes and text on top of the page.
+   Text prints as you type it, so `***` above a bar prints three stars.
+5. Click **Save copy**. The app saves `growth-edited.pdf` beside `growth.pdf`, and the figure or
+   panel shows the copy from then on; a panel keeps its place and its crop. Each page and each
+   figure gets a copy of its own: page 2 of `multi.pdf` saves as `multi-p2-edited.pdf`. Before
+   you save, ⌘Z (Ctrl+Z) undoes each change, and **Cancel** closes without saving.
+
+The figure then reads "Edited copy of growth.pdf". **Edit drawing…** opens the copy for more
+changes, saved under the same name; the copy before goes to `.modpaper/edits/`, where the five
+newest stay. **Back to the original** shows `growth.pdf` again and leaves the copy in the folder.
+
+**When the original changes.** The copy records the version of the original it was made from.
+After a new export from Prism or Illustrator, **Problems** says that the figure shows the
+earlier version: click **Back to the original**, and make the changes again with **Edit
+drawing…**. A new version dropped on the figure's thumbnail under the original's name replaces
+the original, and the figure shows it.
+
+**What stays as the file draws it.** Some objects keep their colors: a group with transparency
+can be moved and deleted whole, and a color gradient stays where it is. Their details say so.
+Edit drawing opens a page as it is drawn, so a page that the file turns, or that has layers
+switched off, opens once you fix it in Illustrator. When a change would alter the drawing
+outside the objects you edited, the app keeps the copy back and says so: undo that change, or
+make it in Illustrator.
+
+> Journals' image-integrity rules apply to an edited figure as to any other. Edit drawing keeps
+> the original as it is, and the copy names it, so you can show what changed. Moving data
+> points changes what a graph shows: change the data in Prism instead, and export the graph
+> again.
+
+### Graphs from data<a id="graphs-from-data"></a>
+
+Modular Papers draws the usual graphs of a biology paper from a CSV or Excel file, and runs the
+tests on the same numbers, so you need no Prism license. The data file stays in the module's
+folder: edit it in Excel and save, and the graph, its brackets and the P values in the text
+follow.
+
+1. Under **Figures**, click **New graph from data…**. The **Graph from data** window opens.
+2. Choose the data: a CSV, Excel (.xlsx) or Prism (.pzfx) file in the module's folder, **Add a
+   file…** to copy one in, or **Start table** for a new CSV file laid out for the kind of table
+   you choose. The app reads the file and guesses the kind of table and its layout; check both
+   above the grid:
+   - **Table**: *Column (one factor)* for groups such as control and treated; *Grouped (two
+     factors)* for groups within rows, such as genotypes under two conditions; *XY* for values
+     against time or dose; *Survival* for time to an event; *Contingency (counts)* for counts of
+     outcomes.
+   - **Layout**: *Wide* has a column for each group, as Prism lays data out; *Long* has a row for
+     each value, as R reads data, and you name the column that holds the values and the one that
+     holds the groups.
+   - **Matched rows**: each row holds the same subject in every group, for paired and
+     repeated-measures tests.
+3. Choose the kind of graph: **Bars with points**, **Scatter dot plot**, **Box and whiskers**,
+   **Violin plot** or **Before–after** for one factor; **Grouped bars** or **Grouped dots** for
+   two; **XY** for curves, with the fitted line or dose–response curve of its test; **Survival
+   curves**; or **Bars of counts**, side by side, or stacked to 100% with **Percentages of each
+   row**.
+4. Set the error bars (mean ± SD, mean ± SEM, mean with 95% CI, or median with range), the axis
+   titles and limits (a logarithmic axis for doses), and the size. Axis titles take the
+   module text's marks: `OD~600~` gives a subscript.
+5. Check the test the app added, under **Tests** (see [Statistics](#statistics)). **Show on
+   graph** draws its comparisons as brackets, with stars or P values.
+6. Click **Save**, and write the caption. Say in it what the bars show: "mean ± s.d., n = 5".
+
+The graph is drawn as text and lines in Arial, in colors that people with color blindness tell
+apart, and prints sharp at any size in every export. It is checked for text size and line width
+as other figures are, and *Figures for submission* adds its data file to the zip as source data.
+
+**In the grid.** The grid shows the file as the tests read it. A CSV file is edited there: type
+over a cell, paste a block from Excel, and **Save** writes the file in its own layout and
+encoding. Excel on Windows saves "CSV (Comma delimited)" in Windows-1252, which holds µ, °, ±
+and the accented letters of Western Europe; to type β or another character outside it, save the
+file in Excel as CSV UTF-8 first. Enter ends the typing and moves down, Tab moves along the row,
+and Esc leaves the cell as it was; Tab after the grid's last column moves on to the graph and
+its settings. ⌘Z (Ctrl+Z) takes back the grid's last change, and ⇧⌘Z (Ctrl+Y) makes it again.
+An Excel or Prism file shows as it is: edit it in Excel or Prism (**Edit source** in the desktop
+app), save it, and the window follows. **Exclude value** leaves the selected value out of the
+graph and the tests, and shows it struck through; the file keeps it.
+
+Numbers are read with the file's decimal mark. A column whose values use the other mark, such as
+0,512 pasted from Excel in German into a file of decimal points, is read with its own mark, and
+Problems names the column. A comma after a leading 0 is a decimal comma: in a file of decimal
+points, 0,512 is 0.512 and 1,234 is 1234.
+
+**A graph in a figure of panels.** In **Arrange panels**, **Add graph…** draws a graph as a panel
+next to micrographs or blots, at the size of the panel's frame. **Edit graph…** on a panel or a
+graph figure opens the window again.
+
+**From Prism.** Save a Prism project as a Prism XML file (*File → Save As…*, format .pzfx), and
+choose its data tables as sheets; values Prism excludes stay out. Prism 10's .prism files cannot
+be read yet. Or export a data table as CSV.
+
+### Statistics<a id="statistics"></a>
+
+Each dataset keeps its tests, listed under **Tests** in the graph window and under **Data** in
+the module editor. When you choose a file, the app adds the usual test for the data's design:
+
+| Data | Suggested test | Others offered |
+|---|---|---|
+| Two groups | Welch's t test (paired t test for matched rows) | Student's t test, one-sample t test, Mann–Whitney test, Wilcoxon tests |
+| Three or more groups | One-way ANOVA with Tukey's comparisons (repeated-measures ANOVA for matched rows) | Welch's ANOVA, Kruskal–Wallis with Dunn's comparisons, Friedman test; Dunnett's comparisons with a control; Holm, Šidák, Bonferroni and false-discovery-rate adjustments |
+| Two factors | Two-way ANOVA (with repeated measures for matched rows) | Comparisons within each row, with Šidák's (the default), Holm–Šidák, Holm, Bonferroni or false-discovery-rate adjustment |
+| XY | Linear regression | Pearson and Spearman correlation, dose–response curve (four parameters, or three with **Hill slope of 1**) with its EC50 or IC50 |
+| Survival | Log-rank (Mantel–Cox) test | |
+| Counts | Fisher's exact test (2 × 2), chi-square test (larger tables) | Chi-square test of a 2 × 2 table, with or without **Yates's correction** |
+
+A dose–response curve is fitted on the logs of the doses in X, whatever their span, and leaves
+out a dose of 0. An X with negative values, such as −9 for 1 nM, or with a title that names
+logs, such as log[dose], holds the logs already, and the curve is fitted on X as it is.
+
+**Add a test** adds another, such as a Shapiro–Wilk normality test or a test of equal variances
+to report beside the main one. On data with more groups than a test compares, such as a t test
+or a one-sample test on three groups, menus under the test choose its groups. Each test shows
+its result as a journal prints it, its method in words for the legend or the Methods, the
+number of values in each group, and a table of its comparisons with the difference of means,
+its confidence interval and the adjusted P value. Each interval follows the correction, as in
+Prism: Tukey's, Dunnett's, Bonferroni's and Šidák's intervals hold all the comparisons at once
+with 95% confidence, and Holm's and the false-discovery-rate adjustments, which work step by
+step, give no interval. Dunn's comparisons after a Kruskal–Wallis test give the difference of
+mean ranks.
+
+> The tests follow R's methods and defaults, and the app's own tests check them against R's
+> results: P values are two-tailed, a t test is Welch's unless you choose Student's, and
+> two-way ANOVA uses type III sums of squares. The app suggests a test and never changes the
+> one you chose. Choosing the test is yours: decide on it before you look at the result, and
+> say which test you used in the Methods.
+
+**Data** in the module editor lists each dataset with its tests and results. **Add data…** adds a
+dataset without a graph, for numbers in the text alone. **Data and tests…** opens its data and
+tests.
+
+### Results in the text<a id="results-in-the-text"></a>
+
+Type a test's reference in the text, and the paper prints its result in the journal's style;
+when the data change, the text changes with them. The button under a test that shows its
+reference, such as **@stat:growth-t**, copies it, and **Insert reference** lists every test, comparison and group with the value it
+prints.
+
+| You write | The paper prints |
+|---|---|
+| `@stat:growth-t` | *P* = 0.0031 |
+| `@stat:growth-t/full` | *t*(5.84) = 4.21, *P* = 0.0031 |
+| `@stat:growth-anova/hypoxia-vs-normoxia` | That comparison's adjusted *P* |
+| `@stat:growth-t/method` | Welch's two-tailed *t* test |
+| `@stat:growth-t/n` | *n* = 4 per group |
+| `@stat:growth-t/estimate` | The difference of means with its 95% CI, or a slope, EC50 or odds ratio |
+| `@data:growth/hypoxia` | 32.8 ± 1.5, the group as **Values in the text** sets |
+| `@data:growth/hypoxia/n` | 4 (also `mean`, `sd`, `sem`, `median`, `min`, `max`) |
+
+The journal sets how P values are written: *Nature* writes *P* = 0.012, *PLOS ONE* *p* < 0.001.
+Without a journal, choose the style in ⚙ → **P values**. A P value has two significant digits,
+or more where two would round it up to a threshold of the stars, so 0.0496 prints as 0.0496 beside
+its \*. A result the app cannot compute, such as a test of a group that left the file, prints
+"??" and shows in **Problems**.
 
 ### Add tables
 
@@ -1076,7 +1333,11 @@ With a journal chosen, the bar also counts the parts of its submission checklist
 | *Source file "…" for fig:x: add this file to the module's folder…* (or *Data file*) | The figure's `source:` or `data:` names a file that the module's folder lacks | Choose the file again under the figure in the editor, or correct its name |
 | *No included module has a "methods" part to collect* | A collector has nothing to gather yet | Informational; add methods parts or remove the collector |
 | *The main text has 6,412 words; Nature Communications takes 6,000…* | The paper runs over a limit of the journal chosen in ⚙ (or of `wordLimits:`). The title, abstract, legends, figures and tables, references, keywords and running title are checked the same way, and so is an abstract shorter than the journal asks for | Shorten that part, or move material to the Methods or the supplement where the journal allows |
-| *Choose a journal in Document settings: "…" names none of the 14 journal profiles* | The document's `journal:` is misspelt, or names a journal Modular Papers has no profile for | Choose a journal in ⚙, or **None** |
+| *The legend of fig:x starts with a panel; Nature asks for a title for the whole figure before the panels* (or *opens with a title in plain type*, *The title of the legend of fig:x has 18 words*) | The journal chosen in ⚙ asks each main-text legend to open with a title for the whole figure: *Science* in bold, *PLOS* journals of up to 15 words, and *PNAS* an overview sentence in the legends of figures with panels | Write the title at the start of the caption, as `Growth under hypoxia.`, between `**` marks where the journal asks for bold, and shorten one that runs long |
+| *Choose a journal in Document settings: "…" names none of the 14 journal profiles* | The document's `journal:` is misspelled, or names a journal Modular Papers has no profile for | Choose a journal in ⚙, or **None** |
+| *growth.pdf changed after growth-edited.pdf was made from it, so fig:x shows the earlier version* | The original of an edited copy changed after **Save copy**, such as after a new export from Prism | Click **Back to the original** in the figure's row (or on the panel in **Arrange panels**), and make the changes again with **Edit drawing…** (see [Edit a figure's drawing](#edit-a-figures-drawing)) |
+| *In fig:x, marks that moved with panel y stay where they are…* | Labels, arrows or shapes move with a panel the figure no longer has | In **Arrange panels**, choose the panel they belong to under **Moves with**, or **The page** |
+| *res-x uses shapes, … which need format 2, but project.yaml says format 1* | Keys of format 2 typed into the module file of a format-1 paper; version 1.0 would print the figure without them | Save the module in the app, which raises the format, or write `format: 2` in project.yaml |
 | *fig:x prints at 180 dpi at 89mm wide…* | The picture has too few pixels for the figure's printed width; journals ask for 300 dpi | Export the image larger, or use a PDF or SVG |
 | *ROS appears in res-x before it is defined…* (or *is defined again*, *is defined in res-x and used nowhere after*, *uses WGS without defining it*) | An abbreviation is used before its definition, defined twice, defined and not used again, or used without a definition | Define it where the paper first uses it, as "reactive oxygen species (ROS)", and use it after; or write the words out (see [Check the writing for consistency](#check-the-writing-for-consistency)) |
 | *res-x writes “5mM”…* (or *with the letter u*, *degrees Celsius both as…*) | A number set against its unit, a u for micro, or a unit written two ways | Put a space between the number and the unit, use µ, and write each unit one way |
@@ -1093,6 +1354,7 @@ With a journal chosen, the bar also counts the parts of its submission checklist
 | *Line 12 starts with a tab or four spaces, so it prints as code* | An indented paragraph prints in a code font, as written | Remove the indent |
 | *Line 8 joins the list item above it* | A paragraph right under a list, without an empty line, prints as part of the last item | Leave an empty line before it |
 | *Line 3 still has the starter text "…"* | The example text of an earlier version is still in the module | Replace it with your text |
+| *The front matter on line 2 of modules/….md has an empty line above it…* (or *has no closing --- line*) | The module file has empty lines above its first `---`, or no `---` line after its front matter, so the module's title, figures and tables print as text | Delete the empty lines, or add the closing `---` line, in the module file |
 | *tbl:x has no cells yet* or *holds text that is not a table* | The table's box is empty, or holds text that prints as one line | Paste the cells from Excel into its box, or name a CSV file |
 | *The module's title is empty* | The module has a title line with nothing in it; its card shows its id in gray | Give it a title, or delete the title line for a module that prints without one |
 | *"…" was due on 5 December 2026, with … as its owner* | The module's due date has passed and its status is not yet final (see [Tasks and deadlines](#tasks-and-deadlines)) | Set its status to final once it is done, or give it a later date |
@@ -1134,8 +1396,8 @@ your thesis chapter can look different. (The title, authors and abstract are edi
 *Current Biology*, *eLife*, the *Journal of Biological Chemistry*, *Nature*, *Nature
 Communications*, *Nucleic Acids Research*, *PLOS Biology*, *PLOS ONE*, *PNAS*, *Science*, *The
 EMBO Journal* and *The Protein Journal*. Choosing one sets the citation style, the figure label,
-the caption style, the panel letters, where the figures go, the section numbers and the Word
-layout to what the journal asks for at first submission, and locks them: ⚙ shows each of them
+the caption style, the panel letters, the style of P values, where the figures go, the section
+numbers and the Word layout to what the journal asks for at first submission, and locks them: ⚙ shows each of them
 with a lock, and the preview and every export follow the journal, so *Nature* gets "Fig. 1 |"
 and *PLOS ONE* "Fig 1.". The settings the journal leaves open, such as the table label and the
 references heading, stay yours to choose. For the Word layout, the journal's own Word template
@@ -1174,6 +1436,7 @@ submit to Nature**, under the problems. It goes through the paper in order:
   corresponding author with an email address, the abstract, and the keywords and running title
   where the journal asks for them;
 - the journal's limits on the main text, the legends, the figures and tables and the references;
+- a title for the whole figure at the start of each legend, where the journal asks for one;
 - the sections the journal asks for, such as *Methods*, among the headings of the outline,
   numbered or not;
 - the statements the journal prints, such as *Data availability* and *Competing interests*;
@@ -1346,7 +1609,9 @@ Before the first chapter come the title page (the title, the authors, "A thesis 
 the degree of …", the department and institution, and the date), the declaration, the abstract
 and the contents, each on a page of its own. The contents list each chapter and its sections:
 the PDF gives their page numbers, and the Word file a contents field linked to its headings,
-whose page numbers Word fills in when it asks to update the fields as the file opens.
+whose page numbers Word fills in when it asks to update the fields as the file opens. Both
+number each page at its foot; a Word layout with a footer of its own, such as **Manuscript for
+review**, keeps that footer.
 
 **Document settings** (⚙) of a thesis start with its **Thesis** settings: the degree,
 institution, department and declaration, the line spacing (single, 1.5 lines or double), the
@@ -1375,8 +1640,8 @@ Click **Export ▾** and choose:
 | **Slides (.pptx)** and **Poster… (.pptx)** | A talk or a conference poster to finish in PowerPoint or Keynote; see [Make slides and a poster](#make-slides-and-a-poster) |
 | **Deposit data and code…** | The figures' source data and the analysis code in Zenodo, under a DOI that the data availability statement gives; see [Deposit the data and code](#deposit-the-data-and-code) |
 
-The file downloads through your browser, and a copy is also saved in the project's `build/`
-folder. The `build/` folder can be deleted at any time.
+The desktop app asks where to save the file, and in a browser the file downloads. A copy is
+also saved in the project's `build/` folder. The `build/` folder can be deleted at any time.
 
 The Word file follows the document's **Word layout** in ⚙: *Manuscript for review* adds double
 spacing, line numbers and page numbers for co-authors and reviewers, and a journal template
@@ -1392,7 +1657,7 @@ Export → Figures for Submission…**) and choose:
 | Choice | Options |
 |---|---|
 | **File format** | *TIFF*: RGB with LZW compression, as most journals require. *PDF*: one page per figure; PDF, Illustrator and SVG figures stay as vectors, sharp at every size. *PNG*: lossless images |
-| **Resolution** | *300 dpi* for photos and graphs; *600 dpi* for line art, or when the journal's guidelines name 600 dpi |
+| **Resolution** | *300 dpi* for photos and graphs; *600 dpi* for figures with fine text; *1000 dpi* for line art, or the resolution the journal's guidelines name |
 | **File names** | *As the document's labels read*: "Figure 1.tif", "Supplementary Figure S1.tif", or "Fig. 1.tif" with the label "Fig.". *Short*: "Fig1.tif", "FigS1.tif" |
 | **Figure legends** | "Figure legends.docx" and "Figure legends.txt" |
 | **Source data** | the files each figure lists under `data:` (see below) |
@@ -1459,8 +1724,9 @@ of a preprint expect, whatever the document's **Figures & tables** setting.
 For bioRxiv and medRxiv, a document with a supplement downloads as `journal-preprint.zip`
 (named after the document): the paper as `journal-preprint.pdf`, and the supplement as
 `journal-supplement.pdf` for the upload page's supplementary material, each numbered from line
-1. A document without a supplement downloads as `journal-preprint.pdf`. The dialog opens with
-your last choice of server the next time.
+1. A document without a supplement downloads as `journal-preprint.pdf`. The line numbers count
+the lines of text, headings and captions, and pass over the labels inside figures and the rows of
+display equations. The dialog opens with your last choice of server the next time.
 
 For arXiv, upload `journal-arxiv.zip` unchanged: arXiv compiles `main.tex` with pdflatex.
 
@@ -1481,7 +1747,10 @@ Click **Export ▾ → Slides** (in the desktop app, **File → Export → Slide
 It downloads as the PowerPoint file `journal-slides.pptx`, named after the document, which
 holds:
 
-- **A title slide** with the title, the authors and their affiliations.
+- **A title slide** with the title, the authors and their affiliations, each affiliation on a
+  line of its own. The authors carry the marks of the title page (affiliation numbers, \* and
+  †; see [Fill in the title and authors](#fill-in-the-title-and-authors)), and the
+  correspondence line and the note on equal contribution follow the affiliations.
 - **A slide per result** of the main text, in the document's order, titled with the result's
   title. Its figures and tables sit side by side, each with the label and first sentence of its
   caption, such as "Fig. 1 | Growth under hypoxia", right below it. A result without figures or
@@ -1491,13 +1760,13 @@ holds:
 
 Click **Export ▾ → Poster…** for a conference poster, and choose its size: **A0 portrait**
 (841 × 1189 mm) in three columns, or **48 × 36 inches landscape** in four. The poster is one
-slide at that size: the title, authors and affiliations in a band across the top, then the
-abstract and each result with its figures down the columns, and the references along the
-bottom. The text takes the largest size that fits, from 36 pt down to 18 pt, and a short paper
-that fills its columns only partway takes one column fewer, which gives its figures more room.
-When the results run past the last column even at 18 pt, a message after the download says so:
-shorten them in PowerPoint, or choose the larger size. The dialog opens with your last size the
-next time.
+slide at that size: the title, authors and affiliations in a band across the top, marked as on
+the title slide, then the abstract and each result with its figures down the columns, and the
+references along the bottom. The text takes the largest size that fits, from 36 pt down to
+18 pt, and a short paper that fills its columns only partway takes one column fewer, which gives
+its figures more room. When the results run past the last column even at 18 pt, a message after
+the download says so: shorten them in PowerPoint, or choose the larger size. The dialog opens
+with your last size the next time.
 
 Each title, paragraph, figure and table is a shape of its own, so you can move, resize and
 restyle it as you would any slide. Figures go in as PNG pictures, at 200 dpi on slides and
@@ -1825,7 +2094,8 @@ What comes back:
 
 What you'll be asked to do by hand (listed as **By hand** items, with the text shown):
 changes inside tables (edit the table file), pictures added or removed in Word, edits to the
-reference list (fix the `.bib` file instead), and author lists.
+reference list (fix the `.bib` file instead), text added among the text the app makes (such as a
+section after the reference list: add it to a module), and author lists.
 
 **If you kept writing meanwhile.** Changes are merged with what you've written since the export.
 Only when you and your co-author changed the same words is the item shown as a **Conflict**,
@@ -1836,8 +2106,8 @@ that no longer fits because the text has changed since the import is marked *No 
 one keeps the changes already accepted from another. Unfinished reviews can be continued later
 from the Export menu, and are kept as files in the `reviews` folder of your paper.
 
-Only copies of a Word file exported by Modular Papers (version 1.1 or later) from this paper
-folder can be imported. A different Word file is refused with an explanation, and so is a copy
+Only copies of a Word file that Modular Papers exported from this paper folder can be
+imported. A different Word file is refused with an explanation, and so is a copy
 of an old export: the app remembers each Word export for 12 months, and always the newest 30 of
 each document, however old.
 
@@ -1886,7 +2156,7 @@ a module's id**, change `id:` in its file and in the documents that list it.
 | macOS: "'Modular Papers' is an app downloaded from the Internet. Are you sure you want to open it?" | Click **Open**. macOS asks this once for each app from the internet |
 | macOS: "Apple could not verify 'Modular Papers' is free of malware", or "'Modular Papers' is damaged" | These messages come from versions before 1.0.0-beta.7, which were not signed: install the latest version from the [Releases page](https://github.com/wsmiles86/modular-papers-downloads/releases/latest) |
 | Windows: "Windows protected your PC" | Click **More info → Run anyway** (once) |
-| A red bar says "The paper's folder has moved" | The folder was moved or renamed, or OneDrive, Dropbox or the drive is offline. Put the folder back, or let the sync service reconnect: the bar goes, the editor reads the files again, and waiting edits are saved |
+| A red bar says "The paper's folder has moved" | The folder was moved or renamed, or OneDrive, Dropbox or the drive is offline. Edits wait in the editor meanwhile; add a new module or a figure once the folder is back. Put the folder back, or let the sync service reconnect: the bar goes, the editor reads the files again, and waiting edits are saved |
 | "This paper needs a newer version of Modular Papers" | A co-author's newer version upgraded the paper. Click **Check for Updates…** in the message (or Help → **Check for Updates…**), then open the paper again |
 | "“…” holds no paper" when opening a folder | Choose the folder with the paper's `project.yaml` file. Where a paper or a Word manuscript is inside the folder, the message offers to open or import it |
 | "The disk is full" in the editor | Your change waits in the editor. Free some space on the disk (empty the Trash, for one), then save again |
@@ -1897,6 +2167,7 @@ a module's id**, change `id:` in its file and in the documents that list it.
 | The citation dialog asks to start Zotero, or to turn on a setting | Start Zotero 7 or later, and turn on *Settings → Advanced → Allow other applications on this computer to communicate with Zotero* |
 | Something else goes wrong | **Help → Report a Problem…** writes to the developer, with the app's log to attach |
 | EndNote: "Could not read … .enl" | Choose the library's `.enl` file in the citation dialog's EndNote tab; EndNote 20 and later, and X9, keep libraries this app reads |
+| The EndNote tab searches the wrong library | In the citation dialog's EndNote tab, choose the right `.enl` file under **EndNote library on this computer**, then click **Use this library** |
 
 ## 15. Cheat sheet<a id="cheat-sheet"></a>
 
@@ -1907,6 +2178,8 @@ START          App: New paper (Journal article or Thesis chapter) / Open paper�
 IN THE TEXT    @fig:id        Fig. 2          @fig:id/b             Fig. 2b
                [@fig:a; @fig:b]  Figs. 1 and 2    @tbl:id          Table 1
                [@key]         citation         [@a; @b, p. 3]       several, with page
+               @stat:id       P = 0.0031      @stat:id/full         t(5.84) = 4.21, P = 0.0031
+               @data:id/group 32.8 ± 1.5      @stat:id/a-vs-b       a comparison's adjusted P
                ::: {.part name="methods" title="Assays"} … :::   moves to Methods
 
 OUTLINE        drag cards (or Space + arrows)     × removes from this document
@@ -1926,6 +2199,15 @@ FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (
                desktop app: Open, Edit source, Show in Finder
                New figure from panels: drop panel files, drag them into place, letters in reading order
                @fig:id/name prints the panel's letter · Match the text order · Finish in Illustrator
+               shapes: Rectangle M, Ellipse L, Pencil N, Bracket B · Shift-click or a box selects several
+               ⌘C ⌘V ⌘D · To front, To back · Moves with: an item follows its panel
+               Edit drawing… (PDF, .ai, SVG): move, recolor, reword, reshape → Save copy (x-edited.pdf)
+               Edited copy of x.pdf · Back to the original
+
+GRAPHS         New graph from data… → a CSV, Excel or .pzfx file, or Start table · check Table and Layout
+               choose the graph · error bars, axes, size · Tests: the suggested one, Add a test
+               Show on graph draws brackets · the @stat:id button copies the reference
+               Data → Add data… (numbers in the text alone) · Data and tests… · Arrange panels: Add graph…
 
 TITLE PAGE     first card of the outline: title, subtitle, running title, authors, date, abstract, keywords
                ORCID iD, email, * corresponding, † equal contribution, CRediT contributions · saves as you type
