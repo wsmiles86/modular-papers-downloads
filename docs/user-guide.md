@@ -1082,6 +1082,15 @@ follow.
      repeated-measures tests.
    - **Entered as**: *Each value*, or each group's *Mean, SD and n* or *Mean, SEM and n*, for
      a column or grouped table of summaries (see below).
+   - **Replicates**: in an XY or grouped table, the number of Y values for each X or row, side
+     by side under each series' title, as Prism's subcolumns hold them. Choose it beside **Start
+     table** for a new table (*1* for one Y for each X), or above the grid of an open CSV file:
+     the grid adds empty subcolumns at the end of each series, or takes the last ones out, after
+     asking when they hold values. Excluded values and the column letters of formulas move with
+     their columns. The graph draws the mean of each X's replicates with its error bar; check
+     **Each value as a point** to draw each replicate behind it, in a paler shade. A curve fit
+     reads each replicate as a point. **Save** writes the new layout; until then,
+     ⌘Z (Ctrl+Z) takes it back.
 3. Choose the kind of graph: **Bars with points**, **Scatter dot plot**, **Box and whiskers**,
    **Violin plot**, **Before–after** or **Estimation plot** for one factor, or a **QQ plot** or
    **Histogram** for the spread of its values; **Grouped bars** or **Grouped dots** for two, or a
@@ -1115,6 +1124,13 @@ as other figures are, and *Figures for submission* adds its data file to the zip
 fills of the group colors, 0.5 pt lines and 7 pt Arial. Under **Style** in the graph window, give
 one graph options of its own:
 
+- **Colors**: the color of each group or series. Click a group's color to open its panel: drag
+  on the wheel for the hue (around) and the saturation (out from the middle), set
+  **Brightness** on the slider, type a **Hex code** such as `#CC79A7`, or click one of the
+  swatches, Okabe and Ito's colors, which people with color blindness tell apart. The graph
+  redraws as you choose; **Done** or Escape closes the panel, and **Paper’s color** hands the
+  group back to the paper. If two groups' colors look alike to readers with red–green color
+  blindness, a line under the colors names them.
 - **Points**: the shape of each group's points, a circle, square, triangle or diamond, filled or
   open.
 - **Fills**: bars, boxes and violins in *Group colors*, as *Outlines only*, or in *Shades of
@@ -1125,7 +1141,8 @@ one graph options of its own:
 - **Font**: Arial, which every export embeds.
 
 Each menu starts with *Paper’s style*, which leaves that option to the paper. A graph's own
-options take precedence over the paper's, and **Use the paper’s style** removes them all. The
+options and colors take precedence over the paper's, and **Use the paper’s style** removes them
+all. The
 figure checks test the text and lines at the style's sizes, so a journal that asks for 8 pt text,
 such as *PLOS ONE*, accepts a graph whose style sets 8 pt.
 
@@ -2022,7 +2039,7 @@ your thesis chapter can look different. (The title, authors and abstract are edi
 | **Figures & tables** | *After their module* (drafting); *At first mention* (preprints, theses); *End of document*, after the references (what many journals want for submission) |
 | **Figure label** | "Figure" or "Fig." (plurals are automatic). Also the table and supplementary labels, e.g. "Extended Data Fig." |
 | **Caption style** | "Figure 1. Caption", "Fig. 1 \| Caption", "Figure 1: Caption" or "Fig. 1 Caption" |
-| **Graphs** | The style of every graph drawn from data: the point shapes of the 1st to 4th groups (the list repeats for more), **Fills**, **Lines**, **Text size** and **Font**, with a preview of bars with points and an XY graph. The style belongs to the whole paper, in `project.yaml`, so every document draws its graphs alike; a graph's own **Style** takes precedence (see [Graphs from data](#graphs-from-data)) |
+| **Graphs** | The style of every graph drawn from data: the colors of the 1st to 4th groups, each chosen on a wheel or by its hex code as in the graph window (groups past them take the default colors), the point shapes of the same groups (the list repeats for more), **Another group** for one more row of each, **Fills**, **Lines**, **Text size** and **Font**, with a preview of bars with points and an XY graph. The style belongs to the whole paper, in `project.yaml`, so every document draws its graphs alike; a graph's own **Style** takes precedence (see [Graphs from data](#graphs-from-data)) |
 | **Number sections** | 1, 1.1, 1.2… (common in theses) |
 | **References / Supplement heading** | e.g. "Literature cited", "Supporting Information" |
 | **Paper size** | A4 or US Letter, for the PDF and the Word file |

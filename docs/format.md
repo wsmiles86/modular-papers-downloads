@@ -41,6 +41,7 @@ csl: nature                    # a bundled style's name, or the path of a .csl f
 modulesDir: modules            # default
 documentsDir: documents        # default
 graphs:                        # optional: the style of every graph drawn from data (see Graph styles)
+  colours: ["#0072B2", "#D55E00"]
   fill: gray
   fontSize: 8
 ```
@@ -85,7 +86,9 @@ these keys, typed in by hand, is reported until project.yaml says `format: 2`.
 Version 1.2 adds a graph's `style:` and project.yaml's `graphs:` (see
 [Graph styles](#graph-styles)), which version 1.1 passes over, so they keep the format number:
 version 1.1 draws such a graph in the house style, from the same data, and keeps both keys as
-written when it saves the module or project.yaml.
+written when it saves the module or project.yaml. Versions after 1.3 add `colours:` to the style,
+which earlier versions pass over in the same way: they draw the paper's graphs in the house
+colors. A graph's own `colours:` dates from 1.1, so every version draws it.
 
 **Format 3** adds the `fit` test, a curve fitted to an XY table, with its `model:` or `equation:`, `params:`,
 `weights:`, `ci:`, `band:`, `range:`, `shared:`, `against:`, `differs:`, `dilution:` and `robust:`; the `deming`
@@ -372,7 +375,7 @@ figures:
       data: data:growth
       kind: dot                # see the table of graphs below
       error: sd                # sd | sem | ci95 | range | none
-      points: true
+      points: true             # each value as a point; on an XY graph, each replicate behind its mean (default off)
       size: [60, 45]           # millimeters; default 60 × 45; a panel's frame sets it instead
       y: { title: "OD~600~", min: 0 }
       show: [stat:growth-anova]   # tests drawn as brackets (comparisons) or lines (fits)
@@ -824,8 +827,10 @@ interval of ε² by bootstrap, which differs from run to run, so the app gives �
 
 **Graphs** use Arial at 7 points, lines of 0.5 to 0.75 points, filled circles, pale fills with
 colored outlines, and Okabe and Ito's colors, which people with color blindness tell apart;
-`colours` gives each group's color in their place, and a style changes the rest (see
-[Graph styles](#graph-styles)). `groups` draws only these groups, in this order. A bracket shows a comparison's adjusted P value as
+`colours` gives each group's color in their place, as hex values such as `"#0072B2"` in the
+order of the groups, and a style changes the rest (see [Graph styles](#graph-styles)).
+A group past the graph's list takes the paper's color for its place, and past that the house
+color. `groups` draws only these groups, in this order. A bracket shows a comparison's adjusted P value as
 stars, by GraphPad's thresholds (ns, \* below 0.05, \*\* below 0.01, \*\*\* below 0.001,
 \*\*\*\* below 0.0001), or with `marks: p` as the P value in the document's style. Every
 output draws a graph as it draws a figure arranged from panels: as a vector drawing, checked for
@@ -935,12 +940,14 @@ estimate with its 95% CI, exact *P* values and an effect size where the test com
 #### Graph styles
 
 A graph's `style:` sets its point shapes, fills, line weight and text, and project.yaml's
-`graphs:` sets the same keys for every graph of the paper. Each key a graph's `style:` sets takes
-precedence over the paper's; each one neither sets keeps the house style, so a paper that sets
-nothing draws its graphs as version 1.1 drew them.
+`graphs:` sets the same keys for every graph of the paper, and the colors of its groups. Each key
+a graph's `style:` sets takes precedence over the paper's; each one neither sets keeps the house
+style, so a paper that sets nothing draws its graphs as version 1.1 drew them. A graph keeps its
+own colors in its `colours:`, beside its `style:`.
 
 ```yaml
 style:
+  colours: ["#0072B2", "#CC79A7"]   # each group's color, in order (project.yaml's graphs:)
   symbols: [circle, open-square, triangle]   # each group's point shape, in order
   fill: gray                   # tint (default) | outline | gray
   lineWidth: 1                 # points, from 0.5 (default) to 2
@@ -950,6 +957,7 @@ style:
 
 | Key | What it sets |
 |---|---|
+| `colours` | The color of each group or series, in order, as hex values: `"#0072B2"` or the short `"#07B"`, in quotes, since YAML reads `#` as the start of a comment. A group past the list takes the house color of its place, so `["#7A1F5C"]` recolors the first group alone. A graph's own `colours:` takes precedence, group by group. With `fill: gray`, bars, boxes and violins draw in grays and black whatever the colors. Under a graph's `style:`, `colours` works as the graph's own `colours:` does, which takes precedence over it. |
 | `symbols` | The shape of each group's or series' points, in order: `circle` (default), `square`, `triangle` or `diamond`, filled, or open with `open-` before the shape (`open-circle`). The list repeats for more groups, so `[open-circle]` draws every group in open circles. Points over bars, boxes and violins, dot plots, before–after graphs and XY graphs take them, and so do the legends. |
 | `fill` | How bars, boxes, violins and bars of counts are filled: `tint`, a pale tint of the group's color with the color as outline (stacked counts take the color itself, outlined in black); `outline`, the outline in the group's color, without a fill; `gray`, a shade of gray for each group (white, then lighter to darker grays), outlined in black, with black points, for a journal printed in black and white. XY and survival graphs, which have no fills, keep their colors. |
 | `lineWidth` | The weight of the axes and their ticks, the error bars, the brackets and the outlines, in points. Fitted lines, survival curves and the lines of means and medians are half as heavy again: 0.75 points by default. Open points take the weight up to 1 point. |
