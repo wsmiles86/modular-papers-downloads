@@ -516,7 +516,7 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 |---|---|
 | **Document ▾** (top) | Switch between documents (e.g. article vs thesis chapter) |
 | **+** next to it | Create a new document |
-| **⚙** | Document settings: citation style, figure labels, figure placement |
+| **⚙** | Document settings: citation style, figure labels, figure placement, graph style |
 | **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown |
 | Magnifier, next to **Export ▾** | **Find in the whole paper** (⇧⌘F, or Ctrl+Shift+F on Windows): search and replace in every module (see [Write the text](#write-the-text)) |
 | **?** | This user guide, [Coming from Word](#coming-from-word), the keyboard shortcuts, **Show the tour again** and **Report a problem…** |
@@ -674,7 +674,7 @@ module and click **Split**. The text from that line on becomes a new module righ
 one, in every document, and the figures and tables that only that text cites go with it. Data
 goes with the graphs that draw it, and a graph stays here when a graph that stays draws the same
 data; results in the text of either module still print. To join two modules, open the first one and click **Merge "…" into this**: the next module's
-text, figures and tables join the end of this one, and its module file goes. The next module
+text, figures and tables move to the end of this one, and its module file is deleted. The next module
 leaves every document, so where a document uses it without this one, the merge stops and names
 that document: add this module to it, or take the next module out of it, then merge again. The
 message afterward offers **Undo**.
@@ -1070,27 +1070,64 @@ follow.
    - **Table**: *Column (one factor)* for groups such as control and treated; *Grouped (two
      factors)* for groups within rows, such as genotypes under two conditions; *XY* for values
      against time or dose; *Survival* for time to an event; *Contingency (counts)* for counts of
-     outcomes.
+     outcomes; *Nested (subjects in groups)* for several values of each subject, such as cells
+     counted in each animal, with several subjects in each group. [Choose a test](#choose-a-test)
+     matches each kind of data with its table.
    - **Layout**: *Wide* has a column for each group, as Prism lays data out; *Long* has a row for
      each value, as R reads data, and you name the column that holds the values and the one that
-     holds the groups.
+     holds the groups. Nested data laid out wide have a column for each subject under its group's
+     title (*Wide (a column per subject)*), and a second row can name the subjects; long, they
+     name the columns of the groups, the subjects and the values.
    - **Matched rows**: each row holds the same subject in every group, for paired and
      repeated-measures tests.
+   - **Entered as**: *Each value*, or each group's *Mean, SD and n* or *Mean, SEM and n*, for
+     a column or grouped table of summaries (see below).
 3. Choose the kind of graph: **Bars with points**, **Scatter dot plot**, **Box and whiskers**,
-   **Violin plot** or **Before–after** for one factor; **Grouped bars** or **Grouped dots** for
-   two; **XY** for curves, with the fitted line or dose–response curve of its test; **Survival
-   curves**; or **Bars of counts**, side by side, or stacked to 100% with **Percentages of each
-   row**.
+   **Violin plot**, **Before–after** or **Estimation plot** for one factor, or a **QQ plot** or
+   **Histogram** for the spread of its values; **Grouped bars** or **Grouped dots** for two, or a
+   **Volcano plot** of multiple t tests; **XY** for curves, with the fitted line or dose–response
+   curve of its test; **Survival curves**; **Bars of counts**, side by side, or stacked to 100%
+   with **Percentages of each row**; or **Nested scatter plot**, which draws each subject's values
+   side by side within its group, with the group's mean of the subjects' means and its error bar
+   (clear **Each value as a point** to draw each subject's mean alone).
 4. Set the error bars (mean ± SD, mean ± SEM, mean with 95% CI, or median with range), the axis
    titles and limits (a logarithmic axis for doses), and the size. Axis titles take the
    module text's marks: `OD~600~` gives a subscript.
-5. Check the test the app added, under **Tests** (see [Statistics](#statistics)). **Show on
-   graph** draws its comparisons as brackets, with stars or P values.
-6. Click **Save**, and write the caption. Say in it what the bars show: "mean ± s.d., n = 5".
+5. Check the test the app added, under **Tests** (see [Statistics](#statistics)), or ask
+   **Which test?** for a suggestion. **Show on graph** draws its comparisons as brackets, with
+   stars or P values.
+6. Click **Save**, and write the caption. Say in it what the bars show, the n of each group and
+   what it counts, and the test: "Mean ± s.d.; n = 5 mice; Welch's t test". Problems names what
+   a legend leaves out (see [Statistics in the legends](#statistics-in-the-legends)).
+
+An **Estimation plot** (Gardner and Altman's) shows how large a difference is: two groups' values
+on the left axis and, on an axis of its own at the right whose zero sits at the first group's
+mean, the difference between the means with its 95% CI. The difference comes from the t test
+checked with **Show on graph** (Welch's, Student's or the paired t test), or else from Welch's t
+test of the first two groups; paired values are joined subject by subject.
 
 The graph is drawn as text and lines in Arial, in colors that people with color blindness tell
 apart, and prints sharp at any size in every export. It is checked for text size and line width
 as other figures are, and *Figures for submission* adds its data file to the zip as source data.
+
+**Style.** Every graph takes the paper's graph style, which you set once in ⚙ → **Graphs** (see
+[Format for a journal](#format-for-a-journal)). A paper that sets none draws filled circles, pale
+fills of the group colors, 0.5 pt lines and 7 pt Arial. Under **Style** in the graph window, give
+one graph options of its own:
+
+- **Points**: the shape of each group's points, a circle, square, triangle or diamond, filled or
+  open.
+- **Fills**: bars, boxes and violins in *Group colors*, as *Outlines only*, or in *Shades of
+  gray* for printing in black and white.
+- **Lines**: the thickness of the axes, error bars and brackets, from 0.5 to 2 pt. Fitted lines
+  and curves are 1.5 times as thick.
+- **Text size**: from 6 to 12 pt.
+- **Font**: Arial, which every export embeds.
+
+Each menu starts with *Paper’s style*, which leaves that option to the paper. A graph's own
+options take precedence over the paper's, and **Use the paper’s style** removes them all. The
+figure checks test the text and lines at the style's sizes, so a journal that asks for 8 pt text,
+such as *PLOS ONE*, accepts a graph whose style sets 8 pt.
 
 **In the grid.** The grid shows the file as the tests read it. A CSV file is edited there: type
 over a cell, paste a block from Excel, and **Save** writes the file in its own layout and
@@ -1108,6 +1145,53 @@ Numbers are read with the file's decimal mark. A column whose values use the oth
 Problems names the column. A comma after a leading 0 is a decimal comma: in a file of decimal
 points, 0,512 is 0.512 and 1,234 is 1234.
 
+An empty cell, or NA as R writes it, is a missing value, and the graph and the tests leave it
+out. In a long table, a row whose group, row level or subject is NA (or N/A, #N/A or NaN) is
+left out too, as R leaves it out.
+
+**The spread of the values.** A **QQ plot** draws each group's values, in increasing order,
+against the quantiles of a normal distribution, with a line through the first and third
+quartiles: values from a normal distribution lie close to the line. A **Histogram** counts each
+group's values in bins, side by side. **Bin width** and **First bin starts at** set the bins; left
+empty, they follow the Freedman–Diaconis rule, and each box shows in gray the width or start
+chosen. The table below them lists the frequency distribution, the number of values in each bin,
+for a table in the paper. Tests show their results in their cards beside these two graphs.
+
+**Means with SD or SEM and n.** When a paper or a colleague gives only each group's mean, its
+SD or SEM, and its n, enter those: each group's title over three columns, with Mean, SD (or SEM)
+and N in the row under the titles, as Prism's subcolumns lay them out. In a grouped table, each
+row title in column A takes a row of them. The app reads such a file as summaries and sets
+**Entered as**; check it, or choose it for a file without the row of labels. For a new file,
+check **Means with SD and n** beside **Start table**. A Prism table entered as mean, SD (or SEM
+or %CV) and N reads as summaries too. The graph draws each mean as a bar or a dot with its error
+bar, and **Add a test** offers the tests the summaries allow: Welch's and Student's t tests, the
+one-sample t test, one-way ANOVA with Tukey's, Dunnett's, Šidák's, Holm–Šidák's or Bonferroni's
+comparisons, Welch's ANOVA, the F test of two variances and two-way ANOVA. Each gives what it
+gives on values with those means, SDs and n. A rank test or a paired test needs each value, and
+its card says so. `@data:` prints each group as entered: mean ± SD, or mean ± SEM for SEMs.
+
+**Formulas.** Under **Formulas**, **Add formula** adds a column worked out row by row from the
+others. Give it a **Name**, which titles its column, and the **Formula**: `B / A`,
+`log10([Dose]) * 2`, `(A - mean(A)) / sd(A)`. A formula names a column by its letter or its title
+(in square brackets for a title with spaces), and takes numbers, + − × ÷, powers (`^`),
+parentheses, log (base 10), log10, ln, exp, sqrt and abs of a value, and mean, sd, sem, sum, min,
+max, median and n of a column. The grid shows the calculated column after the file's, shaded and
+read only; graphs and tests read it as they read the file's columns, by its name, and each test
+already there keeps reading the groups it read. The file keeps its values as measured. A formula
+the app cannot read says what to fix below it, and a row whose value it cannot work out, such as a
+division by zero, stays empty and is named there.
+
+**Transform.** Under **Transform**, **Add a step** changes the values before the graph and the
+tests: **Log10 (log Y)**, **Natural log (ln Y)**, **Reciprocal (1/Y)**, **Square root (√Y)**,
+**Multiply (Y × K)**, **Add (Y + K)**, **Normalize (0% to 100%)** (each group's smallest and
+largest value, or values you type), **Percent of baseline** (the first row, or a group's mean, as
+100%), **Fraction of total**, **Subtract baseline** (a value, the first row, or a group's mean)
+and **Mean of replicates** (one value per row from a group's columns). The steps apply in order:
+**Move up** and **Move down** reorder them, and **Remove step** takes one out. **Show transformed
+values** shows the grid as the steps leave it, read only. The file keeps its values as measured,
+and each test's method says what the steps did, such as "Welch's two-tailed t test on
+log10-transformed values", so the Methods can say so.
+
 **A graph in a figure of panels.** In **Arrange panels**, **Add graph…** draws a graph as a panel
 next to micrographs or blots, at the size of the panel's frame. **Edit graph…** on a panel or a
 graph figure opens the window again.
@@ -1116,6 +1200,229 @@ graph figure opens the window again.
 choose its data tables as sheets; values Prism excludes stay out. Prism 10's .prism files cannot
 be read yet. Or export a data table as CSV.
 
+### Choose a test<a id="choose-a-test"></a>
+
+The kind of data you collected points to the test. Answer three questions about your data, then
+find the test in the tables below: what kind of values you measured, who is in each group, and
+whether to compare means or ranks. Settle on the test as you plan the experiment, or at the
+latest before you look at the result. In the graph window, **Which test?** asks the same
+questions of an open dataset and adds the test it suggests (see [Statistics](#statistics)); the
+**?** menu's **Choosing a test** opens this section.
+
+**1. What kind of values?** The kind of values sets the **Table** to choose in the graph window.
+
+| Your values | Examples | Table |
+|---|---|---|
+| Measurements on a scale | Weight, concentration, fluorescence, tumor volume, enzyme activity | *Column (one factor)*, or *Grouped (two factors)* for groups within rows, such as genotype and treatment |
+| Scores and grades | A pain score from 0 to 10, a histology grade, a behavioral rating | *Column* or *Grouped*, compared by ranks |
+| Two measures of each subject, or a response against a dose or time | Weight and blood glucose of each mouse; a response at each concentration | *XY* |
+| Several values from each subject | Cells measured in each animal, wells in each culture | *Nested (subjects in groups)* |
+| Counts of subjects in categories | Responded or not, alive or dead, the genotypes of a litter | *Contingency (counts)* |
+| Time until an event, with subjects still event-free when the study ended | Days to death or relapse, with mice alive at the end of the study | *Survival* |
+
+**2. Who is in each group?**
+
+- **Different subjects in each group**, such as mice assigned at random to vehicle or drug: the
+  groups are independent.
+- **The same subjects in every group**, such as each patient before and after treatment, or a
+  culture split between conditions on the same day: the values are matched. Lay each subject out
+  on a row and check **Matched rows**, and the matched tests compare each subject with itself,
+  which takes out the differences between subjects.
+- **Several values from each subject**, such as 30 cells from each of 4 mice: the subjects are
+  the units the treatment reached, so the n is 4 mice per group. A nested table tests them so;
+  or enter each subject's mean in a column table and test those means.
+
+**3. Means or ranks?** Tests of means (t tests and ANOVA) suit measurements whose values spread
+evenly around their middle, as most measurements on a scale do. Tests of ranks (also called
+nonparametric tests) suit scores and grades, strongly skewed values, values with outliers, and
+values at a detection limit. Values that are all above zero and whose spread grows with the
+mean, such as concentrations and counts of cells, often spread evenly once logged: add
+**Transform** → **Log10 (log Y)** and compare the means of the logs. With fewer than about 10
+values in a group, a normality test catches only a strong skew or a value far from the rest, so
+a group that passes may still be skewed: choose from what you know of this kind of measurement
+too. A rank test of very small groups cannot give a small P: the
+Mann–Whitney test of 3 values against 3 cannot go below P = 0.10, however large the difference.
+
+**Measurements, scores and grades**
+
+| Your data | Means | Ranks |
+|---|---|---|
+| One group, against a set value such as 100% of control | One-sample t test | Wilcoxon signed-rank test |
+| Two groups, different subjects | Welch's t test; Student's t test when the SDs are known to be equal | Mann–Whitney test; the Kolmogorov–Smirnov test (two samples) to compare the shapes of the distributions as well |
+| Two groups, matched | Paired t test; the ratio paired t test when the change is a ratio, such as a fold change | Wilcoxon matched-pairs signed-rank test |
+| Three or more groups, different subjects | One-way ANOVA with Tukey's comparisons, or Dunnett's against a control; Welch's ANOVA or the Brown–Forsythe ANOVA when the SDs differ | Kruskal–Wallis test with Dunn's comparisons |
+| Three or more groups, matched | Repeated-measures one-way ANOVA | Friedman test |
+| Two factors, different subjects | Two-way ANOVA | Two-way ANOVA, after a log transform of skewed values |
+| Two factors, matched | Two-way ANOVA with repeated measures | Two-way ANOVA with repeated measures, after a log transform of skewed values |
+| Two groups in each of many rows, such as one row per gene | Multiple t tests (one per row) | Multiple t tests (one per row), with the Mann–Whitney test in each row |
+| Several values from each subject, two groups | Nested t test | Mann–Whitney test of each subject's mean |
+| Several values from each subject, three or more groups | Nested one-way ANOVA | Kruskal–Wallis test of each subject's mean |
+
+Two factors are, for example, genotype and treatment, with a group for each pair: two-way ANOVA
+asks whether each factor changes the values and whether the effect of one depends on the other
+(their interaction). No test of ranks covers two factors, so scores and grades of two factors go
+to two-way ANOVA of the values themselves.
+
+**Two measures, or a response against a dose or time**
+
+| Your question | Test |
+|---|---|
+| Whether X and Y go together | Pearson correlation for a relation along a straight line; Spearman correlation for one that rises or falls along a curve, or for data with outliers |
+| How Y changes with X along a straight line | Linear regression |
+| How a response follows the dose (EC50 or IC50) | Dose–response curve, with the four-parameter logistic |
+| How a response follows a curve of another shape: enzyme kinetics, binding, growth or decay | Curve fit, with the model of that shape (see [Fit a curve](#fit-a-curve)) |
+| Whether the slopes or the intercepts of straight lines differ between series | Curve fit, with the Straight line model, testing the slope or the intercept between the series (see [Straight lines](#straight-lines)) |
+| Whether two methods measure the same samples alike, both with error | Deming regression: a slope of 1 and an intercept of 0 mean they agree |
+
+**Curves by shape.** For a response that follows a curve, **Which test?** asks the shape the points
+take and suggests the model; [The models](#the-models) says what each one's parameters mean and how
+to report them.
+
+| The shape of your points | Model | What it gives |
+|---|---|---|
+| Rises to a plateau as the concentration grows | Michaelis–Menten; one site, specific binding for binding | The Km or the Kd, and the Vmax or the Bmax |
+| Rises to a plateau over time | One-phase association | The half-time and the plateau |
+| An S against the log of the dose | log(agonist) vs. response, variable slope; log(inhibitor) for a response that falls | The EC50 or the IC50, and the Hill slope |
+| Falls to a plateau over time | One-phase decay; two-phase decay for a fast and a slow phase | The half-life |
+| Grows faster and faster | Exponential growth | The doubling time |
+| Rises to a peak and falls | Gaussian | The X of the peak and its width |
+| How large a response is over time, such as glucose in a tolerance test | Area under the curve of each series, with its 95% CI |
+
+**Counts of subjects in categories**
+
+| Your data | Test |
+|---|---|
+| Two groups and two outcomes (a 2 × 2 table) | Fisher's exact test, which stays accurate when the counts are small |
+| More groups or more outcomes | Chi-square test |
+| Groups in an order, such as doses, and two outcomes | Chi-square test for trend |
+| The same subjects counted twice, such as before and after | McNemar's test |
+
+**Time until an event**
+
+| Your data | Test |
+|---|---|
+| Two or more groups followed until the event | Log-rank (Mantel–Cox) test |
+
+Report the test you chose, what n counts and whether P values are two-sided; the
+**Statistics paragraph** writes these for the Methods (see [Statistics](#statistics)). The
+normality test, the test of equal variances and **Identify outliers** check the data rather than
+answer the paper's question: report them beside the main test.
+
+### Analyze data step by step<a id="analyze-step-by-step"></a>
+
+An analysis goes in five steps: look at the data, choose the test, check what it assumes, read
+the result, and report it. In the graph window, **Analysis steps** at the top of **Tests** lists
+them for the open dataset, each with what the data show at that step: a check mark when the step
+is done, an exclamation mark when something needs a look, and the step's number while it waits.
+It opens by itself on a dataset with no tests yet. Each step's **How** link opens its part of this
+section.
+
+The order matters. Choose the test from the design and your question before you look at any
+result, and then check the data against what the test assumes. The checks confirm the choice
+rather than decide it: picking the test from a normality test of the same data gives more false
+positives than the P values claim, and in groups of fewer than about 10 values the checks catch
+only a strong skew or a value far from the rest.
+
+**A worked example.** Paste these values into a CSV file in the module's folder, then choose it
+under **Add data…**: eight wells of control cells and eight treated, each a protein level in
+ng/mL.
+
+```
+Control,Treated
+10.1,14.2
+9.8,13.7
+10.4,15.1
+10.0,14.9
+9.9,14.4
+10.2,14.6
+15.7,14.0
+10.3,14.8
+```
+
+#### 1. Look at the data<a id="step-look"></a>
+
+Graph every value as a point before any test, to see how the values spread and whether any
+stands apart. The step counts the values in each group and runs the ROUT method (Q = 1%) on each,
+naming any value far from the rest by its cell. A value it names asks for a look at your notes,
+and the statistics alone are no reason to leave it out. Leave it in unless something outside the
+statistics explains it, such as a failed sample, a pipetting error or a typing error. **Exclude
+value** leaves it out of the graph and the tests, and the Methods then report it with the reason.
+
+In the example, the step names 15.7 in A8, a control well far above the other seven. Suppose the
+notes say that well was contaminated: exclude it and say so in the Methods. Without such a
+reason, keep it.
+
+#### 2. Choose the test<a id="step-choose"></a>
+
+The design and the question choose the test: what kind of values you measured, who is in each
+group and what you want to know (see [Choose a test](#choose-a-test)). **Which test?**, which the
+step opens, asks the same questions and suggests a test, with the reason. The app adds the usual
+test for the design when you choose a file; keep it if it is the test you planned.
+
+Choose one test for each question. Running several tests of one question and reporting the one
+with the smallest P gives more false positives than its P suggests; the step says so when a
+dataset holds several.
+
+In the example, two groups of different wells compared by their means call for Welch's t test,
+which the app adds.
+
+#### 3. Check what the test assumes<a id="step-check"></a>
+
+The step reads the values the test uses: whether a group departs from a normal distribution
+(the Shapiro–Wilk test), how far the SDs of the groups differ, and the advice on the test's card.
+A curve fit's checks (see [Checks of the fit](#fit-a-curve)) and, for XY data, the residuals graph
+belong here as well.
+
+What to do when a check finds something:
+
+- **A group skewed to the right**, as concentrations and counts often are: add **Transform** →
+  **Log10 (log Y)** and compare the means of the logs, or choose a test of ranks.
+- **SDs that differ several-fold**: Welch's t test and Welch's ANOVA allow for them; Student's t
+  test and ordinary ANOVA assume equal SDs.
+- **Matched rows tested as independent groups**: check **Matched rows**, and choose a matched
+  test.
+
+Weigh the checks by the size of the groups. With fewer than about 10 values in a group, they
+catch only a strong skew or a value far from the rest, so a group that passes may still be
+skewed: go by what you know of this kind of measurement too, such as concentrations and cell
+counts, which often skew to the right. In large groups, the checks flag even slight departures
+from a normal distribution, too small to matter: t tests and ANOVA cope with them.
+
+In the example, the check finds Control skewed to the right, all from the one value at 15.7.
+With A8 excluded for its reason, no group departs clearly from a normal distribution, and the
+SD of Treated is 2.2 times that of Control, which Welch's t test allows for.
+
+#### 4. Read the result<a id="step-read"></a>
+
+Read the size of the effect and its 95% CI first, and P second. **What this means**, under each
+test's result, says in plain words what the numbers show:
+
+- **The estimate**, such as the difference between the means, is the size of the effect.
+- **The 95% CI** is the range of true values that agree with the data. A CI that lies wholly on
+  one side of no effect (0 for a difference, 1 for a ratio) points to a real effect, somewhere in
+  that range. A CI that includes no effect means the data agree with no effect just as well as
+  with one as large as its far end.
+- **P** says how often chance alone would give a result at least this large if nothing truly
+  differed. A small P makes chance an unlikely explanation; it says nothing of whether the effect
+  is large enough to matter. A P above 0.05 does not show that nothing differs: a small experiment
+  can miss an effect that matters, and its CI shows how large an effect the data still allow.
+- **Comparisons** after an ANOVA say which groups differ, with their P values adjusted for the
+  number of comparisons made.
+
+In the example, with A8 excluded, the treated wells average 4.36 ng/mL more than the control
+wells (95% CI 3.94 to 4.78), P < 0.0001: the whole CI lies above 0, so the data point to a real
+increase of between about 3.9 and 4.8 ng/mL. With all 16 values, the difference is 3.66 ng/mL
+(95% CI 1.99 to 5.34): the contaminated well pulls the control mean up and widens the CI.
+
+#### 5. Report it<a id="step-report"></a>
+
+Cite each result with its `@stat:` reference, so the text follows the data (see
+[Statistics in the legends](#statistics-in-the-legends)). In the figure legend, give n and what it
+counts, what the error bars show (SD or SEM), the test, and exact P values. In the Methods, name
+each test and any values left out, with the reason; the **Statistics paragraph** writes the test
+and its settings from the analyses. **Check your work** lists a legend or a Methods paragraph
+that leaves one out.
+
 ### Statistics<a id="statistics"></a>
 
 Each dataset keeps its tests, listed under **Tests** in the graph window and under **Data** in
@@ -1123,19 +1430,58 @@ the module editor. When you choose a file, the app adds the usual test for the d
 
 | Data | Suggested test | Others offered |
 |---|---|---|
-| Two groups | Welch's t test (paired t test for matched rows) | Student's t test, one-sample t test, Mann–Whitney test, Wilcoxon tests |
-| Three or more groups | One-way ANOVA with Tukey's comparisons (repeated-measures ANOVA for matched rows) | Welch's ANOVA, Kruskal–Wallis with Dunn's comparisons, Friedman test; Dunnett's comparisons with a control; Holm, Šidák, Bonferroni and false-discovery-rate adjustments |
-| Two factors | Two-way ANOVA (with repeated measures for matched rows) | Comparisons within each row, with Šidák's (the default), Holm–Šidák, Holm, Bonferroni or false-discovery-rate adjustment |
-| XY | Linear regression | Pearson and Spearman correlation, dose–response curve (four parameters, or three with **Hill slope of 1**) with its EC50 or IC50 |
+| Two groups | Welch's t test (paired t test for matched rows) | Student's t test, one-sample t test, Mann–Whitney test, Wilcoxon tests, Kolmogorov–Smirnov test (two samples), ratio paired t test for matched rows |
+| Three or more groups | One-way ANOVA with Tukey's comparisons (repeated-measures ANOVA for matched rows) | Welch's ANOVA, Brown–Forsythe ANOVA, Kruskal–Wallis with Dunn's comparisons, Friedman test; Dunnett's comparisons with a control; Fisher's LSD test; Holm, Šidák, Bonferroni and false-discovery-rate adjustments |
+| Two factors | Two-way ANOVA (with repeated measures for matched rows) | Comparisons within each row, with Šidák's (the default), Holm–Šidák, Holm, Bonferroni or false-discovery-rate adjustment; multiple t tests, one per row |
+| XY | Linear regression | Pearson and Spearman correlation, dose–response curve (four parameters, or three with **Hill slope of 1**) with its EC50 or IC50, curve fit of 25 models (see [Fit a curve](#fit-a-curve)), Deming regression (see [Straight lines](#straight-lines)), area under the curve |
 | Survival | Log-rank (Mantel–Cox) test | |
-| Counts | Fisher's exact test (2 × 2), chi-square test (larger tables) | Chi-square test of a 2 × 2 table, with or without **Yates's correction** |
+| Counts | Fisher's exact test (2 × 2), chi-square test (larger tables) | Chi-square test of a 2 × 2 table, with or without **Yates's correction**; McNemar's test of matched pairs, with or without its **Continuity correction**; chi-square test for trend across ordered rows |
+| Nested | Nested t test (two groups), nested one-way ANOVA with Tukey's comparisons (more) | Dunnett's comparisons with a control; Holm–Šidák, Šidák, Holm, Bonferroni and false-discovery-rate adjustments |
 
 A dose–response curve is fitted on the logs of the doses in X, whatever their span, and leaves
-out a dose of 0. An X with negative values, such as −9 for 1 nM, or with a title that names
-logs, such as log[dose], holds the logs already, and the curve is fitted on X as it is.
+out a dose of 0, as Prism does. R's drc package keeps a dose of 0 in the fit, so on data with
+zero doses its EC50 can differ by a few percent. An X with negative values, such as −9 for 1 nM, or with a title that names
+logs, such as log[dose], holds the logs already, and the curve is fitted on X as it is. A fit
+whose data leave a parameter undefined (ambiguous), or that stops before it converges, says so in
+its notes, with what to try.
 
-**Add a test** adds another, such as a Shapiro–Wilk normality test or a test of equal variances
-to report beside the main one. On data with more groups than a test compares, such as a t test
+**Nested data.** The nested t test and the nested one-way ANOVA fit a mixed-effects model, as
+Prism does: the group is a fixed effect, and each subject has an intercept of its own, so the
+values of one animal count as one animal. Their n is the number of subjects in each group, and
+the result gives the number of values beside it: *n* = 4 subjects per group (20 values each).
+The notes give the SD between subjects and a test of whether the subjects differ.
+
+**Missing values in repeated measures.** Repeated-measures ANOVA needs a value of every subject in
+every condition. On a repeated-measures test, **Model** chooses what happens when one is missing:
+*Repeated-measures ANOVA, or a mixed-effects model when a value is missing* (the default, as in Prism) fits a mixed-effects
+model, which keeps every value, and says so in the notes; *Mixed-effects model* fits the model
+on complete data too; *Repeated-measures ANOVA of complete subjects* leaves out each subject with
+a missing value, and a two-way ANOVA with repeated measures asks for complete data. The model's
+comparisons are t tests of its means, with Holm's correction by default after one factor, and
+Šidák's within each row after two.
+
+**Which test?** under **Tests** asks a question or two in plain words: what you want to know
+(whether the groups differ, whether a group differs from a set value, or whether two measures go
+together), who is in each group (different subjects, or the same subjects in every group, which
+sets **Matched rows**), and whether to compare the means or the ranks (the order of the
+values). It suggests a test with the reason for it, and **Add this test** adds it to the
+dataset's tests. **Checks of the data**
+below reads the values: whether a group departs from a normal distribution (by the Shapiro–Wilk
+test), and how far the SDs of the groups differ. A test's card shows advice where the data suit
+another test, such as SDs that differ several-fold under Student's t test, which suit Welch's t
+test, or a strongly skewed group under a test of means, which suits a test of ranks or a log
+transform. The guide suggests and advises; the test stays the one you choose. The link at the
+foot of the panel, **How to choose a test**, opens [Choose a test](#choose-a-test), which sets out
+the choices for each kind of data. **Analysis steps**, above the tests, takes a dataset through
+the whole analysis in order, and **What this means**, under each test's result, reads the result
+in plain words (see [Analyze data step by step](#analyze-step-by-step)).
+
+A table entered as means, SDs or SEMs and n runs the tests those allow (see
+[Graphs from data](#graphs-from-data)); each such test notes that it was computed from the
+summaries entered.
+
+**Add a test** adds another, such as a normality test or a test of equal variances to report
+beside the main one. On data with more groups than a test compares, such as a t test
 or a one-sample test on three groups, menus under the test choose its groups. Each test shows
 its result as a journal prints it, its method in words for the legend or the Methods, the
 number of values in each group, and a table of its comparisons with the difference of means,
@@ -1145,15 +1491,292 @@ with 95% confidence, and Holm's and the false-discovery-rate adjustments, which 
 step, give no interval. Dunn's comparisons after a Kruskal–Wallis test give the difference of
 mean ranks.
 
+**Tests of a distribution.** On data of one factor, **Add a test** also offers tests that describe
+the values of each group:
+
+- **Descriptive statistics** lists each group's number of values, mean, SD, SEM, 95% CI of the
+  mean, median, 25th and 75th percentiles, minimum, maximum, range, geometric mean with its
+  95% CI, coefficient of variation, skewness and kurtosis, as Prism computes them. Click a value
+  to copy its reference, such as `@stat:growth-desc/hypoxia/median`, and paste it in the text.
+  On data of two factors, the table describes each cell.
+- **Normality test** asks whether each group's values could come from a normal distribution.
+  **Method** chooses the test: Shapiro–Wilk, D'Agostino–Pearson omnibus, Anderson–Darling, or
+  Kolmogorov–Smirnov (Lilliefors).
+- **Identify outliers** marks values that lie far from the rest of their group. **Method** chooses
+  ROUT, with **Q**, its false discovery rate in percent (1% unless you set it), or Grubbs' test.
+  The card lists each value it marks by its cell, with **Exclude**, which leaves the value out of
+  the graph and the tests as **Exclude value** in the grid does; **Include** takes it back. The
+  test marks the values, and you decide: each value stays in until you click.
+
+**After a one-way ANOVA.** With **Fisher's LSD test** or a correction chosen under
+**Comparisons**, **Pairs to compare** lists every pair of groups, each checked: leave checked the
+pairs you planned to compare, and the comparisons and their correction cover those pairs alone,
+as Prism's selected pairs do. **Test for linear trend** adds the slope of the group means
+across the groups in their order, such as doses from low to high, with its CI and P.
+
+**Effect sizes.** Under its P value, a test shows how large its effect is, with a 95% CI: Cohen's
+d and Hedges' g for t tests, the rank-biserial correlation for Mann–Whitney and Wilcoxon tests, η²
+and ω² for a one-way ANOVA, ε² of ranks for a Kruskal–Wallis test, the partial η² of each effect
+of a two-way ANOVA, and φ or Cramér's V for a chi-square test. They match R's effectsize package,
+each with a two-sided 95% CI.
+
+The **Brown–Forsythe ANOVA** compares the means of groups whose SDs differ, as Welch's ANOVA does;
+the test of equal variances, which also bears Brown and Forsythe's names, compares the SDs
+themselves. The **ratio paired t test** compares matched values by their ratio, as for an
+enzyme's activity before and after a drug, and gives the geometric mean of the ratios. The
+**Kolmogorov–Smirnov test (two samples)** compares the whole distributions of two groups, their
+spread and shape as well as their middle.
+
 > The tests follow R's methods and defaults, and the app's own tests check them against R's
 > results: P values are two-tailed, a t test is Welch's unless you choose Student's, and
 > two-way ANOVA uses type III sums of squares. The app suggests a test and never changes the
-> one you chose. Choosing the test is yours: decide on it before you look at the result, and
+> one you chose. You choose the test: decide on it before you look at the result, and
 > say which test you used in the Methods.
+
+**Multiple t tests (one per row)** compare two groups in each row of a grouped table, such as
+one row per gene, as Prism's multiple t tests do. **Test per row** chooses Welch's t test (the
+default), Student's t test, the paired t test (for matched rows: the second replicate of one group
+with the second of the other) or the Mann–Whitney test. **Comparisons** chooses the correction
+across rows: the two-stage step-up method of Benjamini, Krieger and Yekutieli (the default, as in
+Prism) or Benjamini–Hochberg, which keep the false discovery rate at **False discovery rate Q (%)** (1% unless you
+change it) and give each row a q value; or Holm–Šidák, Šidák, Holm, Bonferroni or none, at
+**Alpha** (0.05 unless you change it). A table lists each row with its difference (the first
+group less the second), its P, its q value or adjusted P, and whether it is a discovery; a table
+of more than 100 rows lists the 100 of smallest P. Each row is cited by its name, such as
+`@stat:genes-rows/gapdh`. A **Volcano plot** draws the rows: the difference against −log₁₀ P,
+the discoveries in the color of the group they are higher in, and a dashed line at the P below
+which rows are discoveries. **Difference threshold** adds dashed lines at ± that difference, and
+grays the discoveries between them.
+
+**Area under the curve** adds the area under each series of an XY table by the trapezoid rule,
+from the means at each X, above **Baseline (Y)** (0 unless you change it); a curve that dips below
+the baseline is cut where it crosses it. Each region above the baseline is a peak when it rises
+at least **Smallest peak (% of the range of Y)** of the way from the lowest Y to the highest (10% unless you change
+it). With replicates at every X, and a curve that stays above its baseline, the area comes with
+its 95% CI, as Prism computes it. A table lists the area of each series, and of each peak where a
+series has more than one; an XY graph that shows the test shades the areas and draws the
+baseline.
+
+Fisher's exact test and the chi-square test of a 2 × 2 table also give the relative risk of
+the first outcome (the first row's risk over the second's), with Koopman's score interval, and
+the sample odds ratio, with Baptista and Pike's interval: the intervals Prism gives.
+McNemar's test takes a table of matched pairs, such as each subject's outcome before (rows) and
+after (columns). The chi-square test for trend tests whether the proportion of the first outcome
+rises or falls across three or more rows, in their order.
+
+**What n counts**, beside **Values in the text** in the graph window, says what each value is, such as
+*mice* or *independent experiments*: `@stat:growth-t/n` then prints "*n* = 4 mice per group", and
+the statistics paragraph and the reporting form say it.
 
 **Data** in the module editor lists each dataset with its tests and results. **Add data…** adds a
 dataset without a graph, for numbers in the text alone. **Data and tests…** opens its data and
 tests.
+
+**Statistics paragraph**, under **Data**, writes a Methods paragraph on the paper's statistics at
+the cursor in the text: the app and its version, each test with the figures that show it, that P
+values are two-sided, how comparisons were corrected, what the graphs show, the significance
+level and what n counts. Passages in square brackets, such as how the data were checked against
+each test's assumptions, ask for what the analyses cannot tell; fill them in, and edit the
+paragraph as any text. Insert it in a methods part to send it to the Methods section (see
+[Methods and discussion parts](#methods-and-discussion-parts)).
+
+**Reporting form…** lists, for each test of the paper, the items of the statistics section of a
+journal's reporting form, such as Nature Portfolio's reporting summary: the sample size and what
+it counts, distinct samples or repeated measurements, the test and whether it is one- or
+two-sided, covariates, assumptions and corrections, the test statistic, the estimate with its
+95% CI, exact P values and the effect size. **Copy** puts a test's items on the clipboard, and
+**Copy all** those of every test, to paste into the journal's form.
+
+### Fit a curve<a id="fit-a-curve"></a>
+
+**Curve fit**, under **Add a test** on XY data, fits a curve to each series by least squares,
+as Prism's nonlinear regression does. The fit starts with a model that suits the data:
+a dose–response curve when X spans 100-fold or more, otherwise Michaelis–Menten for a rising Y or
+a one-phase decay for a falling one. **Model** lists the 25 models by family, with the equation
+of the one chosen below it:
+
+| Family | Models | Cited by default |
+|---|---|---|
+| Dose–response | log(agonist) or log(inhibitor) against the response or the normalized response, with a Hill slope of ±1 or a variable one; the asymmetric five-parameter logistic | EC50 or IC50 |
+| Enzyme kinetics | Michaelis–Menten, substrate inhibition, allosteric sigmoidal | Km or Khalf |
+| Binding | One site, specific or total; two sites; competitive binding, with the Ki by Cheng–Prusoff | Kd or Ki |
+| Exponential | Exponential growth, one-phase decay and association, two-phase decay | Doubling time or half-life |
+| Other curves | Gaussian, Boltzmann sigmoid, straight line, quadratic and cubic polynomials | The mean, V50, the slope or the highest-order coefficient |
+
+**Parameters** lists each of the model's parameters with its value and 95% CI, and the values
+worked out from them, such as the EC50 from LogEC50 or a half-life from the rate constant. Check
+**Constant** to hold a parameter at a value, such as a bottom of 0. Otherwise the fit finds it,
+from the **Start** shown in gray, which the app works out from the data; type another start when
+the fit does not converge, and a **Min** or a **Max** to keep the parameter within limits.
+Competitive binding needs the radioligand's concentration and its Kd, which you type as
+**Given** values. The copy button beside a value copies its reference, such as `@stat:kin-fit/km`,
+and **Copy** at the foot of the card copies the value cited by default, or the first series'
+where each series has its own.
+
+**Several series.** On a table of several series, **Series** lists them, each checked, and the
+fit reads those checked. Each series is fitted on its own, and each parameter lists each series'
+value, with its own copy button: `@stat:kin-fit/wt/km`, by the series' reference name. Check
+**Shared** beside a parameter to fit it as one value for every series, as Prism's shared
+parameters are: the series are then fitted at once (a global fit), the parameter shows one value,
+cited as `@stat:kin-fit/km`, and the card gives the global fit's goodness. Share a parameter the
+series have in common, such as one Hill slope for three curves or one Km for two states of an
+enzyme, so that the others are compared on a curve of the same shape. A parameter held
+**Constant** has one value already, and so is not shared. The graph draws each series' curve in
+the series' color.
+
+**Compare with** fits a second model to the same points and says which fits better, as Prism's
+comparison of models does: the extra sum-of-squares F test where one model is a special case of
+the other, such as Michaelis–Menten and the allosteric curve, or one site and two sites, and AICc
+otherwise. The fuller model is preferred by the F test where P < 0.05, and by AICc the model with
+the lower AICc, with the probability that it is the better. On several series, check a parameter
+under **Test whether these differ between the series** to test whether, say, the LogEC50 differs
+between them: the fit with a value for each series against the fit with one for all. The card
+names the fit preferred with the test, which `@stat:kin-fit/comparison` cites; with the F test,
+`@stat:kin-fit` prints its P, and `@stat:kin-fit/full` its F and P. A fit compares with another
+model or between its series, one at a time.
+
+**List each series’ values as data**, on the card of a fit of several series, makes a dataset of
+each series' fitted value, as Prism's table of the results of many fits: say each experiment's
+LogEC50, a series each, to compare the genotypes across experiments. The series are grouped by
+their names: series whose names differ only by a closing number share a group, so WT 1, WT 2 and
+WT 3 go in the group WT, and the window opens the new
+dataset with a test suited to its groups. **Value** chooses the value: by default the one the fit
+cites, or its log where it is worked out from a log, as the LogEC50 is, because the logs of
+potencies spread evenly and the tests assume they do. The grid shows the values read only; they
+follow the fit and its data. Graph, test and cite them as any dataset: `@data:kin-fit-values/wt`
+prints the wild type's mean ± SD, and the Methods say the test read "the LogEC50 fitted to each
+series". **Exclude value** on a series' value leaves that series out.
+
+**Standard curves.** To read samples from a standard curve, as from an ELISA, a BCA assay or a
+qPCR dilution series, put each sample in a row of the XY table with its Y values and its name in
+the X column, such as Control 1, or leave X empty. Fit the standards with a curve that suits
+them, such as log(agonist) vs. response, variable slope for an ELISA, and the card lists each
+sample under **Unknowns** with the X the curve gives its mean Y and a 95% CI, with a copy button:
+`@stat:elisa/x/control-1`. Rows of the same name are one sample's replicates. Type the samples'
+**Dilution**, and each X and its CI are multiplied by it. A sample beyond the standards is read
+and marked extrapolated, and one whose Y the curve never reaches, above its top or below its
+bottom, says so in place of a value; dilute it and measure it again. **List the unknowns as
+data** makes a dataset of the samples' X, grouped by name: samples whose names differ only by a closing number share a group
+(Control 1 and Control 2 go in the group Control), to graph and test, as a dataset of each series' values is.
+
+**Weights** weight each point by 1/Y, 1/Y², 1/X or 1/X², for data whose scatter grows with Y or
+X. **CIs of the parameters** are asymptotic, from each parameter's SE, as Prism and R give them,
+or by the profile likelihood, which follows a curve's shape better on few points. **Band on the
+graph** draws the 95% confidence band of the curve, or the prediction band of a new point, about
+the curve. **Curve from X** and **To** draw the curve over a range of your own, wider than the
+data, which widens the X axis to hold it. A model on the log of the dose, such as log(agonist),
+is fitted on the logs of the doses, as a dose–response curve is.
+
+**Your own equation…**, at the foot of **Model**, fits a curve you write, such as
+`Y = Vmax * X^h / (Khalf^h + X^h) + NS * X`. Write X for the data's X and name each parameter
+with letters, digits and _; use + − × ÷ (`*`, `/`) and ^, parentheses, and log (base 10), ln,
+exp, sqrt and abs. Press Enter, or leave the field, and the card shows the equation set as
+mathematics and lists its parameters. Parameters named as the models name them, such as Top,
+Bottom, Y0, EC50, LogEC50, Km, Kd, HillSlope or K, start from the data; give any other name a
+**Start**, and until you do the card says which parameters need one. The reference of a
+parameter is its name in lower case, such as `@stat:kin-fit/khalf`, and **Copy** cites the first
+parameter of the equation. The equation is fitted on X as it is, so a dose–response curve of
+your own takes the logs of the doses in X, or names the dose itself in the equation.
+
+Under the parameters, the card says how the fit ended: *The fit converged*, or, in orange,
+ambiguous (the data leave a parameter undefined), stopped at a limit, or not converged, each with
+what to try. R², Sy.x, the sum of squares with its degrees of freedom, and AICc follow. The
+**Residuals** graph, under **Graph**, draws each point less the curve against X: points scattered
+evenly about zero suit the model, and a run of points on one side asks for another one.
+
+**Checks of the fit**, at the foot of the card, test whether the curve suits the data, as Prism's
+diagnostics of a fit do. The **runs test** counts the runs of points above and below the curve,
+in the order of X: a small P says the points stay on one side of the curve for longer stretches
+than chance explains, so the curve misses a pattern in the data. The **replicates test**, on data with replicates at some X, compares the points'
+scatter about the curve with their scatter about the means of their replicates: a small P says
+the model may not suit the data. **Normality of the residuals** is the Shapiro–Wilk test of the
+points less the curve, which the fit assumes to be normal. A check with P below 0.05 is shown in
+orange and adds a note. Each has a copy button: `@stat:kin-fit/runs`, `@stat:kin-fit/replicates`
+or `@stat:kin-fit/normality` prints, say, "7 runs, P = 0.61".
+
+**Robust fit: leave out outliers** finds outliers by ROUT, the method of **Identify outliers**:
+the curve is fitted so that a few wild points barely move it, and each point far from it at the
+false discovery rate **Q** (1% unless you type another) is an outlier. The outliers are left out
+and the rest fitted by least squares, as Prism does; the card lists them, and the graph draws
+them open and leaves them out of the means. With no outlier, the fit is the least-squares fit.
+Each series is judged on its own; with shared parameters, every point together. The Methods say
+"outliers found by ROUT (Q = 1%) and left out". Keep the points you have reason to doubt in the
+data, and let the method, not the eye, decide.
+
+A paper with a curve fit is format 3: saving the first one says so, and co-authors then need
+Modular Papers 1.3 or later to open the paper.
+
+### The models<a id="the-models"></a>
+
+Each model's card names its parameters, and the copy button beside each copies its reference.
+Report the value the card cites by default with its 95% CI, the model by its name, which the
+Methods give (`@stat:id/method`), and the number of points or replicates fitted. Report a value
+on the scale it was fitted: an EC50 fitted as its log has a CI that is not symmetric about it.
+
+- **Dose–response.** Bottom and Top are the plateaus of the response, and LogEC50 (LogIC50 for an
+  inhibitor) the log of the dose halfway between them; the EC50 is 10 to that power. HillSlope
+  says how steep the curve is: 1 for a single binding step, above 1 for a steeper one. Report the
+  EC50 or IC50 with its CI, and the Hill slope where it differs from 1; compare potencies between
+  groups on the LogEC50, whose spread is even. The normalized models take a response from 0 to
+  100% and fit only the LogEC50 and the slope; the asymmetric five-parameter logistic adds S, the
+  asymmetry, for a curve that bends more at one end, and needs many doses.
+- **Enzyme kinetics.** Vmax is the maximum velocity and Km the substrate concentration at half of
+  it, in the units of X: report both with their CIs. Substrate inhibition adds Ki, the
+  concentration at which the substrate inhibits the enzyme. The allosteric sigmoidal curve reports
+  Khalf in place of Km, and h, the Hill slope, above 1 for positive cooperativity.
+- **Binding.** One site, specific binding gives Bmax, the binding at saturation, and Kd, the
+  radioligand concentration that binds half the sites; total binding fits the nonspecific slope
+  and the background beside them. Two sites gives a Bmax and a Kd for each, high and low affinity.
+  Competitive binding gives the IC50 and the Ki by Cheng–Prusoff, from the radioligand's
+  concentration and Kd that you give: report the Ki, with the radioligand's values in the Methods.
+- **Exponential.** Y0 is Y at the start and K the rate constant, in the reciprocal of the units of
+  X; report the half-life or the doubling time, ln 2 / K, which reads more plainly than K. One-phase
+  association and decay add the plateau; two-phase decay gives a half-life for each phase and the
+  percent of the fall in the fast one. Where K's CI reaches zero the half-life has no upper limit,
+  and the card says so.
+- **Other curves.** The Gaussian gives the X of the peak (Mean), its width (SD) and its height
+  (Amplitude). The Boltzmann sigmoid gives V50, the X halfway between Bottom and Top, such as the
+  voltage of half activation, and its slope factor. The straight line gives YIntercept and Slope.
+  Polynomials give a coefficient for each power of X: report the curve and the fit's R², or compare
+  it with the straight line, rather than the coefficients alone, which seldom mean much on their own.
+
+### Straight lines<a id="straight-lines"></a>
+
+**Linear regression** fits one series' line, with its slope and 95% CI. For more, choose
+**Curve fit** and the **Straight line** model, under **Other curves**, which gives the line of each
+series with its YIntercept and Slope, the bands and the checks of any curve fit:
+
+- **Compare slopes.** On two or more series, check Slope under **Test whether these differ between
+  the series**: the F test of a slope for each series against one for all, each series with its
+  own intercept, as Prism compares slopes. Where the slopes do not differ, check **Shared** beside
+  Slope and test YIntercept instead, to ask whether the parallel lines sit at different heights.
+- **Through the origin.** Check **Constant** beside YIntercept and leave it at 0, for a line that
+  must pass through zero, such as a response to no stimulus.
+- **A line or a curve?** **Compare with** a quadratic tests whether the points bend: the F test
+  prefers the quadratic where P < 0.05.
+- **Read X from Y.** Rows with a Y and a name in place of X are read from the line, as from any
+  standard curve, such as a BCA assay's.
+
+**Deming regression**, under **Add a test** on XY data, fits a line when X as well as Y is measured
+with error, as when two methods measure the same samples: linear regression assumes X has no
+error, which pulls the slope toward zero. It gives the slope and the Y intercept with their 95% CIs, by the jackknife;
+two methods agree where the slope's CI includes 1 and the intercept's includes 0. **Error SD ratio (Y's
+method ÷ X's)** is 1 when both methods have the same measurement error; type the ratio of their SDs, from
+replicates of each method, when they differ. The graph draws the line without a band.
+`@stat:methods/slope` and `@stat:methods/intercept` cite them.
+
+### Statistics in the legends<a id="statistics-in-the-legends"></a>
+
+Journals ask each legend of a graph to say what the error bars show, the n of each group and what
+it counts, and the test. Problems reads the legend of each figure drawn from data, and of each
+graph panel, in the forms people write them, such as "n = 6", "six mice", "three independent
+experiments", "mean ± SEM", "error bars show the SD" or "Welch's t test", and names, as
+information, what it leaves out. **Add to the legend**, beside such a problem, adds the missing
+items at the end of the legend, as references that print the values: `@stat:growth-t/n` and
+`@stat:growth-t/method`. Where brackets show stars, Problems also asks for the exact P value, in
+the legend or the text; choose **P values** under **Brackets show** to print it on the graph. A
+test that treats matched rows as independent groups is a warning, with the test that uses the
+pairing.
 
 ### Results in the text<a id="results-in-the-text"></a>
 
@@ -1167,11 +1790,20 @@ prints.
 | `@stat:growth-t` | *P* = 0.0031 |
 | `@stat:growth-t/full` | *t*(5.84) = 4.21, *P* = 0.0031 |
 | `@stat:growth-anova/hypoxia-vs-normoxia` | That comparison's adjusted *P* |
-| `@stat:growth-t/method` | Welch's two-tailed *t* test |
-| `@stat:growth-t/n` | *n* = 4 per group |
+| `@stat:growth-t/method` | Welch's two-tailed *t* test, with the steps of **Transform** when it has them: "… on log10-transformed values" |
+| `@stat:growth-t/n` | *n* = 4 per group, or *n* = 4 mice per group with **What n counts** set to mice |
 | `@stat:growth-t/estimate` | The difference of means with its 95% CI, or a slope, EC50 or odds ratio |
+| `@stat:growth-desc/hypoxia/median` | 32.6, a statistic from **Descriptive statistics** (also `n`, `mean`, `sd`, `sem`, `ci`, `p25`, `p75`, `min`, `max`, `range`, `gmean`, `gmean-ci`, `cv`, `skewness`, `kurtosis`) |
+| `@stat:genes-rows/gapdh` | A row of multiple t tests: *q* = 0.0042, or its adjusted *P* |
+| `@stat:genes-rows` | 12 discoveries in 2000 rows |
+| `@stat:outcome-fisher/relative-risk` | 2.00 (95% CI 1.17 to 3.69); also `odds-ratio` |
+| `@stat:dose-auc/drug` | The area under the curve of the series Drug, with its 95% CI; `drug/peak-2` the area of its second peak |
+| `@stat:growth-t/effect/full` | *d* = −7.70 (95% CI −12.3 to −3.13), the test's effect size; `/effect` alone prints the number and its CI |
+| `@stat:growth-t/effect/g` | Another of the test's effect sizes, here Hedges' g; `@stat:growth-2way/interaction/effect` gives an effect of a two-way ANOVA |
+| `@stat:growth-anova/trend/full` | slope 0.247 (95% CI −0.0390 to 0.533), *t*(27) = 1.77, *P* = 0.088, with **Test for linear trend** |
 | `@data:growth/hypoxia` | 32.8 ± 1.5, the group as **Values in the text** sets |
 | `@data:growth/hypoxia/n` | 4 (also `mean`, `sd`, `sem`, `median`, `min`, `max`) |
+| `@data:cells/knockout/n` | 5 subjects (18 values), for nested data, whose group summaries are of the subjects' means (also `subjects` and `values`) |
 
 The journal sets how P values are written: *Nature* writes *P* = 0.012, *PLOS ONE* *p* < 0.001.
 Without a journal, choose the style in ⚙ → **P values**. A P value has two significant digits,
@@ -1324,7 +1956,7 @@ With a journal chosen, the bar also counts the parts of its submission checklist
 | *fig:x belongs to module "…", which is not in this document* | You refer to a figure whose module is not in this document. It prints as "Fig. ??" | Add that module, or reword the sentence |
 | *fig:x is not defined in any module* | Typo in the id, or the figure was renamed or deleted | Fix the reference (use the @ autocomplete) |
 | *Citation key "…" is not in the bibliography* | Typo, or the reference is not yet in your .bib file | Cite it from Zotero or EndNote with **Insert citation**, or fix the key |
-| *fig:x is never referenced in the text* | Journals require every figure to be cited | Add a reference, or remove the figure |
+| *fig:x is not cited in the text* | Journals require every figure to be cited | Add a reference, or remove the figure |
 | *Figure file "…" not found* | The image is missing from the module folder | Upload it again in the editor |
 | *Add the citation style file "…" to the paper folder, or choose another style in Document settings* | The document's style file is missing: deleted, or not synced yet. The preview shows pandoc's default style until it is back | Choose another style in ⚙, or add the file; Word, PDF and HTML exports need the style |
 | *Figure file "….ai" for fig:x: Re-save this .ai file with "Create PDF Compatible File" checked, or export a PDF* | Illustrator saved the file without its PDF content | Re-save it in Illustrator with the box checked, or export a PDF |
@@ -1338,6 +1970,7 @@ With a journal chosen, the bar also counts the parts of its submission checklist
 | *growth.pdf changed after growth-edited.pdf was made from it, so fig:x shows the earlier version* | The original of an edited copy changed after **Save copy**, such as after a new export from Prism | Click **Back to the original** in the figure's row (or on the panel in **Arrange panels**), and make the changes again with **Edit drawing…** (see [Edit a figure's drawing](#edit-a-figures-drawing)) |
 | *In fig:x, marks that moved with panel y stay where they are…* | Labels, arrows or shapes move with a panel the figure no longer has | In **Arrange panels**, choose the panel they belong to under **Moves with**, or **The page** |
 | *res-x uses shapes, … which need format 2, but project.yaml says format 1* | Keys of format 2 typed into the module file of a format-1 paper; version 1.0 would print the figure without them | Save the module in the app, which raises the format, or write `format: 2` in project.yaml |
+| *res-x uses curves fitted to data, Deming regression, datasets made from the fitted values of each series, and graphs of residuals, which need format 3, but project.yaml says format 2* | A curve fit, a Deming regression, a dataset of a fit's values or a residuals graph typed into the module file of a paper of an earlier format; version 1.2 would open the paper and fail to read it | Save the module in the app, which raises the format, or write `format: 3` in project.yaml |
 | *fig:x prints at 180 dpi at 89mm wide…* | The picture has too few pixels for the figure's printed width; journals ask for 300 dpi | Export the image larger, or use a PDF or SVG |
 | *ROS appears in res-x before it is defined…* (or *is defined again*, *is defined in res-x and used nowhere after*, *uses WGS without defining it*) | An abbreviation is used before its definition, defined twice, defined and not used again, or used without a definition | Define it where the paper first uses it, as "reactive oxygen species (ROS)", and use it after; or write the words out (see [Check the writing for consistency](#check-the-writing-for-consistency)) |
 | *res-x writes “5mM”…* (or *with the letter u*, *degrees Celsius both as…*) | A number set against its unit, a u for micro, or a unit written two ways | Put a space between the number and the unit, use µ, and write each unit one way |
@@ -1349,7 +1982,7 @@ With a journal chosen, the bar also counts the parts of its submission checklist
 | *smith2020 lacks the volume and pages…* | After **Check references**: the entry lacks details its citation prints | Click **Fill in from Crossref** in the References tab, or add them to the .bib file |
 | *The graphical abstract is 900 × 600 pixels; Cell asks for a square of 1,200 × 1,200 pixels or more* | The picture on the Title page has fewer pixels than the journal chosen in ⚙ asks for, or another shape | Export the picture again at that size, and **Replace…** it on the Title page |
 | *fig:x has text of 4.5 pt at 89mm wide…* | The figure's smallest text prints below the size the journal chosen in ⚙ asks for, or 5 pt without a journal. Modular Papers reads the text of PDF, Illustrator and composed figures at the size they print | Enlarge the text where the figure was made, or print the figure wider |
-| *fig:x has lines of 0.1 pt…* or *has hairlines…* | Lines print thinner than the journal asks for, or 0.25 pt without a journal; a hairline prints as thin as the printer goes | Draw the lines 0.5 pt thick or more |
+| *fig:x has lines of 0.1 pt…* or *has lines of zero width (hairlines)…* | Lines print thinner than the journal asks for, or 0.25 pt without a journal; a hairline prints at each printer's own thinnest width | Draw the lines 0.5 pt thick or more |
 | *fig:x uses red (#d62728) and green (#2ca02c), which look alike to readers with red–green color blindness* | About 1 man in 12 sees the two colors as one. Every figure is checked, pictures included | Use blue and orange, or magenta and green, or tell the parts apart by shape or label as well |
 | *Line 12 starts with a tab or four spaces, so it prints as code* | An indented paragraph prints in a code font, as written | Remove the indent |
 | *Line 8 joins the list item above it* | A paragraph right under a list, without an empty line, prints as part of the last item | Leave an empty line before it |
@@ -1358,6 +1991,11 @@ With a journal chosen, the bar also counts the parts of its submission checklist
 | *tbl:x has no cells yet* or *holds text that is not a table* | The table's box is empty, or holds text that prints as one line | Paste the cells from Excel into its box, or name a CSV file |
 | *The module's title is empty* | The module has a title line with nothing in it; its card shows its id in gray | Give it a title, or delete the title line for a module that prints without one |
 | *"…" was due on 5 December 2026, with … as its owner* | The module's due date has passed and its status is not yet final (see [Tasks and deadlines](#tasks-and-deadlines)) | Set its status to final once it is done, or give it a later date |
+| *The legend of fig:x leaves out what the error bars show, n and what it counts and the test…* | The legend of a graph from data lacks what journals ask of it (see [Statistics in the legends](#statistics-in-the-legends)) | Click **Add to the legend**, or write the items in the caption, such as "Mean ± SD; n = 4 mice; Welch's t test" |
+| *The legend of fig:x gives n without what n counts…* | The legend gives a number of values without saying what each one is | Write "n = 4 mice" or "three independent experiments", or fill in **What n counts** in the graph window and write `@stat:x/n` |
+| *The legend of fig:x says the error bars show the SEM, but the graph draws the SD…* | The legend and the graph name different error bars | Correct the legend, or set **Error bars** in the graph window to match it |
+| *fig:x marks P values with stars, but the paper gives no exact P value for stat:x…* | The brackets show stars, and neither the legend nor the text gives the P value | Choose **P values** under **Brackets show**, or write `@stat:x` in the legend or the text |
+| *stat:x treats the matched rows of data:x as independent groups…* | The dataset's rows are matched, and its test compares the groups as distinct samples | Choose the test for matched data that the message names, or clear **Matched rows** if the rows hold different subjects |
 
 ### References tab
 
@@ -1384,6 +2022,7 @@ your thesis chapter can look different. (The title, authors and abstract are edi
 | **Figures & tables** | *After their module* (drafting); *At first mention* (preprints, theses); *End of document*, after the references (what many journals want for submission) |
 | **Figure label** | "Figure" or "Fig." (plurals are automatic). Also the table and supplementary labels, e.g. "Extended Data Fig." |
 | **Caption style** | "Figure 1. Caption", "Fig. 1 \| Caption", "Figure 1: Caption" or "Fig. 1 Caption" |
+| **Graphs** | The style of every graph drawn from data: the point shapes of the 1st to 4th groups (the list repeats for more), **Fills**, **Lines**, **Text size** and **Font**, with a preview of bars with points and an XY graph. The style belongs to the whole paper, in `project.yaml`, so every document draws its graphs alike; a graph's own **Style** takes precedence (see [Graphs from data](#graphs-from-data)) |
 | **Number sections** | 1, 1.1, 1.2… (common in theses) |
 | **References / Supplement heading** | e.g. "Literature cited", "Supporting Information" |
 | **Paper size** | A4 or US Letter, for the PDF and the Word file |
@@ -1658,7 +2297,7 @@ Export → Figures for Submission…**) and choose:
 |---|---|
 | **File format** | *TIFF*: RGB with LZW compression, as most journals require. *PDF*: one page per figure; PDF, Illustrator and SVG figures stay as vectors, sharp at every size. *PNG*: lossless images |
 | **Resolution** | *300 dpi* for photos and graphs; *600 dpi* for figures with fine text; *1000 dpi* for line art, or the resolution the journal's guidelines name |
-| **File names** | *As the document's labels read*: "Figure 1.tif", "Supplementary Figure S1.tif", or "Fig. 1.tif" with the label "Fig.". *Short*: "Fig1.tif", "FigS1.tif" |
+| **File names** | *Same as the document's figure labels*: "Figure 1.tif", "Supplementary Figure S1.tif", or "Fig. 1.tif" with the label "Fig.". *Short*: "Fig1.tif", "FigS1.tif" |
 | **Figure legends** | "Figure legends.docx" and "Figure legends.txt" |
 | **Source data** | the files each figure lists under `data:` (see below) |
 | **Tables** | each table as a Word file, "Table 1.docx" |
