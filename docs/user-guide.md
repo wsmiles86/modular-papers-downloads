@@ -1071,8 +1071,19 @@ follow.
      factors)* for groups within rows, such as genotypes under two conditions; *XY* for values
      against time or dose; *Survival* for time to an event; *Contingency (counts)* for counts of
      outcomes; *Nested (subjects in groups)* for several values of each subject, such as cells
-     counted in each animal, with several subjects in each group. [Choose a test](#choose-a-test)
-     matches each kind of data with its table.
+     counted in each animal, with several subjects in each group; *Many variables (a row per
+     subject)* for several measurements of each subject, such as the age, sex, glucose and
+     response of each patient, as Prism's multiple variables table holds them; *Parts of a
+     whole* for the parts that make up each whole, such as the cells in each phase of the cell
+     cycle in each sample, a part on each row with its name in column A and a whole in each
+     column, as Prism's parts of whole table holds them.
+     [Choose a test](#choose-a-test) matches each kind of data with its table.
+   - **Variables**: for a table of many variables, how each column is read: *Number*,
+     *Category*, *Yes or no* (0 and 1, yes and no, true and false), or *Names the subjects* for a
+     first column of names. Under **Reference, or no**, a category's reference is the level the
+     others are compared with, the first in the file unless you choose another, and a yes-or-no
+     column's choice, such as *No is 0*, is the value that counts as no. Such a table has one
+     layout, a row per subject, so it has no **Layout**.
    - **Layout**: *Wide* has a column for each group, as Prism lays data out; *Long* has a row for
      each value, as R reads data, and you name the column that holds the values and the one that
      holds the groups. Nested data laid out wide have a column for each subject under its group's
@@ -1081,7 +1092,7 @@ follow.
    - **Matched rows**: each row holds the same subject in every group, for paired and
      repeated-measures tests.
    - **Entered as**: *Each value*, or each group's *Mean, SD and n* or *Mean, SEM and n*, for
-     a column or grouped table of summaries (see below).
+     a column, grouped or XY table of summaries (see below).
    - **Replicates**: in an XY or grouped table, the number of Y values for each X or row, side
      by side under each series' title, as Prism's subcolumns hold them. Choose it beside **Start
      table** for a new table (*1* for one Y for each X), or above the grid of an open CSV file:
@@ -1092,16 +1103,43 @@ follow.
      reads each replicate as a point. **Save** writes the new layout; until then,
      ⌘Z (Ctrl+Z) takes it back.
 3. Choose the kind of graph: **Bars with points**, **Scatter dot plot**, **Box and whiskers**,
-   **Violin plot**, **Before–after** or **Estimation plot** for one factor, or a **QQ plot** or
-   **Histogram** for the spread of its values; **Grouped bars** or **Grouped dots** for two, or a
+   **Violin plot**, **Before–after** or **Estimation plot** for one factor, a **Bland–Altman
+   plot** of two methods on the same samples, or a **QQ plot** or **Histogram** for the spread of
+   its values; **Grouped bars** or **Grouped dots** for two, or a
    **Volcano plot** of multiple t tests; **XY** for curves, with the fitted line or dose–response
-   curve of its test; **Survival curves**; **Bars of counts**, side by side, or stacked to 100%
-   with **Percentages of each row**; or **Nested scatter plot**, which draws each subject's values
+   curve of its test; **Survival curves**, with **Number at risk** for a row per group under
+   the time axis that counts the subjects still followed at each tick; **Bars of counts**, side by side, or stacked to 100%
+   with **Percentages of each row**; **Nested scatter plot**, which draws each subject's values
    side by side within its group, with the group's mean of the subjects' means and its error bar
-   (clear **Each value as a point** to draw each subject's mean alone).
-4. Set the error bars (mean ± SD, mean ± SEM, mean with 95% CI, or median with range), the axis
-   titles and limits (a logarithmic axis for doses), and the size. Axis titles take the
-   module text's marks: `OD~600~` gives a subscript.
+   (clear **Each value as a point** to draw each subject's mean alone); or **Scatter of two
+   variables** for a table of many variables, a point for each subject, with the variables it
+   draws along **X** and **Y** under **Graph**, and **Color by** to color the points by a
+   category or a yes-or-no variable, a **ROC curve** of its logistic regressions, a **Forest
+   plot** of a regression's terms, the **Residuals** of a multiple linear regression, a **Heat
+   map** of a correlation matrix or a hierarchical clustering, or the **Scree plot** and
+   **Biplot** of a principal component analysis; or a **Pie chart**, a **Donut chart** or
+   **Stacked bars to 100%** of a table of parts of a whole. **Arrange**
+   stands grouped
+   bars or dots **Side by side in each row**, **Separated by data set** (a block for each data
+   set, with a bar for each row in the row's color) or, for bars, **Stacked in each row**, with
+   **Percentages of each row** for bars stacked to 100%. **Draw across** draws bars, dots, boxes
+   and violins across, with the categories down the left and the brackets at the right. A
+   stacked graph draws no brackets.
+4. Set the error bars (mean ± SD, mean ± SEM, mean with 95% CI, median with range, median with
+   interquartile range, or geometric mean with geometric SD, for values above 0 that spread
+   evenly once logged), the axis titles and limits (a logarithmic axis for doses), and the size. Axis titles take the
+   module text's marks: `OD~600~` gives a subscript. **Break from** and **to** under an axis
+   leave out the values between them, drawing the axis in two segments, as for one group far
+   above the others; a bar across the break is drawn in two pieces. On an XY graph of two or more
+   series, check a series under **Against a right Y axis** to draw it on a second Y axis at the
+   right, with its own title, limits and scale under **Right Y axis**.
+
+   Under **Series** (**Groups** for a column table, **Data sets** for a grouped one), clear a
+   series to leave it out of the graph, and **Move up** and **Move down** set the order the
+   graph draws them in and the legend lists them. **Add series from** draws the series of
+   another dataset of the module after the graph's own, such as a second file of the same
+   kind of table, each in the next color; check **Show** beside one of its tests to draw its
+   fit or comparisons too.
 5. Check the test the app added, under **Tests** (see [Statistics](#statistics)), or ask
    **Which test?** for a suggestion. **Show on graph** draws its comparisons as brackets, with
    stars or P values.
@@ -1187,6 +1225,13 @@ comparisons, Welch's ANOVA, the F test of two variances and two-way ANOVA. Each 
 gives on values with those means, SDs and n. A rank test or a paired test needs each value, and
 its card says so. `@data:` prints each group as entered: mean ± SD, or mean ± SEM for SEMs.
 
+An XY table takes summaries too: X in column A, and each series' title over its Mean, SD (or SEM)
+and N columns, a row for each X. The graph draws each mean with its error bar, and a **Curve
+fit**, linear regression, the dose–response curve, Pearson's r and the area under the curve run
+on them. Least squares reads values only through each X's mean, SD and n, so each gives what it
+gives on the values themselves. A fit's card checks it with the replicates test alone: the runs
+test, the normality of the residuals, a robust fit and weighting by Y need each value.
+
 **Formulas.** Under **Formulas**, **Add formula** adds a column worked out row by row from the
 others. Give it a **Name**, which titles its column, and the **Formula**: `B / A`,
 `log10([Dose]) * 2`, `(A - mean(A)) / sd(A)`. A formula names a column by its letter or its title
@@ -1202,8 +1247,14 @@ division by zero, stays empty and is named there.
 tests: **Log10 (log Y)**, **Natural log (ln Y)**, **Reciprocal (1/Y)**, **Square root (√Y)**,
 **Multiply (Y × K)**, **Add (Y + K)**, **Normalize (0% to 100%)** (each group's smallest and
 largest value, or values you type), **Percent of baseline** (the first row, or a group's mean, as
-100%), **Fraction of total**, **Subtract baseline** (a value, the first row, or a group's mean)
-and **Mean of replicates** (one value per row from a group's columns). The steps apply in order:
+100%), **Fraction of total**, **Subtract baseline** (a value, the first row, or a group's mean),
+**Z-score ((Y − mean) / SD)**, **Mean of replicates** (one value per row from a group's columns)
+and **Keep every Kth row**. An XY table adds steps of its X and its curves: **Log10 of X**,
+**Natural log of X**, **Reciprocal of X (1/X)**, **Multiply X (X × K)** and **Add to X (X + K)**,
+such as minutes from hours; **Smooth (average of neighbors)**, **Derivative (dY/dX)** and
+**Integral (area so far)**, which work on each series' mean at each X (a second **Derivative**
+gives the second derivative); and **Keep an X range**.
+A grouped table adds **Transpose (rows ↔ data sets)**. The steps apply in order:
 **Move up** and **Move down** reorder them, and **Remove step** takes one out. **Show transformed
 values** shows the grid as the steps leave it, read only. The file keeps its values as measured,
 and each test's method says what the steps did, such as "Welch's two-tailed t test on
@@ -1236,6 +1287,8 @@ questions of an open dataset and adds the test it suggests (see [Statistics](#st
 | Several values from each subject | Cells measured in each animal, wells in each culture | *Nested (subjects in groups)* |
 | Counts of subjects in categories | Responded or not, alive or dead, the genotypes of a litter | *Contingency (counts)* |
 | Time until an event, with subjects still event-free when the study ended | Days to death or relapse, with mice alive at the end of the study | *Survival* |
+| Several variables of each subject, one of them the outcome | The age, sex, stage and blood glucose of each patient | *Many variables (a row per subject)* |
+| The parts that make up a whole | The cells in each phase of the cell cycle; the peas of each color and shape in a cross | *Parts of a whole* |
 
 **2. Who is in each group?**
 
@@ -1267,6 +1320,7 @@ Mann–Whitney test of 3 values against 3 cannot go below P = 0.10, however larg
 | One group, against a set value such as 100% of control | One-sample t test | Wilcoxon signed-rank test |
 | Two groups, different subjects | Welch's t test; Student's t test when the SDs are known to be equal | Mann–Whitney test; the Kolmogorov–Smirnov test (two samples) to compare the shapes of the distributions as well |
 | Two groups, matched | Paired t test; the ratio paired t test when the change is a ratio, such as a fold change | Wilcoxon matched-pairs signed-rank test |
+| Two methods measuring the same samples, a row per sample | Bland–Altman analysis: the bias between the methods and the 95% limits of agreement | Bland–Altman analysis of the ratios or % differences, when the differences grow with the values |
 | Three or more groups, different subjects | One-way ANOVA with Tukey's comparisons, or Dunnett's against a control; Welch's ANOVA or the Brown–Forsythe ANOVA when the SDs differ | Kruskal–Wallis test with Dunn's comparisons |
 | Three or more groups, matched | Repeated-measures one-way ANOVA | Friedman test |
 | Two factors, different subjects | Two-way ANOVA | Two-way ANOVA, after a log transform of skewed values |
@@ -1290,6 +1344,7 @@ to two-way ANOVA of the values themselves.
 | How a response follows a curve of another shape: enzyme kinetics, binding, growth or decay | Curve fit, with the model of that shape (see [Fit a curve](#fit-a-curve)) |
 | Whether the slopes or the intercepts of straight lines differ between series | Curve fit, with the Straight line model, testing the slope or the intercept between the series (see [Straight lines](#straight-lines)) |
 | Whether two methods measure the same samples alike, both with error | Deming regression: a slope of 1 and an intercept of 0 mean they agree |
+| How the odds of a yes change with X, the yes or no entered as a Y of 1 or 0 | Simple logistic regression: the odds ratio for each unit of X, and the curve of the probability of a yes |
 
 **Curves by shape.** For a response that follows a curve, **Which test?** asks the shape the points
 take and suggests the model; [The models](#the-models) says what each one's parameters mean and how
@@ -1318,7 +1373,28 @@ to report them.
 
 | Your data | Test |
 |---|---|
-| Two or more groups followed until the event | Log-rank (Mantel–Cox) test |
+| Two or more groups followed until the event | Log-rank (Mantel–Cox) test; the Gehan–Breslow–Wilcoxon test gives the early deaths more weight |
+| Three or more groups in an order, such as stages or doses | Log-rank test with **Test for trend** |
+
+**An outcome and the other variables of each subject**
+
+| Your outcome | Test |
+|---|---|
+| An outcome of numbers, such as blood glucose, against several predictors | Multiple linear regression: the effect of each predictor with the others held constant |
+| An outcome of numbers in groups set by two or more categories, such as sex, diet and strain | Multifactor ANOVA: the main effect of each factor and their interactions |
+| An outcome of yes or no, such as responded or not, against several predictors | Multiple logistic regression: the odds ratio of each predictor, and the ROC curve |
+| An outcome that counts events, such as infections, against several predictors | Poisson regression: the rate ratio of each predictor |
+| The time to an event, such as death, against several predictors | Cox proportional-hazards regression: the hazard ratio of each predictor |
+| No outcome: how the measurements go together, pair by pair | Correlation matrix: Pearson's r of each pair, or Spearman's ρ, drawn as a heat map |
+| No outcome: a few components that sum up many measurements | Principal component analysis, with its scree plot and biplot |
+| No outcome: groups of subjects alike in their measurements | Hierarchical clustering, drawn as a heat map with its trees; or k-means clustering, into a set number of clusters |
+
+**Parts of a whole**
+
+| Your question | Test |
+|---|---|
+| Each part's share of its whole | Fraction of total: each part's percentage, with its 95% CI when the values are counts |
+| Whether counts follow the proportions expected, such as 9 : 3 : 3 : 1, or equal ones | Chi-square goodness-of-fit test |
 
 Report the test you chose, what n counts and whether P values are two-sided; the
 **Statistics paragraph** writes these for the Methods (see [Statistics](#statistics)). The
@@ -1447,13 +1523,15 @@ the module editor. When you choose a file, the app adds the usual test for the d
 
 | Data | Suggested test | Others offered |
 |---|---|---|
-| Two groups | Welch's t test (paired t test for matched rows) | Student's t test, one-sample t test, Mann–Whitney test, Wilcoxon tests, Kolmogorov–Smirnov test (two samples), ratio paired t test for matched rows |
+| Two groups | Welch's t test (paired t test for matched rows) | Student's t test, one-sample t test, Mann–Whitney test, Wilcoxon tests, Kolmogorov–Smirnov test (two samples), ratio paired t test and Bland–Altman analysis for matched rows |
 | Three or more groups | One-way ANOVA with Tukey's comparisons (repeated-measures ANOVA for matched rows) | Welch's ANOVA, Brown–Forsythe ANOVA, Kruskal–Wallis with Dunn's comparisons, Friedman test; Dunnett's comparisons with a control; Fisher's LSD test; Holm, Šidák, Bonferroni and false-discovery-rate adjustments |
 | Two factors | Two-way ANOVA (with repeated measures for matched rows) | Comparisons within each row, with Šidák's (the default), Holm–Šidák, Holm, Bonferroni or false-discovery-rate adjustment; multiple t tests, one per row |
-| XY | Linear regression | Pearson and Spearman correlation, dose–response curve (four parameters, or three with **Hill slope of 1**) with its EC50 or IC50, curve fit of 25 models (see [Fit a curve](#fit-a-curve)), Deming regression (see [Straight lines](#straight-lines)), area under the curve |
-| Survival | Log-rank (Mantel–Cox) test | |
+| XY | Linear regression | Pearson and Spearman correlation, dose–response curve (four parameters, or three with **Hill slope of 1**) with its EC50 or IC50, curve fit of 25 models (see [Fit a curve](#fit-a-curve)), Deming regression (see [Straight lines](#straight-lines)), area under the curve, simple logistic regression of a Y of 0 and 1 |
+| Survival | Log-rank (Mantel–Cox) test | Gehan–Breslow–Wilcoxon test; **Test for trend** across three or more groups in their order |
 | Counts | Fisher's exact test (2 × 2), chi-square test (larger tables) | Chi-square test of a 2 × 2 table, with or without **Yates's correction**; McNemar's test of matched pairs, with or without its **Continuity correction**; chi-square test for trend across ordered rows |
 | Nested | Nested t test (two groups), nested one-way ANOVA with Tukey's comparisons (more) | Dunnett's comparisons with a control; Holm–Šidák, Šidák, Holm, Bonferroni and false-discovery-rate adjustments |
+| Parts of a whole | Fraction of total | Chi-square goodness-of-fit test, against equal proportions or those under **Expected proportions** |
+| Many variables | None: a regression needs its outcome chosen | Multiple linear regression, multiple logistic regression, Poisson regression, Cox proportional-hazards regression, multifactor ANOVA, the correlation matrix, principal component analysis, hierarchical clustering and k-means clustering (see [Regression on many variables](#regression-on-many-variables)) |
 
 A dose–response curve is fitted on the logs of the doses in X, whatever their span, and leaves
 out a dose of 0, as Prism does. R's drc package keeps a dose of 0 in the fit, so on data with
@@ -1519,6 +1597,11 @@ the values of each group:
 - **Normality test** asks whether each group's values could come from a normal distribution.
   **Method** chooses the test: Shapiro–Wilk, D'Agostino–Pearson omnibus, Anderson–Darling, or
   Kolmogorov–Smirnov (Lilliefors).
+- **Lognormality test** asks the same of the logs of each group's values, for values above 0
+  such as concentrations and counts of cells, with the same **Method**. The card also says how
+  likely a lognormal distribution is against a normal one, such as 97% against 3%; cite it as
+  `@stat:cfu-lognormal/control/lognormal`. Values that are lognormal suit a test of their logs:
+  **Transform** → **Log10 (log Y)**, then a t test or ANOVA, which compares geometric means.
 - **Identify outliers** marks values that lie far from the rest of their group. **Method** chooses
   ROUT, with **Q**, its false discovery rate in percent (1% unless you set it), or Grubbs' test.
   The card lists each value it marks by its cell, with **Exclude**, which leaves the value out of
@@ -1530,6 +1613,13 @@ the values of each group:
 pairs you planned to compare, and the comparisons and their correction cover those pairs alone,
 as Prism's selected pairs do. **Test for linear trend** adds the slope of the group means
 across the groups in their order, such as doses from low to high, with its CI and P.
+
+**Survival curves.** The log-rank test weighs every death alike. The Gehan–Breslow–Wilcoxon test
+weights each death by the number still at risk, so the early deaths count the most: choose it
+before you see the data when the early part of the curves matters most to the question. With
+three or more groups in an order, such as stages I to III, **Test for trend** asks whether the
+risk rises or falls across them, scoring the groups 1, 2, 3 in the order of the table's columns,
+which the card's method names.
 
 **Effect sizes.** Under its P value, a test shows how large its effect is, with a 95% CI: Cohen's
 d and Hedges' g for t tests, the rank-biserial correlation for Mann–Whitney and Wilcoxon tests, η²
@@ -1721,7 +1811,12 @@ Each series is judged on its own; with shared parameters, every point together. 
 data, and let the method, not the eye, decide.
 
 A paper with a curve fit is format 3: saving the first one says so, and co-authors then need
-Modular Papers 1.3 or later to open the paper.
+Modular Papers 1.3 or later to open the paper. Most of what 1.4 adds makes a paper format 4, for
+Modular Papers 1.4 or later: an XY table of means, the lognormality test, the error bars of the
+median with its interquartile range or of the geometric mean, its transform steps, tables of many
+variables and of parts of a whole with their tests and graphs, and its new tests of other tables.
+Bars stacked or drawn across, broken axes, a right Y axis, the number at risk and series from
+other datasets keep the paper's format: version 1.3 draws such a graph without them.
 
 ### The models<a id="the-models"></a>
 
@@ -1782,6 +1877,172 @@ method ÷ X's)** is 1 when both methods have the same measurement error; type th
 replicates of each method, when they differ. The graph draws the line without a band.
 `@stat:methods/slope` and `@stat:methods/intercept` cite them.
 
+**Bland–Altman analysis**, under **Add a test** on a column table of two methods that measured
+the same samples, each sample on a row with **Matched rows** checked, asks how closely the methods
+agree, as Prism's Bland–Altman analysis does. For each sample it takes the difference between the
+methods, the first column less the second; under **Compare**, their ratio or their difference as
+a % of their average suit methods whose differences grow with the values. It gives the bias, the
+mean difference, with its 95% CI, and the 95% limits of agreement, the bias ± 1.96 SD, between
+which the methods differ for about 95% of samples. Whether limits that wide are close enough for
+one method to replace the other is for you to decide, before you look. The **Bland–Altman plot**
+draws each sample's difference against the average of its two values, with a solid line at the
+bias and dashed lines at the limits, each named at the right with its value.
+`@stat:peak-flow-agreement` prints the bias with its CI, and `/lower` and `/upper` the limits.
+
+**Parts of a whole.** A table of parts of a whole holds a part on each row, its name in column A,
+and a whole in each column, such as the cells counted in each phase of the cell cycle in a
+control sample and a treated one. Choose *Parts of a whole* under **Table**; a value below 0 or
+an empty cell counts as 0. **Fraction of total**, which **Add a test** suggests, gives each part's
+percentage of its whole, as Prism's analysis does, and when every value is a count, each
+percentage's 95% CI by Wilson's score method. The **Chi-square goodness-of-fit test** asks
+whether one whole's counts, chosen under **Test**, follow the proportions under **Expected
+proportions**, one for each part in the table's order, such as 9, 3, 3, 1 for a cross, or equal
+proportions when it is empty. The **Pie chart** draws a pie of each whole, or those **Series**
+chooses, each part a slice clockwise from the top with its percentage in it, or beside the pie
+with a line to its slice when the slice is too thin; the **Donut chart** draws a ring; and
+**Stacked bars to 100%** draws a bar of each whole, its parts stacked in the table's order. Most
+readers compare lengths more accurately than angles, so stacked bars suit wholes compared side
+by side. `@stat:cycle-fractions/treated/g1` prints a part's percentage with its CI.
+
+### Regression on many variables<a id="regression-on-many-variables"></a>
+
+A table of many variables holds a row per subject, such as a patient or a mouse, and a column per
+variable measured on it: choose *Many variables (a row per subject)* under **Table**, or open a
+file laid out so, which the app reads as such. **Variables** lists each column with its kind:
+*Number*, *Category*, *Yes or no*, or *Names the subjects*. Under **Reference, or no**, a
+category's reference is the level its other levels are compared with, the first by default, and
+a yes-or-no variable's choice, such as *No is no*, is the value that counts as no. The
+**Scatter of two variables** graph draws one against another, a point for each subject, and
+**Color by** colors the points by a category or a yes-or-no variable.
+
+**Multiple linear regression**, under **Add a test**, fits an outcome of numbers to several
+predictors at once, so that each predictor's coefficient is its effect with the others held
+constant: Age's coefficient is how much the outcome rises with each year of age, in subjects of the
+same sex and stage. Choose the **Outcome**, and check the **Predictors**; each subject with a value
+of each counts, and the card says how many were left out. A category gives a term for each level
+but its reference, compared with the reference, such as Stage: III vs I. **Add interaction** adds
+the interaction of two predictors, where the effect of one depends on the other, such as an effect
+of age that differs between women and men.
+
+The card lists each term with its coefficient, 95% CI and P, and the model's R², adjusted R² and
+F test, whose P is the test's. Copy a term's reference with the button beside it:
+`@stat:glucose-model/age` prints Age's coefficient with its CI, `/p` after it the P alone, and
+`/full` the coefficient, its CI, its t test and P. The variance inflation factors say how much each
+predictor overlaps the others: above 5, its coefficient is hard to tell from theirs, and the card
+says so. Under **Each predictor, dropped from the model**, the card tests each predictor whole,
+all of a category's levels at once, such as Stage: `@stat:glucose-model/stage/test` prints *F*(2,
+23) = 8.97, *P* = 0.0013. The results match R's `lm`, `drop1` and car's `vif`.
+
+**Multiple logistic regression** models an outcome of yes or no, such as whether each patient
+responded, and **Poisson regression** an outcome that counts events, such as the infections of
+each patient, on the predictors you check, as above. Each term's estimate is an odds ratio or a
+rate ratio: how many times the odds of a yes, or the rate of events, multiply with each unit of a
+number, or at a level of a category against its reference. Its 95% CI comes from the profile
+likelihood, as R's `confint` gives it, and its P from the Wald z test, as R's `summary` gives it;
+each predictor dropped from the model is tested by the likelihood-ratio test, and the test's P is
+that of the whole model against none. A logistic model gives the area under its ROC curve, with
+DeLong's 95% CI, and the **ROC curve** graph draws it. A Poisson model gives its dispersion: above
+1.5, the counts vary more than the model allows, its CIs are too narrow, and the card says so.
+The card also warns when the rarer outcome has fewer than 10 subjects for each term, as odds
+ratios from so few lean away from 1, and when a predictor separates the outcomes, as when every
+treated mouse survived. The results match R's `glm`, `confint`, `drop1` and pROC.
+
+**Cox proportional-hazards regression** models the time to an event, such as death or relapse,
+on the predictors you check. Choose the **Time to the event**, such as Days, and the **Event**, a
+yes-or-no variable whose yes is the event; a subject without it is censored at the end of its
+time. Each term's estimate is a hazard ratio: how many times the rate of the event multiplies
+with each unit of a number, or at a level of a category against its reference, at any time of the
+follow-up. Its 95% CI and P come from the Wald test, as R's `coxph` gives them, with Efron's
+method for times that tie; the test's P is the likelihood-ratio test of the whole model, and the
+card adds the number of events and the concordance, the share of pairs of subjects in which the
+one with the higher risk had the event first. Under **Proportional hazards**, the card tests
+whether each hazard ratio stays the same over the follow-up, as R's `cox.zph` tests it: a small P
+means the hazard ratio changes with time, and the one the card gives is an average over the
+follow-up. `@stat:survival-model/ph` prints the test of the whole model. The card warns when fewer
+than 10 events come to each term, and when a hazard ratio runs off to 0 or infinity, as when no
+treated mouse died.
+
+The **Forest plot** draws a regression's terms, one row each: the estimate as a square, its 95% CI
+as a line and its value on the right, beside a dashed line of no effect, at 1 for odds, rate and
+hazard ratios, on a logarithmic axis, and at 0 for the coefficients of a linear model. Check
+**Show on graph** on the regression it draws. The **Residuals** graph of a table of many variables
+draws a multiple linear regression's residuals against its fitted values: scattered evenly about
+zero, they suit the model; a curve or a funnel in them asks for a transform or another predictor.
+
+**Multifactor ANOVA** compares an outcome of numbers across the groups that two or more factors
+set, such as sex, diet and strain, as Prism's multifactor ANOVA does: three-way ANOVA, and ANOVA
+with more factors. Choose the **Outcome** and check the **Factors**, each a category or a yes-or-no
+variable; a number becomes a factor once **Variables** sets it as a category, such as a year. The
+card gives the main effect of each factor and each interaction, such as Sex × Diet, with its F
+test and partial η², and the F test of the whole model, whose P is the test's. Each effect is
+tested by its type III sum of squares, which holds the other effects constant when the groups
+differ in size, as R's `car::Anova` with sum-to-zero contrasts gives it. **Interactions** leaves
+out the interactions of three or more factors, or all of them, when a combination of levels has
+no subject, as the card then asks. `@stat:mass-anova/sex:diet/full` prints the interaction of sex
+and diet, such as *F*(2, 315) = 7.92, *P* = 0.00044, and `/sex/effect` the partial η² of sex.
+
+**Correlation matrix** gives the correlation of each pair of the number variables you check under
+**Variables**, such as age, glucose and dose, as Prism's correlation matrix does: Pearson's r
+with its 95% CI and P, or, under **Correlation**, Spearman's ρ of the ranks, for a relation along
+a curve or values far from the rest. Each pair counts the subjects with a value of both, so a
+missing value leaves out only its own pairs, and the card says when the pairs' n differ. The card
+lists each pair with its r, P and n: `@stat:cohort-correlations/age:glucose-mm` prints the r of
+age and glucose with its CI, `/p` after it the P alone, and `/full` both, such as *r* = 0.583
+(95% CI 0.275 to 0.782), *P* = 0.00091. The results match R's `cor.test`. With ten or more pairs,
+the card's reading warns that some P below 0.05 come by chance alone.
+
+The **Heat map** draws a correlation matrix as a square of cells, a row and a column for each
+variable: each cell's color runs from the first color under **Style** at −1, through white at 0,
+to the second at +1, with its r printed where it fits, and a color bar beside the square gives
+the scale.
+
+**Principal component analysis** sums up the number variables you check under **Variables** in
+a few components, each a weighted sum of them, the first holding as much of their variance as one
+can, the second as much of the rest, and so on, as Prism's PCA does. **Standardize each
+variable**, on by default, scales each to a mean of 0 and an SD of 1, so that variables in
+different units weigh alike; unchecked, each is only centered, and the larger values weigh more.
+Each subject with a value of each variable counts. **Components to keep** keeps those whose
+eigenvalue is above 1 by default, Kaiser's rule, or the first so many. The card lists each
+component's eigenvalue and share of the variance, and each variable's loading on the components
+kept: for standardized values, its correlation with the component. `@stat:cohort-pca/pc1/variance`
+prints PC1's percentage of the variance, `/pc1/eigenvalue` its eigenvalue and `/pc1/age` the
+loading of age; the results match R's `prcomp`, with each component's largest coefficient made
+positive, as a component's sign is arbitrary.
+
+The **Scree plot** draws each component's eigenvalue in order, the components kept filled, with
+a dashed line at the cut of Kaiser's rule. The **Biplot** draws each subject's scores on PC1 and
+PC2, with an arrow for each variable's loadings on the two; **Color by** colors the points by a
+category, such as sex. Variables whose arrows point the same way rise and fall together.
+
+**Hierarchical clustering** groups the subjects that are alike in the number variables you check
+under **Variables**, as Prism's cluster analysis does. It joins the two nearest subjects, then
+the two nearest subjects or clusters, and so on until one cluster is left, by Euclidean distance
+between their values, each standardized under **Standardize each variable** as for a PCA.
+**Linkage** sets how far apart two clusters are: their farthest subjects (complete, the default),
+their nearest (single), the mean of every pair (average) or how much joining them adds to the
+spread within clusters (Ward's). **Clusters** cuts the tree into so many clusters, and the card
+lists their subjects: `@stat:cohort-clusters/cluster-1/n` prints the number in the first. The
+trees, and the clusters cut, match R's `hclust` and `cutree`.
+
+The **Heat map** of a hierarchical clustering draws a row for each subject and a column for each
+variable, each in the order of its tree, with each cell's value colored from the first color
+under **Style** through white at 0 to the second; the subjects' tree runs down the left and the
+variables' across the top. With clusters cut, a strip of their colors runs beside the rows, with
+a key under the color bar.
+
+**K-means clustering** divides the subjects into the number of **Clusters** you choose, 2 by
+default, each subject in the cluster whose mean is nearest, as R's `kmeans` does from 25 starts,
+keeping the clusters with the least spread within them. The card lists each cluster's subjects
+and its mean of each variable, in the variable's own units, and the share of the variation
+between the clusters: `@stat:cohort-kmeans/cluster-2/age` prints the mean age of the second
+cluster, and `/between` the share. A **Biplot** that shows a k-means clustering, or a tree cut
+into clusters, beside its PCA colors each subject by its cluster.
+
+**Simple logistic regression**, under **Add a test** on XY data, reads each Y as 0 (no) or 1
+(yes), such as whether each animal responded at its dose, and gives the odds ratio for each unit of
+X with its 95% CI, the likelihood-ratio test and the area under the ROC curve. **Show on graph**
+draws the probability of a yes as a curve through the points.
+
 ### Statistics in the legends<a id="statistics-in-the-legends"></a>
 
 Journals ask each legend of a graph to say what the error bars show, the n of each group and what
@@ -1818,6 +2079,12 @@ prints.
 | `@stat:growth-t/effect/full` | *d* = −7.70 (95% CI −12.3 to −3.13), the test's effect size; `/effect` alone prints the number and its CI |
 | `@stat:growth-t/effect/g` | Another of the test's effect sizes, here Hedges' g; `@stat:growth-2way/interaction/effect` gives an effect of a two-way ANOVA |
 | `@stat:growth-anova/trend/full` | slope 0.247 (95% CI −0.0390 to 0.533), *t*(27) = 1.77, *P* = 0.088, with **Test for linear trend** |
+| `@stat:stages-log-rank/trend/full` | χ²(1) = 3.15, *P* = 0.076, a survival test's **Test for trend** |
+| `@stat:cohort-correlations/age:glucose-mm` | 0.583 (95% CI 0.275 to 0.782), a pair of a **Correlation matrix**; `/full` adds *r* and *P* |
+| `@stat:cohort-pca/pc1/variance` | 59.4, the percentage of the variance that PC1 holds; also `pc1/eigenvalue`, `pc1/cumulative` and `pc1/age`, a loading |
+| `@stat:cohort-kmeans/cluster-2/age` | 69.0, the mean age of a k-means cluster; also `cluster-2/n`, its subjects, and `between`, the % of the sum of squares between the clusters |
+| `@stat:peak-flow-agreement/lower` | −78.1, the lower limit of agreement of a Bland–Altman analysis; also `upper`, `sd`, and `bias` with its CI |
+| `@stat:cycle-fractions/control/g2-m` | 18.4% (95% CI 15.2 to 22.0%), a part's percentage of a whole by **Fraction of total**; with one whole, `@stat:cycle-fractions/g2-m` |
 | `@data:growth/hypoxia` | 32.8 ± 1.5, the group as **Values in the text** sets |
 | `@data:growth/hypoxia/n` | 4 (also `mean`, `sd`, `sem`, `median`, `min`, `max`) |
 | `@data:cells/knockout/n` | 5 subjects (18 values), for nested data, whose group summaries are of the subjects' means (also `subjects` and `values`) |
@@ -1988,6 +2255,7 @@ With a journal chosen, the bar also counts the parts of its submission checklist
 | *In fig:x, marks that moved with panel y stay where they are…* | Labels, arrows or shapes move with a panel the figure no longer has | In **Arrange panels**, choose the panel they belong to under **Moves with**, or **The page** |
 | *res-x uses shapes, … which need format 2, but project.yaml says format 1* | Keys of format 2 typed into the module file of a format-1 paper; version 1.0 would print the figure without them | Save the module in the app, which raises the format, or write `format: 2` in project.yaml |
 | *res-x uses curves fitted to data, Deming regression, datasets made from the fitted values of each series, and graphs of residuals, which need format 3, but project.yaml says format 2* | A curve fit, a Deming regression, a dataset of a fit's values or a residuals graph typed into the module file of a paper of an earlier format; version 1.2 would open the paper and fail to read it | Save the module in the app, which raises the format, or write `format: 3` in project.yaml |
+| *res-x uses XY tables of means, … which need format 4, but project.yaml says format 3* | An XY table of means, the lognormality test, the error bars `iqr` or `geometric-sd`, or a transform step of 1.4 typed into the module file of a paper of an earlier format; version 1.3 would open the paper and fail to read them | Save the module in the app, which raises the format, or write `format: 4` in project.yaml |
 | *fig:x prints at 180 dpi at 89mm wide…* | The picture has too few pixels for the figure's printed width; journals ask for 300 dpi | Export the image larger, or use a PDF or SVG |
 | *ROS appears in res-x before it is defined…* (or *is defined again*, *is defined in res-x and used nowhere after*, *uses WGS without defining it*) | An abbreviation is used before its definition, defined twice, defined and not used again, or used without a definition | Define it where the paper first uses it, as "reactive oxygen species (ROS)", and use it after; or write the words out (see [Check the writing for consistency](#check-the-writing-for-consistency)) |
 | *res-x writes “5mM”…* (or *with the letter u*, *degrees Celsius both as…*) | A number set against its unit, a u for micro, or a unit written two ways | Put a space between the number and the unit, use µ, and write each unit one way |

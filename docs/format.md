@@ -100,9 +100,22 @@ copied to `.modpaper/upgrades/<time> format <number>/`, and version 1.2 then lea
 paper without a fit keeps its format. A paper whose modules hold a fit, typed in by hand, is
 reported until project.yaml says `format: 3`.
 
+**Format 4** adds an `xy` table entered as means (`entered:` on an `xy` dataset), the
+`lognormality` test, the error bars `iqr` and `geometric-sd`, the transform steps of X,
+curves, z-scores, pruning and transposing, tables of many variables (`table: variables`) with
+their `scatter`, `roc`, `forest`, `heatmap`, `scree`, `biplot` and `residuals` graphs and their
+regressions, `multifactor-anova`, `correlation-matrix`, `pca`, `hierarchical-clustering` and
+`kmeans`, `simple-logistic`, `gehan-wilcoxon`, `trend: true` on a survival test,
+`bland-altman` with its graph, and tables of parts of a whole (`table: parts`) with their `pie`,
+`donut` and `parts-bar` graphs, `fraction-of-total` and `goodness-of-fit` (see
+[Data, tests and graphs](#data-tests-and-graphs)). Version 1.3 cannot read them, so a paper
+becomes format 4 as a module first saves one, as for format 3, and version 1.3 then leaves it
+closed. A paper whose modules hold them, typed in by hand, is reported until project.yaml says
+`format: 4`.
+
 The tests open a paper made with each format, kept in `packages/core/test/format-1/`,
-`format-2/` and `format-3/`, and check that each reads as it did when it was frozen. The format-3
-paper gains the keys of 1.3's later steps until 1.3 ships.
+`format-2/`, `format-3/` and `format-4/`, and check that each reads as it did when it was
+frozen. The format-4 paper gains the keys of 1.4's later steps until 1.4 ships.
 
 ### Live editing
 
@@ -352,16 +365,18 @@ datasets:
     file: growth.xlsx          # .csv, .tsv, .xlsx or .pzfx in the module's folder
     sheet: Hypoxia             # optional: a sheet, or a Prism data table by its title
     range: A1:D12              # optional: only these cells
-    table: column              # column | grouped | xy | survival | contingency | nested
+    table: column              # column | grouped | xy | survival | contingency | nested | variables
     shape: wide                # wide (default) | long, with its columns named by role:
     # columns: { group: Strain, y: Weight }
     paired: false              # rows are matched subjects: paired or repeated measures
     exclude: [B4]              # cells left out of graphs and tests
     summary: mean ± sd         # how @data: prints a group
     n: mice                    # optional: what n counts, for @stat:…/n and the Methods
-    entered: mean-sd-n         # optional: each group's mean, SD and n (mean-sem-n with SEMs)
+    entered: mean-sd-n         # optional: each group's or X's mean, SD and n (mean-sem-n with SEMs)
     formulas:                  # optional: calculated columns, after the file's own
       - { name: Ratio, of: B / A }
+    # variables:               # a table of many variables: the columns whose kind is set
+    #   - { name: Stage, kind: category, reference: I }
     transform: [log10]         # optional: steps applied in order before graphs and tests
     tests:
       - id: stat:growth-anova
@@ -374,16 +389,44 @@ figures:
     graph:
       data: data:growth
       kind: dot                # see the table of graphs below
-      error: sd                # sd | sem | ci95 | range | none
+      error: sd                # sd | sem | ci95 | range | iqr | geometric-sd | none
       points: true             # each value as a point; on an XY graph, each replicate behind its mean (default off)
       size: [60, 45]           # millimeters; default 60 × 45; a panel's frame sets it instead
       y: { title: "OD~600~", min: 0 }
       show: [stat:growth-anova]   # tests drawn as brackets (comparisons) or lines (fits)
       marks: stars             # stars (default) | p
+      # horizontal: true       # bars, dots, boxes and violins across (see Graph layouts)
       style:                   # optional: the graph's own style, in place of the paper's
         symbols: [circle, open-square]
         fill: outline
 ```
+
+**Graph layouts.** A grouped graph's `arrange:` stands its bars or dots `interleaved` (side by
+side in each row, the default), `separated` (a block for each data set, with a bar for each row
+in the row's color) or `stacked` (grouped bars only: each row's means stacked in one bar, with
+each segment's error bar at its top; with `percent: true`, each row's segments as percentages of
+the row's total, without error bars). `horizontal: true` draws bars, dots, boxes, violins and
+counts across, with the categories down the left, the values along the bottom and the brackets
+at the right. A stacked graph draws no brackets. An axis's `break: [50, 400]` leaves out the
+values from 50 to 400 of a linear axis, which is drawn in two segments with the lower one taking
+`share:` of its length (default 2/3): a bar or an error bar across the break is drawn in two
+pieces, and a value in the break is drawn at it. `y:` takes a break on the graphs of groups and
+of XY tables, and `x:` on XY graphs. A survival graph's `atRisk: true` draws the number at risk
+under its time axis: a row for each group, counting under each tick the subjects whose time is
+at or past it. On an XY graph, `right: [Glucose]` draws the series it names
+against a right Y axis, which `y2:` sets as `y:` sets the left one: its title (by default the
+name of its one series), its limits, a log scale and a break. Version 1.3 passes over these keys,
+as over any key it does not know, and draws the graph side by side, upright, unbroken, with one
+Y axis and without the number at risk, so they keep the paper's format.
+
+**Several datasets on one graph.** `groups:` names the groups or series a graph draws, in order:
+by default all of them, in the data's order. `with: [data:knockout]` draws the groups or series of
+other datasets of the module after the dataset's own, as Prism adds a data set to a graph, each
+in the next color; `show:` can name their tests too, such as a curve fit of each file, and
+`groups:` can name and order every group or series the graph draws. A dataset read as another
+kind of table, or as means where the graph's holds each value, is left out, as is a series whose
+name the graph already draws. Column, grouped, XY and survival tables join this way. Version 1.3
+passes over `with:` and draws the dataset's own series.
 
 **Tables.** A `wide` table has a column for each group, as in Prism: the first row holds the
 groups' names, and each row below holds one value of each group (one subject, with `paired:
@@ -394,12 +437,14 @@ NA, N/A, #N/A or NaN is left out, as R leaves it out. The kinds of table:
 
 | `table` | Wide layout | Graphs (`kind`) | Tests (`test`) |
 |---|---|---|---|
-| `column` | a column per group | `bar`, `dot`, `box`, `violin`, `before-after`, `qq`, `histogram`, `estimation` | `welch-t`, `student-t`, `paired-t`, `one-sample-t`, `mann-whitney`, `wilcoxon`, `one-sample-wilcoxon`, `anova`, `welch-anova`, `rm-anova`, `kruskal-wallis`, `friedman`, `normality`, `equal-variance`, `descriptive`, `outliers`, `ratio-paired-t`, `ks-two-sample`, `brown-forsythe-anova` |
+| `column` | a column per group | `bar`, `dot`, `box`, `violin`, `before-after`, `qq`, `histogram`, `estimation`, `bland-altman` | `welch-t`, `student-t`, `paired-t`, `one-sample-t`, `mann-whitney`, `wilcoxon`, `one-sample-wilcoxon`, `anova`, `welch-anova`, `rm-anova`, `kruskal-wallis`, `friedman`, `normality`, `equal-variance`, `descriptive`, `outliers`, `ratio-paired-t`, `ks-two-sample`, `brown-forsythe-anova`, `bland-altman` |
 | `grouped` | row titles in column A; each group's replicates in columns under its name | `grouped-bar`, `grouped-dot`, `volcano` | `two-way-anova`, `rm-two-way-anova`, `descriptive`, `row-t` |
-| `xy` | X in column A; each series' replicates in columns under its name; a row with Y and no X, its name in column A or none, is an unknown that a curve fit reads | `xy`, `residuals` | `pearson`, `spearman`, `linear-regression`, `dose-response`, `fit`, `auc` |
-| `survival` | time in column A; a column per group with 1 for an event and 0 for censored | `survival` | `log-rank` |
+| `xy` | X in column A; each series' replicates in columns under its name; a row with Y and no X, its name in column A or none, is an unknown that a curve fit reads | `xy`, `residuals` | `pearson`, `spearman`, `linear-regression`, `dose-response`, `fit`, `auc`, `simple-logistic` |
+| `survival` | time in column A; a column per group with 1 for an event and 0 for censored | `survival` | `log-rank`, `gehan-wilcoxon` |
 | `contingency` | row titles in column A; a column per outcome, with counts | `counts` | `fisher`, `chi-square`, `mcnemar`, `chi-square-trend` |
 | `nested` | a column per subject under its group's title, which a blank title continues; an optional second row names the subjects | `nested-dot` | `nested-t`, `nested-anova` |
+| `variables` | a row per subject and a column per variable, each named in row 1; an optional first column names the subjects | `scatter`, `roc`, `forest`, `heatmap`, `scree`, `biplot`, `residuals` | `multiple-regression`, `logistic-regression`, `poisson-regression`, `cox-regression`, `multifactor-anova`, `correlation-matrix`, `pca`, `hierarchical-clustering`, `kmeans` |
+| `parts` | a part on each row, its name in column A; a column per whole, such as a sample, under its title | `pie`, `donut`, `parts-bar` | `fraction-of-total`, `goodness-of-fit` |
 
 A test's `groups` names the groups (or series) it reads, in order; by default it reads all of
 them. `compare` follows a test of three or more groups: `tukey`, `dunnett` (against `control`, by
@@ -680,6 +725,260 @@ their own with a tick at the subject's mean, alternately filled and open, the me
 subjects' means across each group, and the error bar of the subjects' means to their right;
 `points: false` draws each subject's mean alone.
 
+**Tables of many variables** hold a row per subject, such as a patient or an animal, and a column
+per variable measured on it, as Prism's multiple variables tables hold them: each column's name
+in row 1, and below, each subject's values. Each column is read as `number`, `category` or
+`binary` (yes or no), from its values: a column of numbers is a number, a column of 0 and 1, of
+yes and no, of true and false, of positive and negative or of present and absent is yes or no, and
+a column of words is a category, whose levels keep the order in which they first appear. A
+column mostly of numbers is a number, and its other words are reported and left out. A first
+column of words that names each row once names the subjects (`id`); without one, a subject is
+named by its row, such as Row 4. `variables:` sets a column's `kind` by its name, and its
+`reference`: the level of a category that the others are compared with, the first by default,
+or the value of a yes-or-no column that counts as no. A yes-or-no column set as such may hold any
+two values. An empty cell, NA or an excluded cell is missing, and a subject keeps its other
+values. The table has one layout, so `shape:` does not apply, and the transform steps do not
+apply to it. The `scatter` graph draws one variable against another, a point for each subject
+with both values: `x: { variable: Age }` and `y: { variable: Glucose }` name them (by default
+the first two variables of numbers, then of yes and no), and `by: Sex` colors the points by the
+levels of a category or a yes-or-no variable, with a legend. Each axis takes a title, limits, a
+log scale and a break, as an XY graph's do, its title being the variable's name by default.
+
+**Multiple linear regression.** `multiple-regression` fits an `outcome`, a variable of numbers,
+to its `predictors` by least squares, as R's `lm` fits them, on the subjects with a value of
+each; the result says how many were left out. Without `predictors`, every other variable of the
+table predicts it, and without `outcome`, the last variable of numbers is the outcome. A number
+enters the model as it is, a yes-or-no variable as 1 for yes, and a category as a term for each
+of its levels but the reference, compared with the reference. `interactions:` lists the pairs of
+predictors whose effects depend on each other, such as `[[Age, Sex]]`, which adds the product of
+their terms. The result gives each term's coefficient with its 95% CI and its t test, R² and the
+adjusted R², the SD of the residuals, and the F test of the whole model, which is the test's P.
+The variance inflation factors of the predictors, the generalized ones of a category as car's
+`vif` gives them, say how much each predictor overlaps the others; a note names any above 5,
+reading a category's as GVIF^(1/df), the scale of one term's VIF. With interactions the factors
+say little, and the result leaves them out. Each predictor that no interaction contains is tested
+by dropping it from the model, as R's `drop1` tests it: an F test here, and a likelihood-ratio
+test in the regressions below, of all of a category's terms at once.
+
+```yaml
+tests:
+  - id: stat:glucose-model
+    test: multiple-regression
+    outcome: Glucose (mM)
+    predictors: [Age, Sex, Stage, Smoker]
+    interactions: [[Age, Sex]]
+```
+
+`@stat:id` prints the model's P, `@stat:id/full` its F test, and `@stat:id/r2` R². A term is
+cited by its key: a predictor's name in lower case, with words joined by hyphens, as
+`@stat:glucose-model/age` cites Age's coefficient with its CI; a category's level after a slash,
+as `@stat:glucose-model/sex/f`; and an interaction as its terms joined by a colon, as
+`@stat:glucose-model/age:sex/f`. `/p` after a term's key prints its P, and `/full` its
+coefficient, CI, t test and P, as β = −0.481 (95% CI −0.856 to −0.105), *t*(23) = −2.65, *P* =
+0.014. The test's card lists each term with its key. `@stat:id/stage/test` prints the test of a
+predictor, by its key, or of an interaction, by its two keys joined by a colon, such as *F*(2, 23)
+= 8.97, *P* = 0.0013.
+
+**Logistic and Poisson regression.** `logistic-regression` models an outcome of yes or no, and
+`poisson-regression` an outcome that counts events, whole numbers of 0 or more, each on its
+`predictors` and `interactions` as above, by maximum likelihood, as R's `glm` fits them. Without
+`outcome`, the last yes-or-no variable, or the last variable of numbers, is the outcome. A term's
+estimate is its odds ratio (logistic) or rate ratio (Poisson), the exponent of its coefficient,
+with the 95% CI from the profile likelihood, as R's `confint` gives it, and the Wald z test of the
+coefficient, as R's `summary` gives it; `/full` prints OR = 0.745 (95% CI 0.132 to 3.92), *z* =
+−0.346, *P* = 0.73. The test's P is the likelihood-ratio test of the model against one with no
+predictors. A logistic model adds the area under its ROC curve (`@stat:id/auc`), with DeLong's
+95% CI as R's pROC gives it, and Tjur's R² (`tjur-r2`); a Poisson model its dispersion, the
+Pearson χ² over its degrees of freedom, which a note flags above 1.5; and both the AIC (`aic`). A
+note also says when fewer than 10 subjects of the rarer outcome come to each term, and when a
+predictor separates the outcomes, so that the fitted probabilities reach 0 or 1. The `roc` graph
+draws the ROC curve of the logistic regressions its `show:` names, or else of every one of its
+dataset, over the diagonal of a model that predicts nothing.
+
+**Cox regression.** `cox-regression` models the time to an event: `outcome` names the event, a
+yes-or-no variable whose yes is the event and whose no is a time censored before it, and `time`
+the time to the event or to the end of follow-up. Without them, the variables whose names say so
+are read, such as Died and Days, or else the last yes-or-no variable is the event. It fits each
+predictor by partial likelihood, as R's `coxph` fits it, with Efron's method for tied times. A
+term's estimate is its hazard ratio with the Wald 95% CI and z test, as R's `summary` gives them;
+`/full` prints HR = 1.93 (95% CI 0.762 to 4.87), *z* = 1.39, *P* = 0.17. The test's P is the
+likelihood-ratio test of the model, each predictor is tested by dropping it, as above, and the
+result adds the number of events (`events`), the concordance (`concordance`, Harrell's C, as R's
+`concordance` gives it) and the AIC. Whether each hazard ratio stays the same over the follow-up
+is tested as R's `cox.zph` tests it, against a coefficient that changes with the Kaplan–Meier
+estimate: `@stat:id/ph` prints the test of the model, and `@stat:id/sex/ph` a predictor's. Notes
+say when one of them fails, when fewer than 10 events come to each term, and when a hazard ratio
+runs off to 0 or infinity because no subject on one side of a predictor has the event.
+
+```yaml
+tests:
+  - id: stat:survival-model
+    test: cox-regression
+    time: Days
+    outcome: Died
+    predictors: [Age, Sex, Stage]
+```
+
+The `forest` graph draws the terms of a regression, the first its `show:` names or else the
+dataset's first: each term's estimate as a square, with its 95% CI as a line and its value on the
+right, beside a dashed line of no effect, at 1 on a logarithmic axis for odds, rate and hazard
+ratios and at 0 for a linear model's coefficients. The `residuals` graph of a table of many
+variables draws a multiple linear regression's residuals against its fitted values.
+
+**Multifactor ANOVA.** `multifactor-anova` compares the outcome, a number variable named by
+`outcome` (by default the last), across the groups its factors set: `predictors` names the
+factors, each a category or a yes-or-no variable (by default every one). Each effect, the main
+effect of a factor or the interaction of several, is tested by its type III sum of squares with
+sum-to-zero contrasts, as R's `car::Anova(type = 3)` gives it; `order: 2` keeps the interactions
+of up to two factors, and `order: 1` the main effects alone (by default every interaction). An
+effect is cited by its factors' keys joined by colons, `@stat:id/sex:diet/full` printing *F*(2,
+315) = 7.92, *P* = 0.00044, and `@stat:id/sex/effect` its partial η² with the 95% CI that R's
+effectsize gives. The test's P is the F test of the whole model, and the result adds `r2` and
+`sd`, the SD of the residuals. An interaction with a combination of levels that no subject has
+cannot be estimated: the test says which, and a lower `order` leaves it out.
+
+```yaml
+tests:
+  - id: stat:mass-anova
+    test: multifactor-anova
+    outcome: Body mass (g)
+    predictors: [Species, Sex, Year]
+```
+
+**Correlation matrix.** `correlation-matrix` correlates each pair of the number variables that
+`predictors` names (by default every one), as R's `cor.test` does: Pearson's r with its 95% CI
+from Fisher's z, or with `method: spearman`, Spearman's ρ, whose P is exact for up to 1290
+subjects without ties in the ranks and otherwise from the t approximation, as R gives it. Each
+pair counts the subjects with a value of both, and a note says when the pairs' n differ. A pair is
+cited by its variables' keys joined by a colon, in either order: `@stat:id/age:glucose-mm` prints
+r with its CI, `/p` its P, and `/full` both, *r* = 0.583 (95% CI 0.275 to 0.782), *P* = 0.00091.
+The test has no P of its own, so `@stat:id` alone asks for a pair.
+
+```yaml
+tests:
+  - id: stat:cohort-correlations
+    test: correlation-matrix
+    predictors: [Age, Glucose (mM), Dose (mg)]
+```
+
+The `heatmap` graph draws a correlation matrix, the first its `show:` names or else the
+dataset's first: a cell for each pair, colored from the graph's first color at −1 through white
+at 0 to its second at +1, with r printed in each cell where it fits, and a color bar.
+
+**Principal component analysis.** `pca` finds the principal components of the number variables
+that `predictors` names (by default every one), on the subjects with a value of each, as R's
+`prcomp` does: each standardized to a mean of 0 and an SD of 1, or with `standardize: false` only
+centered. It keeps the components whose eigenvalue is above 1, Kaiser's rule (above the mean
+eigenvalue when only centered), or the first `components`. A component's sign is arbitrary, so
+each is turned to make its largest coefficient positive. Each component is cited by its key, `pc1`,
+`pc2` and so on: `@stat:id/pc1/eigenvalue`, `/pc1/variance` (its percentage of the variance),
+`/pc1/cumulative` (that of it and those before it), and `/pc1/age`, the loading of a variable, its
+coefficient times the square root of the eigenvalue. The test has no P.
+
+```yaml
+tests:
+  - id: stat:cohort-pca
+    test: pca
+    predictors: [Age, Glucose (mM), Days]
+    components: 2
+```
+
+The `scree` graph draws each component's eigenvalue, the components kept filled and the rest
+open, with a dashed line at the cut of Kaiser's rule. The `biplot` graph draws each subject's
+scores on PC1 and PC2, colored by the category `by:` names, with each variable's loadings on the
+two as an arrow from the origin, scaled to the spread of the scores. Each draws the first PCA its
+`show:` names, or else the dataset's first. Without `by:`, a biplot whose `show:` also names a
+k-means clustering, or a hierarchical clustering cut into clusters, colors each subject by its
+cluster.
+
+**Clustering.** `hierarchical-clustering` joins the subjects with a value of each number variable
+that `predictors` names (by default every one), by Euclidean distance between their values, each
+standardized to a mean of 0 and an SD of 1 or, with `standardize: false`, as it is, as R's
+`hclust` does. `method` sets the linkage: `complete` (the default), `average`, `single` or `ward`,
+R's `ward.D2`. It clusters the variables too, on the same values, for the heat map's columns.
+`clusters: k` cuts the subjects' tree into k clusters, numbered as R's `cutree` numbers them, in
+the order their first subjects appear in the table. `kmeans` divides the subjects into `clusters`
+clusters (2 by default) by Lloyd's algorithm from 25 starts chosen by k-means++, keeping the start
+with the least sum of squares within the clusters, numbered in the order their first subjects
+appear. Each cluster is cited by its key, `cluster-1` and so on: `@stat:id/cluster-1/n` prints its
+number of subjects, and for k-means `@stat:id/cluster-1/age` its mean of a variable, in the
+variable's units, and `@stat:id/between` the percentage of the sum of squares between the
+clusters. Neither test has a P.
+
+```yaml
+tests:
+  - id: stat:cohort-clusters
+    test: hierarchical-clustering
+    predictors: [Age, Glucose (mM), Days, Dose (mg)]
+    method: average
+    clusters: 3
+```
+
+The `heatmap` graph of a hierarchical clustering draws a row for each subject and a column for
+each variable, each in the order of its tree, with each cell's value colored on a scale through
+white at 0 when standardized, and from white up when not; the subjects' tree runs down the left,
+the variables' across the top, and a strip of the clusters' colors, with a key, beside the rows.
+A heat map draws the first correlation matrix or hierarchical clustering its `show:` names, or
+else the dataset's first.
+
+**Bland–Altman analysis.** `bland-altman` compares two methods that measured the same samples:
+the two groups of a column table whose rows are matched (`paired: true`), each sample on a row.
+For each sample it takes the difference, the first group less the second, or with `method: ratio`
+their ratio, or with `method: percent` their difference as a percentage of their average, as
+Prism's Bland–Altman analysis does. The bias is the mean of these, with its 95% CI from the t
+distribution, and the 95% limits of agreement are the bias ± 1.96 SD. `@stat:id` prints the bias
+with its CI, as `@stat:id/bias` does without its name; `/sd` prints the SD, and `/lower` and
+`/upper` the limits. The test has no P.
+
+```yaml
+datasets:
+  - id: data:peak-flow
+    file: peak-flow.csv
+    table: column
+    paired: true
+    tests:
+      - { id: stat:peak-flow-agreement, test: bland-altman }
+```
+
+The `bland-altman` graph draws each sample's difference, ratio or % difference against the average
+of its two values, with a solid line at the bias, dashed lines at the limits of agreement, each
+named at the right with its value, and a dotted line at no difference. It draws the first
+Bland–Altman analysis its `show:` names, or else the dataset's first.
+
+**Parts of a whole.** A `parts` table holds a part on each row, its name in column A, and a whole
+in each column, such as the cells counted in each phase of the cell cycle in each sample, as
+Prism's parts of whole table holds them. An empty cell, or a value below 0, counts as 0, the
+latter with a warning. `fraction-of-total` gives each part's percentage of its whole, of each
+whole its `groups` name or of every one, and when every value is a whole number, each
+percentage's 95% CI by Wilson's score method, as R's `prop.test(x, n, correct = FALSE)` gives it.
+`@stat:id/whole/part` prints a percentage with its CI and its % sign, or `@stat:id/part` with one
+whole, each name in its key form. `goodness-of-fit` is the chi-square goodness-of-fit test of one
+whole's counts, the first its `groups` names or the table's first, against `expected:`, a
+proportion for each part in the table's order, relative to their sum, or against equal
+proportions without it, as R's `chisq.test(x, p = )` runs it. `@stat:id/full` prints χ² with
+its df and P, and `@stat:id/part/expected` a part's expected count.
+
+```yaml
+datasets:
+  - id: data:cell-cycle
+    file: cell-cycle.csv
+    table: parts
+    tests:
+      - { id: stat:cycle-fractions, test: fraction-of-total }
+      - { id: stat:cycle-fit, test: goodness-of-fit, groups: [Treated], expected: [60, 20, 20] }
+```
+
+The `pie` graph draws a pie of each whole its `groups` name, or of every one, side by side, each
+under its name, each part a slice clockwise from the top in the table's order with its
+percentage in it, or beside the pie with a line to the slice when the slice is too thin, and a
+key of the parts. `donut` draws a ring in place of each pie, and `parts-bar` a bar of each whole
+with its parts stacked to 100%, which `horizontal: true` draws across.
+
+`simple-logistic` models an XY table's Y, 0 for no and 1 for yes, on its X: the odds ratio for a
+unit of X (`@stat:id/estimate`), with its profile-likelihood CI, the likelihood-ratio test, and
+the area under the ROC curve (`@stat:id/auc`). Shown on the graph, it draws the probability of a
+yes as a curve through the points.
+
 **Repeated measures with missing values.** Repeated-measures ANOVA needs a value of every subject
 in every condition. With a value missing, `rm-anova` and `rm-two-way-anova` fit a mixed-effects
 model in its place, which keeps every value, and their result says so: `y ~ condition + (1 |
@@ -706,7 +1005,11 @@ the SD over the mean, and the geometric mean's CI as the CI of the mean of the l
 back. `normality` takes a `method`: `shapiro` (Shapiro–Wilk, the default), `dagostino`
 (D'Agostino–Pearson omnibus K², from 8 values), `anderson` (Anderson–Darling, as R's
 `nortest::ad.test`, from 8 values) or `ks` (Kolmogorov–Smirnov with the Lilliefors P value, as
-`nortest::lillie.test`, from 5 values). `outliers` marks outliers in each group, with `method:
+`nortest::lillie.test`, from 5 values). `lognormality` runs the same `method` on the natural
+logs of each group's values, which must all be above 0, as Prism's lognormality test does, and
+weighs a lognormal distribution against a normal one: the likelihood of the values under each,
+fitted by maximum likelihood, gives the probability of each, which `@stat:id/group/lognormal`
+and `@stat:id/group/normal` cite. `outliers` marks outliers in each group, with `method:
 rout` (the default) or `grubbs`, for the author to add to the dataset's `exclude` list:
 
 ```yaml
@@ -789,6 +1092,13 @@ their order: the contrast of the scores 1, 2, …, k, centered, over its sum of 
 estimates the slope of the means per group, tested on the ANOVA's pooled SD and degrees of
 freedom (its t and P are those of the linear polynomial contrast in R's emmeans).
 
+A survival table's `log-rank` is the Mantel–Cox test, and `gehan-wilcoxon` the
+Gehan–Breslow–Wilcoxon test, which weights each time of death by the number still at risk, so
+that the early deaths count the most. `trend: true` on either adds a test for trend across three
+or more groups in their order: the groups scored 1, 2, …, k against each group's observed less
+expected deaths and their covariance, a χ² on 1 degree of freedom (on the log-rank test, the
+test for trend of SAS's LIFETEST). The order is the dataset's, or the test's `groups:`.
+
 Three of the tests, in more detail:
 
 - `brown-forsythe-anova`: Brown and Forsythe's ANOVA of means (1974), for groups with unequal
@@ -841,8 +1151,8 @@ a `welch-t`, `student-t` or `paired-t`), or else from Welch's t test of its firs
 Paired values are joined subject by subject. *Figures for submission* adds each graph's data
 file to the zip, as it does a figure's `data:` files.
 
-**Means with SD or SEM and n.** `entered: mean-sd-n` (or `mean-sem-n`) reads a `column` or
-`grouped` table in the wide layout as summaries: each group's title over three columns that hold
+**Means with SD or SEM and n.** `entered: mean-sd-n` (or `mean-sem-n`) reads a `column`,
+`grouped` or `xy` table in the wide layout as summaries: each group's title over three columns that hold
 its mean, its SD (or SEM) and its n, as Prism's "Mean, SD, N" subcolumns lay them out. A row under
 the titles may name the three columns, Mean, SD (or SEM) and N, in any order. A column table
 reads one row; a grouped table reads a row for each row title in column A. A Prism table entered
@@ -853,6 +1163,13 @@ they run on values with those means, SDs and n: `welch-t`, `student-t`, `one-sam
 `holm`, `bonferroni`, `bh` or `none`, `welch-anova`, and `two-way-anova`. A test that ranks,
 pairs or reads each value names what it needs. `@data:` prints each group as entered: mean ± SD,
 or mean ± SEM for SEMs, and a median, quartile or range names what it needs.
+
+An `xy` table of summaries holds X in column A and a row for each X, with each series' title over
+its mean, SD (or SEM) and n; a row without an X is left out. An `xy` graph draws the means with
+their error bars. `fit`, `linear-regression`, `dose-response`, `pearson` and `auc` run on values
+that have each X's mean, SD and n, which least squares, Pearson's r and the area under the means
+read as they read the values themselves. A fit's checks are the replicates test alone; `robust`,
+`weights` other than `none`, `spearman` and `deming` need each value.
 
 **Formulas** add columns worked out row by row from the file's columns and the formulas before
 them. Each has a `name`, which titles its column and names it in graphs, tests and later
@@ -890,6 +1207,21 @@ table, a data set of a grouped table, a series of an XY table.
 | `fraction` | each value as a fraction of its data set's total |
 | `{ subtract: 0.5 }`, `{ subtract: first-row }`, `{ subtract: Control }` | a value, each column's first value, or a group's mean subtracted |
 | `replicate-means` | one value per row: the mean of a group's replicates in that row (a long column table needs its `subject` column) |
+| `zscore` | each value as (Y − the data set's mean) / its SD; a data set of one value, or of one value repeated, is left out |
+| `x-log10`, `x-ln`, `x-reciprocal` | an XY table's X as log10 X, ln X or 1/X; a point outside the function's domain is left out, and the X title gains log, ln or 1/ |
+| `{ x-multiply: K }`, `{ x-add: K }` | X × K, X + K, such as minutes from hours with `{ x-multiply: 60 }` |
+| `{ smooth: K }` | each X's mean averaged with its K neighbors on each side (1 to 10), fewer at the ends |
+| `derivative` | each series' slope dY/dX at each X: the mean of the slopes to its two neighbors, the one slope at either end; a second `derivative` gives the second derivative |
+| `integral` | each series' area under its curve from the first X to each X, by the trapezoid rule |
+| `{ x-range: [0, 60] }` | only the points with X from 0 to 60 |
+| `{ every: K }` | only every Kth row, from the first (1 to 100) |
+| `transpose` | a grouped table's rows and data sets swapped; a table of matched subjects is read as independent |
+
+The steps of X, `smooth`, `derivative`, `integral` and `x-range` take an XY table, and
+`transpose` a grouped one; on another table the step names the table it needs. `smooth`,
+`derivative` and `integral` work on each series' mean at each X, in the order of X, and leave one
+point per X. A standard curve's unknowns, which have no X, keep their values through the steps of
+X, `x-range` and `every`.
 
 In a long table, `first-row` is each group's first value. A test of transformed values says so
 in its method, and so in `@stat:…/method` and the Methods: "Welch's two-tailed t test on
@@ -897,8 +1229,8 @@ log10-transformed values", "one-way ANOVA on values normalized to each group's s
 largest (100%) value, followed by Tukey's multiple comparisons test". `@data:` prints the
 transformed values. A table of summaries keeps its values as entered.
 
-These three keys keep the paper at format 2. Version 1.1 passes over them, as over any key it
-does not know: it reads the dataset's file as measured values, without its formulas and steps,
+These three keys keep the paper at format 2, and the steps from `zscore` down in the table above
+raise it to format 4. Version 1.1 passes over them, as over any key it does not know: it reads the dataset's file as measured values, without its formulas and steps,
 and so draws and prints that dataset's graphs and results from those values.
 
 A dataset's file is read again whenever it changes, so a workbook saved in Excel updates its
@@ -1020,10 +1352,18 @@ Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf
 | `@stat:genes-rows` | 12 discoveries in 2000 rows | Also `@stat:genes-rows/discoveries`, the number alone |
 | `@stat:outcome-fisher/relative-risk` | 2.00 (95% CI 1.17 to 3.69) | A 2 × 2 table's relative risk, or its `odds-ratio` |
 | `@stat:dose-auc/drug` | 12.4 (95% CI 11.1 to 13.7) | A series' area under the curve, with its CI when it has one; `drug/peaks` counts its peaks, and `drug/peak-2` is the second peak's area |
+| `@stat:glucose-model/sex/f` | −0.481 (95% CI −0.856 to −0.105) | A regression's term, by its key; `/p` prints its P and `/full` adds its test; an odds, rate or hazard ratio for those models |
+| `@stat:glucose-model/stage/test` | *F*(2, 23) = 8.97, *P* = 0.0013 | A predictor's test, dropping it from the model: χ² for a logistic or Poisson model |
+| `@stat:survival-model/ph` | χ²(4) = 4.65, *P* = 0.33 | A Cox model's test of proportional hazards; `sex/ph` a predictor's |
+| `@stat:cohort-correlations/age:glucose-mm` | 0.583 (95% CI 0.275 to 0.782) | A pair of a correlation matrix, in either order; `/p` prints its P and `/full` adds *r* or ρ |
+| `@stat:cohort-pca/pc1/variance` | 59.4 | A component's percentage of the variance; `pc1/eigenvalue`, `pc1/cumulative`, and `pc1/age` for a loading |
+| `@stat:cohort-kmeans/cluster-2/age` | 69.0 | A k-means cluster's mean of a variable; `cluster-2/n` its subjects, as for a cut tree, and `between` the % of the sum of squares between the clusters |
+| `@stat:peak-flow-agreement/lower` | −78.1 | A Bland–Altman analysis's lower limit of agreement; `upper`, `sd`, and `bias` with its CI |
+| `@stat:cycle-fractions/control/g2-m` | 18.4% (95% CI 15.2 to 22.0%) | A part's percentage of a whole by fraction of total; `@stat:id/g2-m` with one whole |
 | `@stat:growth-t/effect` | −7.70 (95% CI −12.3 to −3.13) | The test's main effect size with its CI: d, r, η², ε², φ or V |
 | `@stat:growth-t/effect/full` | *d* = −7.70 (95% CI −12.3 to −3.13) | With its symbol; `effect/g`, `effect/omega2` and the like name another of the test's effect sizes |
 | `@stat:growth-2way/interaction/effect/full` | partial η² = 0.132 (95% CI 0.00147 to 0.295) | The partial η² of an effect of a two-way ANOVA |
-| `@stat:growth-anova/trend/full` | slope 0.247 (95% CI −0.0390 to 0.533), *t*(27) = 1.77, *P* = 0.088 | A one-way ANOVA's test for linear trend (`trend: true`); `/trend` alone prints its P |
+| `@stat:growth-anova/trend/full` | slope 0.247 (95% CI −0.0390 to 0.533), *t*(27) = 1.77, *P* = 0.088 | A one-way ANOVA's test for linear trend (`trend: true`); `/trend` alone prints its P; a survival test's prints χ²(1) = 3.15, *P* = 0.076 |
 | `@data:growth/hypoxia` | 32.8 ± 1.5 | A group, by the dataset's `summary`; very small or large values with a power of ten, as (1.45 ± 0.06) × 10⁻¹¹ |
 | `@data:growth/hypoxia/n` | 4 | Also `mean`, `sd`, `sem`, `median`, `min` and `max` |
 | `@data:cells/knockout/n` | 5 subjects (18 values) | A group of nested data: its summary is of the subjects' means; `subjects` and `values` print each count alone |
