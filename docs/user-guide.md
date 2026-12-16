@@ -2953,8 +2953,10 @@ in a result's folder. The sync service carries it to your co-authors along with 
   where they stood, in the color of whoever wrote what replaced them. The marks stay until you
   next open the module, and the line under the text names the co-authors, for example
   *Highlighted: text Ben added; struck through: text deleted since you last opened this
-  module*. Text changed in another app has a faint dotted gray underline, without a name. When
-  your save meets a co-author's change to the same words, the editor names them too.
+  module*. To read the text without the deleted words, click **Show deletions** above the text,
+  which appears when there are any; the app remembers this setting. Text changed in another app
+  has a faint dotted gray underline, without a name. When your save meets a co-author's change to
+  the same words, the editor names them too.
 - **Show authors.** Click **Show authors** above the text to tint each author's words in their
   color, yours included, with the authors listed under the text. Text without a color was
   written before authors were recorded, or in another app. The app remembers this setting.
@@ -3158,7 +3160,7 @@ SHARED FOLDER  a co-author's change to an open module joins your text at the nex
                red banner "two versions after syncing" → Resolve… → choose where both
                changed → Save merged version (both versions kept in .modpaper/conflicts)
                "new text" on a card: a co-author's words, highlighted in their color once opened,
-               and their deletions struck through
+               and their deletions struck through (Show deletions above the text hides them)
                Show authors (above the text) colors each author's words · Change your name
 
 CITE FROM      Citation → Zotero or EndNote tab → search → Add and cite
