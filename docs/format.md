@@ -47,6 +47,7 @@ graphs:                        # optional: the style of every graph drawn from d
 ```
 
 Affiliations are printed under the author names, numbered (¹, ²) when there is more than one.
+An author with a list of affiliations carries each of their numbers, separated by commas.
 The byline marks a `corresponding` author \*, and the line under the affiliations reads
 "\*Correspondence:" with each corresponding author's name and `email`. Authors with
 `equalContribution` are marked †, with the note "†These authors contributed equally to this
@@ -383,6 +384,9 @@ datasets:
         test: anova
         compare: tukey         # comparisons after a test of three or more groups
         # mixed: true          # repeated measures: a mixed-effects model (see below)
+        # ddf: satterthwaite   # a mixed-effects model: kenward-roger | satterthwaite | legacy
+        # variance: negative   # a variance between subjects of zero: restrict | remove | negative
+        # sphericity: true     # repeated-measures ANOVA without the Greenhouse–Geisser correction
 figures:
   - id: fig:growth
     caption: Growth under hypoxia. Mean ± s.d., n = 5.
@@ -713,14 +717,15 @@ independent, so the column tests, which count each value as a subject, are not o
 and n has two levels, which the tests, the graph and `@data:` name. `nested-t` (two groups) and
 `nested-anova` (two or more) fit a linear mixed model with the group as a fixed effect and a
 random intercept for each subject, as Prism's nested t test and nested one-way ANOVA fit it (R:
-`lmer(y ~ group + (1 | subject))`), by REML, with Satterthwaite's degrees of freedom (lmerTest's
-method). Their n is the number of subjects in each group, and the results say the number of
+`lmer(y ~ group + (1 | subject))`), by REML, with Kenward and Roger's degrees of freedom
+(pbkrtest's method, and Prism 11.2's default; see **Choices of a mixed-effects model** below).
+Their n is the number of subjects in each group, and the results say the number of
 values too. `nested-anova` compares the groups' means from the model with `tukey` (the default),
 `dunnett`, `holm-sidak`, `sidak`, `holm`, `bonferroni`, `bh` or `none`, each comparison on its
 own degrees of freedom, as emmeans gives them. The results add the SD between subjects and its
 share of the variance, and a likelihood ratio test of whether the subjects differ. When the
-subjects' variance is estimated as zero (a singular fit), the result says so, and the test treats
-the values as independent. The `nested-dot` graph draws each subject's values in a column of
+subjects' variance is estimated as zero (a singular fit), the result says so, and `variance:`
+chooses what the model does then. The `nested-dot` graph draws each subject's values in a column of
 their own with a tick at the subject's mean, alternately filled and open, the mean of the
 subjects' means across each group, and the error bar of the subjects' means to their right;
 `points: false` draws each subject's mean alone.
@@ -983,16 +988,45 @@ yes as a curve through the points.
 in every condition. With a value missing, `rm-anova` and `rm-two-way-anova` fit a mixed-effects
 model in its place, which keeps every value, and their result says so: `y ~ condition + (1 |
 subject)` for one factor, and `y ~ group * row + (1 | subject)` for two, with type III F tests
-on Satterthwaite's degrees of freedom, as lmerTest's `anova` gives them; the result lists the
+on Kenward and Roger's degrees of freedom, as lmerTest's `anova` gives them with
+`ddf = "Kenward-Roger"`; the result lists the
 F tests of the fixed effects and the variances, as Prism's mixed-effects analysis does. `mixed: true` fits the model on complete data too, where
 its F test of the repeated factor equals the uncorrected repeated-measures F; `mixed: false`
 keeps repeated-measures ANOVA, which leaves out each subject with a missing value (one factor)
 or asks for complete data (two factors). Without a value missing and without `mixed`, the
 results are those of repeated-measures ANOVA, with the Greenhouse–Geisser correction for one
-factor. The model's comparisons are t tests of its means, each on its own degrees of freedom:
+factor, which `sphericity: true` leaves out. The model's comparisons are t tests of its means, each on its own degrees of freedom:
 after one factor, every pair of conditions with `holm` (the default), `holm-sidak`, `sidak`,
 `bonferroni`, `bh` or `none`; after two, the groups within each row, with `sidak` (the default),
 `holm-sidak`, `holm`, `bonferroni`, `bh` or `none`, corrected over every row together.
+
+**Choices of a mixed-effects model.** The tests that fit a mixed-effects model (`nested-t`,
+`nested-anova`, and `rm-anova` and `rm-two-way-anova` when they fit the model) take two keys,
+the choices Prism 11.2 offers:
+
+- `ddf:` the denominator degrees of freedom. `kenward-roger` (the default) adjusts cov(β) and
+  chooses the degrees of freedom by Kenward and Roger's method, from the expected information, as
+  pbkrtest's `KRmodcomp` and emmeans' `lmer.df = "kenward-roger"` give them; `satterthwaite` keeps
+  cov(β) and takes Satterthwaite's degrees of freedom from the observed information, as lmerTest
+  gives them, and as Modular Papers 1.4.1 and earlier computed every such test; `legacy` takes
+  the F or t of `satterthwaite` on whole numbers from the design, as Prism did before 11.2: the
+  subjects less the groups for the nested tests, and for repeated measures the values less the
+  fixed effects less the subjects' degrees of freedom, with the subjects less the groups for the
+  groups' effect of `rm-two-way-anova`. Every comparison takes the test's number under `legacy`,
+  and a number of its own under the others. On complete, balanced data the three agree. The
+  test's method names the one used, as in *mixed-effects model, REML, Kenward and Roger's degrees
+  of freedom*.
+- `variance:` what the model does when the subjects' variance is estimated as zero. `restrict`
+  (the default) keeps the term at zero, as lme4 does; `remove` drops it, so the tests are those of
+  ordinary least squares on n − p degrees of freedom, whatever `ddf` says, and the notes say so;
+  `negative` lets the variance fall below zero, down to the bound −σ²/k of the largest subject's
+  k values, as SAS's `NOBOUND` does. On complete, balanced data `negative` gives the results of
+  classical ANOVA. Where the variance is above zero, the three give the same result.
+
+`sphericity: true` on `rm-anova` of complete subjects tests on (k − 1, (n − 1)(k − 1)) degrees of
+freedom, without the Greenhouse–Geisser correction; the notes still give ε. Versions 1.4.1 and
+earlier pass over these three keys, and compute the tests on Satterthwaite's degrees of freedom
+with the variance kept at zero and the Greenhouse–Geisser correction.
 
 **Distributions.** `descriptive` describes each group of a column table, or each cell of a
 grouped table: n, mean, SD, SEM, the 95% CI of the mean, median, 25th and 75th percentiles,
@@ -1445,6 +1479,7 @@ title: Hypoxia rewires central metabolism in Escherichia coli
 subtitle: ...                  # optional
 runningTitle: Hypoxia and metabolism in E. coli   # optional; the short title in page headers
 authors: [...]                 # optional, overrides project.yaml
+authorLayout: horizontal       # optional; vertical (default): one author per line; horizontal: all on one line
 date: 2026-11-27               # optional
 abstract: ...                  # optional; may reference figures and cite like the main text
 keywords: [hypoxia, metabolism, oxygen sensing]   # optional; a comma-separated string works too
@@ -1519,6 +1554,9 @@ supplementary:                 # rendered after the references, S-numbered
 
 Sections can be nested (`children` may contain more sections). A module can appear in any
 number of documents, but only once per document.
+
+The byline prints each author on a line of their own. With `authorLayout: horizontal` it prints
+them all on one line, separated by commas with "and" before the last, in every export.
 
 The `keywords` follow the abstract as "Keywords: …", and Word files and HTML pages keep them in
 their properties as well. The `runningTitle` prints at the top of each page of a Word export

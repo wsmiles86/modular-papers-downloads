@@ -308,7 +308,8 @@ the first section. Its editor has:
 | **Title** and **Subtitle** | As they should be printed |
 | **Running title** | The short title journals print at the top of each page. PDFs print it at the top of each page, and so do Word files in the built-in layouts (a journal's Word template keeps its own header). The preview shows it above the title |
 | **Date** | Any text, e.g. "1 December 2026" or "Draft, December 2026" |
-| **Authors** | **Add author** for each person: a name, their affiliations (one per line), their **ORCID iD** and **Email**. Check **Corresponding author** for each author readers write to, and **Contributed equally** for authors who share a position. **Contributions** lists the 14 CRediT roles, such as *Conceptualization* and *Writing – original draft*: check each author's. The arrows change the order; × removes an author |
+| **Authors** | **Add author** for each person: a name, their affiliations (one per line, as many as the author has), their **ORCID iD** and **Email**. Check **Corresponding author** for each author readers write to, and **Contributed equally** for authors who share a position. **Contributions** lists the 14 CRediT roles, such as *Conceptualization* and *Writing – original draft*: check each author's. The arrows change the order; × removes an author |
+| **Byline** | **One author per line** prints each name on a line of its own; **All on one line** prints the names on one line, separated by commas, with *and* before the last |
 | **Abstract** | Written as a module's text, with the same toolbar: bold, italics, superscript, **Citation** and **Reference**, and suggestions as you type `@`. It can cite (`[@key]`) and refer to figures (`@fig:id`), and is numbered with the rest of the paper. The count above it shows its words, and the journal's limit once you fill in **Abstract word limit** |
 | **Keywords** | Separated by commas, e.g. `hypoxia, metabolism, oxygen sensing` |
 | **Graphical abstract** | Where the journal chosen in ⚙ asks for one, such as Cell: **Choose…** a PNG, JPEG, TIFF or PDF picture, and write its alt text (see [Add a graphical abstract](#add-a-graphical-abstract)) |
@@ -321,8 +322,8 @@ editors. An author with an ORCID iD of the wrong form, an email address without 
 no name waits in red until the field is complete, and the other fields save meanwhile. Each
 value is saved where it belongs:
 
-- The title, subtitle, running title, date, abstract, keywords, word limit, graphical abstract
-  and statements belong to the document you are working on (its file in `documents/`), so your article and your thesis
+- The title, subtitle, running title, byline, date, abstract, keywords, word limit, graphical
+  abstract and statements belong to the document you are working on (its file in `documents/`), so your article and your thesis
   chapter can each have their own.
 - The authors are shared by all documents in the paper (they are saved in `project.yaml`).
   For a document with a different author list, a thesis chapter with only you on it for
@@ -335,7 +336,8 @@ their change with yours. Where you both changed the same line, saving stops and 
 so: **Save title page** then replaces their version with yours.
 
 The byline marks each author as journals do. Affiliations are numbered (¹, ²) when there is
-more than one, and printed under the names. A corresponding author is marked \*, and the line
+more than one, and printed under the names. An author with several affiliations carries each of
+their numbers, separated by commas. A corresponding author is marked \*, and the line
 under the affiliations reads *\*Correspondence:* with their name and email address. Authors who
 contributed equally are marked †, with the note *†These authors contributed equally to this
 work.* An ORCID iD prints as a green **iD** after the name, linked to the author's ORCID record.
@@ -645,7 +647,9 @@ Each one shows its current number in this document and its module. One goes in a
 citation key, showing each figure's *current* number in this document. Keep typing to filter;
 press **Enter** to insert. A citation goes in with its brackets, `[@smith2020]`, or as
 `@smith2020` inside brackets you have opened. For an author–date sentence such as "Smith et al.
-(2020) showed…", delete the brackets: `@smith2020 showed…`.
+(2020) showed…", delete the brackets: `@smith2020 showed…`. The same list opens in a figure's
+or a table's caption and in a panel's legend line in **Arrange panels**; there **Enter** or
+**Tab** picks a suggestion, and **Esc** closes the list.
 
 **Find and replace.** Click **Find** (⌘F, or Ctrl+F on Windows). A panel opens above the text:
 type a word and every match is highlighted; **Enter** goes to the next one. Fill in **Replace
@@ -918,8 +922,19 @@ so a new export from Prism shows in the figure by itself.
 5. Write each panel's legend line in the panel list; its box grows to show a long line. The
    figure's legend is the caption followed by the panel lines in letter order: "**a**, Growth
    curves. **b**, Doubling times." for Nature, "(A) Growth curves. (B) Doubling times." for
-   PLOS.
+   PLOS. **Type @** in a legend line to cite a reference or refer to a figure, a table or a
+   result, as in the text: "Strain from [@smith2020]" or "quantified in @fig:rates".
 6. Click **Done**. The figure saves with the module, and the preview shows it.
+
+**Panels from one Illustrator figure.** Illustrator's *Export for Screens* and *Asset Export*
+trim each panel to its own artwork, so panels with cartoons or graphs of different widths
+arrive as pages of different sizes. Each panel fits its frame, so in frames of one width each
+prints at its own scale, and micrographs of one size in Illustrator no longer line up. PDF,
+Illustrator and SVG files added together keep their sizes relative to each other. For panels
+already on the page, shift-click the panel at the right size first, then the others, and choose
+**Align → Same scale**: each panel then prints at the first panel's scale, with its frame around
+its picture. **Align → Right edges** (or **Left edges**) then lines up what sat on one edge in
+Illustrator. The panel list shows each drawing's scale, such as "Shown at 64%".
 
 **Panel letters** run in reading order: rows from top to bottom, then left to right. Move a
 panel and the letters follow. The **Panel letters** setting in **⚙** picks bold a, b, c
@@ -1544,7 +1559,10 @@ its notes, with what to try.
 Prism does: the group is a fixed effect, and each subject has an intercept of its own, so the
 values of one animal count as one animal. Their n is the number of subjects in each group, and
 the result gives the number of values beside it: *n* = 4 subjects per group (20 values each).
-The notes give the SD between subjects and a test of whether the subjects differ.
+The notes give the SD between subjects and a test of whether the subjects differ. The tests take
+Kenward and Roger's degrees of freedom, as Prism 11.2 does, and **Degrees of freedom** and
+**Variance of zero** under the test offer Prism's other choices (see
+[Choices of a mixed-effects model](#mixed-model-df)).
 
 **Missing values in repeated measures.** Repeated-measures ANOVA needs a value of every subject in
 every condition. On a repeated-measures test, **Model** chooses what happens when one is missing:
@@ -1553,7 +1571,10 @@ model, which keeps every value, and says so in the notes; *Mixed-effects model* 
 on complete data too; *Repeated-measures ANOVA of complete subjects* leaves out each subject with
 a missing value, and a two-way ANOVA with repeated measures asks for complete data. The model's
 comparisons are t tests of its means, with Holm's correction by default after one factor, and
-Šidák's within each row after two.
+Šidák's within each row after two. The model's tests offer the same choices as the nested tests
+(see [Choices of a mixed-effects model](#mixed-model-df)). Repeated-measures one-way ANOVA itself
+corrects for sphericity by Greenhouse and Geisser's method, and **Sphericity** chooses whether to
+assume it instead.
 
 **Which test?** under **Tests** asks a question or two in plain words: what you want to know
 (whether the groups differ, whether a group differs from a set value, or whether two measures go
@@ -1693,6 +1714,72 @@ it counts, distinct samples or repeated measurements, the test and whether it is
 two-sided, covariates, assumptions and corrections, the test statistic, the estimate with its
 95% CI, exact P values and the effect size. **Copy** puts a test's items on the clipboard, and
 **Copy all** those of every test, to paste into the journal's form.
+
+#### Choices of a mixed-effects model<a id="mixed-model-df"></a>
+
+The nested t test, the nested one-way ANOVA and the mixed-effects analyses of repeated measures
+fit a mixed-effects model by REML. Under the test, two menus offer the choices Prism 11.2 offers
+for such a model, and **Which method?** beside them explains each choice.
+
+**Degrees of freedom.** The model's t and F tests need a number of degrees of freedom that the
+model can only approximate. Three methods approximate it:
+
+- *Kenward–Roger* (the default, as in Prism 11.2) corrects the standard errors and the degrees of
+  freedom for the variances being estimated from the data. It suits few subjects, unequal numbers
+  and missing values best, and gives the results of SAS (`DDFM=KR`) and R's pbkrtest.
+- *Satterthwaite* corrects the degrees of freedom alone. It gives the results of R's lmerTest, and
+  of Modular Papers 1.4.1 and earlier, which offered no other method.
+- *Legacy* takes whole numbers from the design, as Prism did before 11.2: the subjects less the
+  groups for the nested tests; for repeated measures, the values less the model's fixed effects
+  and the subjects' degrees of freedom (Prism's *within cells*), with the subjects less the groups
+  for the groups' effect of a two-way analysis. Every comparison takes the test's number. It suits
+  complete, balanced data alone: with missing values or unequal numbers, its P values are too
+  small.
+
+On complete, balanced data the three methods agree, and match repeated-measures ANOVA. By
+Kenward–Roger or Satterthwaite, each comparison after the test has degrees of freedom of its own,
+so they can be fractions, such as *t*(7.43) = 3.12. The method goes into the test's method, and so
+into the Methods paragraph, as in *nested one-way ANOVA (mixed-effects model, REML, Kenward and
+Roger's degrees of freedom)*.
+
+**Variance of zero.** When the subjects differ less than their values do, the variance between
+subjects is estimated as zero, a singular fit, and the notes say so. **Variance of zero** chooses
+what the model does then:
+
+- *Keep the term, with its variance at zero* (the default, as in Prism and R's lme4) keeps the
+  subjects in the model. Kenward–Roger's and Legacy degrees of freedom still count subjects;
+  Satterthwaite's count every value.
+- *Remove the term: ordinary ANOVA* drops the subjects from the model, which leaves ordinary ANOVA
+  of every value, on the values less the groups' degrees of freedom. Each value then counts as a
+  replicate, so choose it only where the design gives a reason to treat the values as
+  independent.
+- *Allow a negative variance (as SAS's NOBOUND)* lets the estimate fall below zero, where the
+  subjects' values agree less than independent values would. On complete, balanced data it gives
+  the result of classical ANOVA, as SAS does with `NOBOUND`. The notes give the negative estimate.
+
+On data whose variance between subjects is above zero, the three choices give the same result.
+Prism offers a fourth choice, to remove a term only when every interaction with it is also at
+zero; it applies to models with several random terms, and the app's models have one, the
+subjects'.
+
+**Which method?** opens a guide to both choices: what each one does and when it suits, the test's
+result by each method of degrees of freedom on the data at hand, what in the data makes the
+methods differ (unequal numbers of values or subjects, few subjects, missing values, a variance of
+zero) and whether the choice of a variance of zero applies. It suggests Kenward–Roger, and **Use
+Kenward–Roger** sets it. The guide suggests; the test stays the one you choose. Choose the method
+before you read the result, and name it in the Methods.
+
+**Sphericity.** Repeated-measures one-way ANOVA of complete subjects assumes that the differences
+between every pair of conditions have the same variance. **Sphericity** chooses how it treats that
+assumption: *Not assumed: Greenhouse–Geisser correction* (the default, as in Prism) lowers the
+degrees of freedom by ε, which suits most repeated measures, where conditions near in time
+correlate more than distant ones; *Assumed: no correction* tests on the full degrees of freedom,
+which suits conditions given in random order to each subject. The notes give ε either way. A
+mixed-effects model assumes the same correlation between every pair of a subject's values, and
+takes no correction.
+
+In the module's file these choices are the test's `ddf:`, `variance:` and `sphericity:` keys (see
+[the file format](format.md)).
 
 ### Fit a curve<a id="fit-a-curve"></a>
 
@@ -3124,7 +3211,8 @@ FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (
                Alt text for screen readers · Source file (.ai, .pzfx) and Data files
                desktop app: Open, Edit source, Show in Finder
                New figure from panels: drop panel files, drag them into place, letters in reading order
-               @fig:id/name prints the panel's letter · Match the text order · Finish in Illustrator
+               @fig:id/name prints the panel's letter · type @ in a legend line or a caption
+               Match the text order · Finish in Illustrator
                shapes: Rectangle M, Ellipse L, Pencil N, Bracket B · Shift-click or a box selects several
                ⌘C ⌘V ⌘D · To front, To back · Moves with: an item follows its panel
                Edit drawing… (PDF, .ai, SVG): move, recolor, reword, reshape → Save copy (x-edited.pdf)
