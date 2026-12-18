@@ -214,6 +214,7 @@ figures:
           file: cells.tif
           at: [92, 0, 88, 60]
           letterColour: white  # optional: black (default) or white for a dark image
+          letterOffset: [-3, 0]  # optional: this panel's letter, moved from the figure's place in mm
           editedFrom: cells-raw.pdf  # optional: the original of an edited copy (see Edited copies)
         - name: key
           file: key.png
@@ -305,9 +306,14 @@ follows:
   widths are in points. A label's `at` is the left end of its baseline (its center or right end
   with `align: centre` or `right`), and `rotate` turns it counterclockwise in degrees.
 - Each panel's image fits inside its frame (`at`), keeping its shape, centered.
+- What is anchored to a panel (`panel:`), and a scale bar placed by hand, keep their place on the
+  panel's image when the editor moves or resizes its frame.
 - The keys `colour` and `letterColour` and the value `centre` keep the spelling of the
   format's first version. A color is a name (black, white, gray or grey, red, blue, green,
   orange, magenta, yellow, cyan) or a hex value such as `#1f77b4`.
+- A letter's top left corner is its panel frame's top left corner, moved by `letters.offset`
+  and then by the panel's `letterOffset`. Versions up to 1.4.2 pass over `letterOffset`, so the
+  paper keeps its format number, and print the letter at the figure's place.
 - Letters run in reading order: rows from top to bottom, then left to right. The document's
   `refStyle.panelLetters` sets their case.
 - A panel's `name` has two characters or more: letters, digits, `-` and `_`, starting with a
@@ -1430,6 +1436,36 @@ Cells grew [Give the rates here.]{.comment-start id="c1" author="Ana Ferreira" d
 A reply is a `comment-start` span with `parent="c1"` and its own `id`. Word exports carry the
 comments as Word comments; the preview, the other exports and the word counts leave them out.
 
+A comment on a figure is an entry of the figure's `comments:` list, beside its `caption:`, so
+the caption holds the caption alone:
+
+```yaml
+figures:
+  - id: fig:growth
+    file: growth.png
+    caption: Growth under normoxia and hypoxia.
+    comments:
+      - id: c1
+        author: Ana Ferreira
+        date: "2026-12-18T10:15:00Z"
+        text: Show the 4 h time point too.
+      - id: c2
+        author: Tomás Lindqvist
+        date: "2026-12-18T11:02:00Z"
+        text: Say which strain.
+        quote: Growth under normoxia
+      - id: c3
+        author: Tomás Lindqvist
+        date: "2026-12-18T11:05:00Z"
+        text: Added in panel a.
+        parent: c1
+```
+
+A comment with a `quote` is on those words of the caption, and one without is on the figure. A
+reply names the comment it answers in `parent`. A Word export writes them as Word comments on
+the legend: on the figure's label, or on the quoted words where the caption still has them.
+Versions before 1.4.3 pass over the list and keep it in the file, so the format number stays.
+
 ### Equations
 
 A display equation with a label after its closing `$$`, on the same line or the line below,
@@ -1895,6 +1931,13 @@ It holds:
   the module file has changed since (edited in another app, or synced in ahead of its authors
   file), the runs are carried over to the module's text word by word, and words added meanwhile
   count as by an unknown author.
+- `from` (from the version after 1.4.2): the versions of the module file this record's version was made from,
+  newest first and starting with the version itself. Each is named by a hash: the first 16
+  hexadecimal digits of the SHA-1 of the whole module file, read as UTF-8 with `\n` line ends and
+  no byte order mark. A co-author's computer reads from this list whether a version that arrives
+  includes its own last saves; a version made without them is combined with them (see the user
+  guide, *Two people writing in one module at the same moment*). Earlier versions of the app leave
+  the key out and read the file without it.
 
 Exports read the module files alone, and deleting an authors file forgets its authors. A copy
 made by a sync service (`discussion.authors-ANA-LAPTOP.json`) is joined into the authors file
@@ -1920,6 +1963,16 @@ plain JSON, shared with co-authors who share the folder; delete it to forget the
 
 The findings are read again from the `.bib` file each time: a corrected entry loses its finding,
 and a cited DOI that has no answer yet is listed as added since the check.
+
+## The paper's own words
+
+`.modpaper/spelling.txt` (from the version after 1.4.2) keeps the words that **Add to
+dictionary** in **Check spelling** added: genes, reagents and surnames that the app's
+dictionaries leave out. It is plain text, a word to a line in alphabetical order, shared with
+co-authors who share the folder. A line may hold several words, and `#` starts a note. The check
+takes each word as written, with a capital at the start of a sentence, and with its plural in
+*s*. A copy made by a sync service (`spelling-ANA-LAPTOP.txt`) is read with it, and joined into
+it at the next word added. Exports read no word of it; delete it to forget the words.
 
 ## Problems that are reported
 

@@ -181,9 +181,11 @@ programs it includes, such as pandoc.
 
 Right-click in a text box for **Cut**, **Copy**, **Paste** and **Select All**, as in Word.
 On a word underlined in red, the same menu lists spelling suggestions (click one to replace
-the word) and **Add to Dictionary**. On a Mac, spelling follows the languages in System
-Settings → Keyboard → Text Input; on Windows, the app checks your system's languages and
-English.
+the word) and **Add to Dictionary**, which adds the word to the paper's own words. The module
+text is checked against the dictionaries that come with the app (see
+[Check the spelling](#check-the-spelling)). The smaller text boxes, such as titles, captions
+and comments, are checked by your computer: on a Mac, in the languages in System Settings →
+Keyboard → Text Input; on Windows, in your system's languages and English.
 
 ## 3. Start a project for your paper<a id="start-a-project"></a>
 
@@ -521,6 +523,7 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 | **⚙** | Document settings: citation style, figure labels, figure placement, graph style |
 | **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown |
 | Magnifier, next to **Export ▾** | **Find in the whole paper** (⇧⌘F, or Ctrl+Shift+F on Windows): search and replace in every module (see [Write the text](#write-the-text)) |
+| **A✓**, next to the magnifier | **Check spelling**: every word of the paper against English and scientific dictionaries (see [Check the spelling](#check-the-spelling)) |
 | **?** | This user guide, [Coming from Word](#coming-from-word), the keyboard shortcuts, **Show the tour again** and **Report a problem…** |
 | **Library** (left) | All your modules. The *References* tab lists your bibliography |
 | **Outline** (middle) | The structure of the current document, with its word counts. Drag cards here. The **Title page** card at the top holds the title, authors, date and abstract |
@@ -672,6 +675,17 @@ the comment and its replies out of the text, leaving the text. A Word export car
 comments to Word's margin, each reply as a comment of its own beside the comment it answers;
 the preview, the PDF and the word counts leave them out.
 
+**Comments on a figure.** Under each figure's caption, in the module editor, click **Comment**,
+write the comment and click **Add comment**: the comment is on the figure. To comment on words
+of the caption, select them in the caption first, then click **Comment**. The list under the
+caption shows each comment with *On the figure* or the words it is on; click those words to
+select them in the caption. **Reply** answers a comment, and **Resolve** takes it and its
+replies off the figure. The caption's text stays as you wrote it. A Word export carries these
+comments to Word's margin beside the legend: a comment on the figure sits on its label, such as
+"Figure 2.", and a comment on words of the caption sits on those words. The preview, the PDF and
+the word counts leave them out. A co-author on Modular Papers 1.4.2 or earlier keeps the
+comments in the paper without seeing them.
+
 **Split or merge.** To split a module that has grown into two findings, put the cursor at the
 start of the second one, click **Split or merge…** above the text, type a title for the new
 module and click **Split**. The text from that line on becomes a new module right after this
@@ -801,6 +815,11 @@ label, and each label that two equations share.
 
 The badge next to the id shows the figure's number in the current document.
 
+The **×** beside the id removes the figure from the module. The message that follows offers
+**Undo** for ten seconds, which puts the figure back in its place with its caption and
+comments. The figure's file stays in the module's folder. Later, **Earlier versions…** above
+the text brings back a version of the module with the figure in it.
+
 > Tip: if your figures come out of a script (R, Python, MATLAB), save them straight into the
 > module's folder under the same file name each time. The preview and exports always use
 > the latest file.
@@ -918,7 +937,7 @@ so a new export from Prism shows in the figure by itself.
 4. Drag each panel into place, and drag a corner to resize it (hold Shift to change its
    shape). Panels snap to a 1 mm grid and to each other's edges. The arrow keys move a
    selected panel by 0.5 mm, or by 5 mm with Shift. **Align** lines up the selected panels,
-   and **Grid** sets them out in columns.
+   **Space** sets the gaps between them, and **Grid** sets them out in columns.
 5. Write each panel's legend line in the panel list; its box grows to show a long line. The
    figure's legend is the caption followed by the panel lines in letter order: "**a**, Growth
    curves. **b**, Doubling times." for Nature, "(A) Growth curves. (B) Doubling times." for
@@ -936,11 +955,25 @@ already on the page, shift-click the panel at the right size first, then the oth
 its picture. **Align → Right edges** (or **Left edges**) then lines up what sat on one edge in
 Illustrator. The panel list shows each drawing's scale, such as "Shown at 64%".
 
+**Even gaps.** Shift-click the panels, choose **Space**, type a gap, such as 2 mm, and click
+**Across** or **Down**. Across puts the gap between the pictures side by side in each row, and
+Down between the pictures stacked in each column; the first panel of each row or column stays
+where it is. **Equal, across** and **Equal, down** make the gaps equal and keep the outer
+panels in place. Gaps are measured between the pictures, so a frame made wider than its
+picture leaves the gap as it looks on the page.
+
 **Panel letters** run in reading order: rows from top to bottom, then left to right. Move a
 panel and the letters follow. The **Panel letters** setting in **⚙** picks bold a, b, c
 (Nature) or A, B, C (PLOS, eLife, Cell, Science). A new panel with a dark corner, such as a
 fluorescence micrograph, gets a white letter; a panel's own settings change the color, or
 leave a color key without a letter.
+
+**Moving a letter.** Drag a panel's letter on the page to move it, such as to the left of a
+graph's axis. It snaps to the frame's and the picture's left and top edges. The panel's details
+on the right show how far it sits from the corner, **Across** and **Down** in millimeters, and
+**Put the letter back** returns it to the corner. The letter keeps its place from the frame's
+top left corner as the panel moves or is resized. Co-authors on Modular Papers 1.4.2 or earlier
+see the letter at the corner.
 
 **Panels by name.** Each panel has a short name, taken from its file name, such as
 `growth-curves`. **Insert reference** lists the panels with their current letters ("Fig. 2b —
@@ -979,7 +1012,8 @@ keep their places on the page, so check them after the swap.
 the page selects what it touches. ⌘C and ⌘V (Ctrl on Windows) copy and paste, ⌘D duplicates,
 and **To front**, **Forward**, **Backward** and **To back** set the order the items are drawn
 in. **Moves with** ties a label, an arrow or a shape to a panel: when the panel moves or is
-resized, the item keeps its place on the panel's picture.
+resized, the item keeps its place on the panel's picture. A frame made wider or taller around
+a picture of the same size leaves the item where it is.
 
 > The first shape, item that moves with a panel, or dashed or see-through arrow makes the paper
 > format 2 when it saves. Co-authors then need Modular Papers 1.1 or later; version 1.0 shows a
@@ -2476,6 +2510,59 @@ covers the paper itself.
 
 The checklist comes with each journal whose guide Modular Papers has checked.
 
+### Check the spelling
+
+The app underlines misspelled words in red as you type, and **Check spelling** goes through
+the whole paper at once. Both read the same dictionaries, so a word underlined in the module
+text is a word the check lists.
+
+Right-click an underlined word for its corrections and **Add to Dictionary**. A word gets its
+underline once you have typed past it.
+
+For the whole paper, click **A✓** next to the magnifier: the app reads the titles, text and
+figure and table captions of every module, and lists each word its dictionaries leave out, once,
+with every place the paper writes it.
+
+The dictionaries come with the app, so the check works offline. They hold English as Americans
+and as the British write it, 650,000 scientific terms (species, chemicals, anatomy and
+techniques) and the terms of newer fields, such as *proteomics* and *CRISPR*.
+
+For each word in the list:
+
+- Click a **correction** to change the word in every place listed. **Undo** in the message
+  afterward brings the text back.
+- Click **Add to dictionary** for a word that is right, such as a gene, a reagent or a surname.
+  The word joins the paper's own words, kept in the paper's folder, so each co-author's check
+  takes it too, along with its plural. **This paper's own words**, under the list, shows them;
+  click a word there to take it out.
+- Click **Ignore** to leave the word until the next check.
+- Click a place to open its module with the word selected.
+
+The check leaves these as written:
+
+- abbreviations and symbols with two capitals or more, such as ATP, mRNA and HeLa;
+- words with a digit or a Greek letter, such as p53, TGFβ and µL;
+- words in italics, which are mostly gene names and Latin;
+- citations, references to figures and tables, math, code and the addresses of links.
+
+British and American spellings both pass; [Check the writing for
+consistency](#check-the-writing-for-consistency) reports a paper that mixes them.
+
+#### Choose how words are underlined
+
+**Underline misspelled words while typing**, at the bottom of **Check spelling**, has three
+choices. The app keeps your choice for every paper on this computer.
+
+| Choice | What it does |
+|---|---|
+| **By these dictionaries** | The module text is underlined by the app's dictionaries and the paper's own words. The app starts with this choice |
+| **By the computer's dictionary, for other languages** | The module text is underlined by your computer, in the languages it is set to. Choose it for a paper in another language than English. The computer's dictionary knows fewer scientific terms, so it underlines some words that **Check spelling** accepts |
+| **Off** | No text is underlined |
+
+Titles, captions, comments and the other small text boxes are checked by your computer under
+the first two choices. In the desktop app, a word you add to the dictionary in either kind of
+box counts in both.
+
 ### Check the writing for consistency
 
 Reviewers read for slips that a spell checker passes over. Modular Papers reads the text for
@@ -2716,7 +2803,10 @@ Journals that take the figures as separate files usually want the manuscript wit
 alone, often after the references. In ⚙ → **Figures in Word**, choose **Legends only**: the
 Word export then keeps each figure's label and legend in its place, without the picture. With
 **Figures & tables** set to *End of document*, the legends follow the references under the
-heading "Figure legends". The PDF and the web page keep their figures. A co-author's edit to a
+heading "Figure legends". The PDF and the web page keep their figures. *PLOS ONE* and *The
+Protein Journal* take their figures as separate files, so choosing either one under **Journal**
+sets **Legends only** as well, and each Word export then says why its pictures are left out.
+A co-author's edit to a
 legend in such a Word file comes back as a change to the figure's caption (see
 [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)).
 
@@ -2989,8 +3079,12 @@ OneDrive choose **Always keep on this device**, in Dropbox **Make available offl
 Drive **Available offline**, and in iCloud **Download Now**.
 
 **If two people save the same file at once**, the sync service keeps both versions: one as the
-file, the other as a copy named, for example, `module (Ana's conflicted copy 2026-11-28).md`.
-Modular Papers notices it straight away:
+file, the other as a copy named, for example, `module (Ana's conflicted copy 2026-11-28).md`, or
+in OneDrive `module-ANA-LAPTOP.md`. For a module, Modular Papers settles the copy by itself
+wherever the two of you changed different words: it combines the two versions, removes the copy,
+and keeps both versions in `.modpaper/conflicts` first. It does so for a copy of a version saved
+on your own computer, and for a copy under a name that only a sync service gives. Where you both
+changed the same words, and for the paper's other files, it asks:
 
 - A red banner says which file has two versions, the **Problems** bar lists it, and the
   module's card is marked **two versions**. Until you settle it, the app keeps using the
@@ -3010,6 +3104,22 @@ know what both versions started from. Your saves within five minutes of each oth
 one version in that history, so hours of saving as you type keep it short, and it keeps the
 version both computers last had. Without it, every difference is offered as a choice. The same
 history fills **Earlier versions** in the editor (see [Write the text](#write-the-text)).
+
+**Two people writing in one module at the same moment.** A sync service delivers whole files, so
+a co-author's version can arrive without the words you saved a moment before: their computer had
+yet to receive them. Modular Papers tells such a version from a newer one. Each computer notes
+which versions of a module it has saved and received, and each save records the versions it was
+made from in the module's authors file. When a version arrives that was made without your last
+saves, the app combines the two from the version you both had and writes the module again, so
+both authors' words stay on both computers. Where you both changed the same words, your version
+goes beside the module as a copy, and the app asks as for any file with two versions. This also
+covers a version that arrives while the app is closed: the app combines it when you next open
+the paper. Your co-author's words still arrive as fast as the sync service delivers them, which
+takes from a few seconds to a minute.
+
+Two cases stay as they arrive. A file that reads as one of its own earlier versions again was
+put back on purpose, in another program or from a backup, and the app takes it as the newer
+version. And in a paper folder under Git, the app leaves combining versions to Git.
 
 **The app keeps a co-author's change when you save.** If a module you're editing was changed
 on another computer meanwhile, saving combines your edits with theirs and asks only about the
@@ -3040,8 +3150,10 @@ in a result's folder. The sync service carries it to your co-authors along with 
   where they stood, in the color of whoever wrote what replaced them. The marks stay until you
   next open the module, and the line under the text names the co-authors, for example
   *Highlighted: text Ben added; struck through: text deleted since you last opened this
-  module*. To read the text without the deleted words, click **Show deletions** above the text,
-  which appears when there are any; the app remembers this setting. Text changed in another app
+  module*. To return deleted words to the text, point at them and click **Put back**: they are
+  written where they stood, as your own words. To read the text without the deleted words, click
+  **Show deletions** above the text, which appears when there are any; the app remembers this
+  setting. Text changed in another app
   has a faint dotted gray underline, without a name. When your save meets a co-author's change to
   the same words, the editor names them too.
 - **Show authors.** Click **Show authors** above the text to tint each author's words in their
