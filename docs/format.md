@@ -179,7 +179,7 @@ tags: [growth, physiology]
 figures:
   - id: fig:growth             # must start with fig:
     file: growth.png           # relative to this module file
-    source: growth.pzfx        # optional: the Illustrator (.ai) or Prism (.pzfx, .prism) file behind it
+    source: growth.pzfx        # optional: the Illustrator (.ai) or Prism (.pzfx, .prism) file behind it, or a link
     data: [growth.csv, growth.xlsx]  # optional: its data files, one name or a list
     caption: Growth curves under normoxia and hypoxia.
     alt: Growth curves; cells at 1% oxygen leave lag phase sooner.  # optional: alt text for screen readers
@@ -188,6 +188,7 @@ figures:
   - id: fig:model
     file: model.ai             # PNG, JPG, SVG, PDF, Illustrator (.ai) or TIFF
     page: 2                    # optional: the page or artboard of a PDF or .ai file (default 1)
+    drawing: true              # optional: a drawing, which comes without data files (see Raw files)
     caption: The proposed model.
   - id: fig:knockout
     planned: true              # format 2: a figure still to be made, with no file, panels or graph
@@ -210,9 +211,12 @@ figures:
           at: [0, 0, 88, 60]   # x, y, width, height in mm from the page's top left
           crop: [0.02, 0, 0.98, 0.95]  # optional: left, top, right, bottom as fractions
           legend: Growth curves at 21% and 1% oxygen.  # the panel's legend line
+          raw: growth-counts.xlsx  # optional: the panel's raw files, one name or a list (see Raw files)
         - name: micrographs
           file: cells.tif
           at: [92, 0, 88, 60]
+          raw: [field-07.czi, field-07.tif]
+          placeholder: true    # optional: this picture stands in for the final one
           letterColour: white  # optional: black (default) or white for a dark image
           letterOffset: [-3, 0]  # optional: this panel's letter, moved from the figure's place in mm
           editedFrom: cells-raw.pdf  # optional: the original of an edited copy (see Edited copies)
@@ -220,6 +224,7 @@ figures:
           file: key.png
           at: [0, 62, 30, 10]
           letter: false        # optional: a panel with no letter
+          drawing: true        # optional: a drawing, which comes without raw files
       labels:                  # optional: text, with **bold**, *italic*, ^sup^ and ~sub~
         - { text: "1% O~2~", at: [10, 4], size: 7, align: left, rotate: 0, colour: black }
       arrows:                  # optional: arrows, or lines with head: none
@@ -291,6 +296,13 @@ field for each, and saving there keeps both as written. In the desktop app, the 
 **Edit source** button opens the source file in Illustrator or Prism, and **Open** opens the
 figure file in the app the computer uses for its type.
 
+For a figure drawn in a web service, `source:` holds the link to its drawing there, starting
+`http://` or `https://`, such as `source: https://app.biorender.com/illustrations/…`. The
+editor opens the link in the browser, and `file:` stays the file exported from the service. A
+link takes no file in the module's folder, so the check for a missing source file passes it by. A
+link to BioRender adds a note to the Problems list while the figure's legend leaves BioRender's
+credit out.
+
 Export → *Figures for submission* (`modpaper figures`) adds the data files to the zip it makes
 for the journal, named after the figure as the document numbers it: "Source Data Fig. 1.xlsx",
 or "Source Data Fig. 1 (1).xlsx", "Source Data Fig. 1 (2).csv" for several files. The Problems
@@ -314,6 +326,15 @@ follows:
 - A letter's top left corner is its panel frame's top left corner, moved by `letters.offset`
   and then by the panel's `letterOffset`. Versions up to 1.4.2 pass over `letterOffset`, so the
   paper keeps its format number, and print the letter at the figure's place.
+- **Raw files** (from 1.4.4). A panel's `raw:` names the files behind it, in
+  the module's folder: the uncropped blot, the original micrograph, the table of measured
+  values. It takes one name or a list. Each panel that shows data names its own raw files; a
+  graph panel has its dataset. `drawing: true` marks a panel that shows a drawing, which comes
+  without raw files. `placeholder: true` marks a picture that stands in for the final one. A
+  figure without panels takes `drawing:` and `placeholder:` itself and names its files under
+  `data:`. Earlier versions keep the three keys as written, so the paper keeps its format
+  number. The figure files for a journal carry each raw file as "Source Data Fig. 2b.tif", after
+  its panel's letter.
 - Letters run in reading order: rows from top to bottom, then left to right. The document's
   `refStyle.panelLetters` sets their case.
 - A panel's `name` has two characters or more: letters, digits, `-` and `_`, starting with a
@@ -1323,7 +1344,7 @@ style:
   symbols: [circle, open-square, triangle]   # each group's point shape, in order
   fill: gray                   # tint (default) | outline | gray
   lineWidth: 1                 # points, from 0.5 (default) to 2
-  fontSize: 8                  # points, from 6 to 12; default 7
+  fontSize: 8                  # points, from 6 to 12; default 7, or the journal's nearest size
   font: Arial                  # the font every export embeds
 ```
 
@@ -1333,7 +1354,7 @@ style:
 | `symbols` | The shape of each group's or series' points, in order: `circle` (default), `square`, `triangle` or `diamond`, filled, or open with `open-` before the shape (`open-circle`). The list repeats for more groups, so `[open-circle]` draws every group in open circles. Points over bars, boxes and violins, dot plots, before–after graphs and XY graphs take them, and so do the legends. |
 | `fill` | How bars, boxes, violins and bars of counts are filled: `tint`, a pale tint of the group's color with the color as outline (stacked counts take the color itself, outlined in black); `outline`, the outline in the group's color, without a fill; `gray`, a shade of gray for each group (white, then lighter to darker grays), outlined in black, with black points, for a journal printed in black and white. XY and survival graphs, which have no fills, keep their colors. |
 | `lineWidth` | The weight of the axes and their ticks, the error bars, the brackets and the outlines, in points. Fitted lines, survival curves and the lines of means and medians are half as heavy again: 0.75 points by default. Open points take the weight up to 1 point. |
-| `fontSize` | The size of the graph's text, in points: tick labels, axis titles, legends and the marks over brackets. |
+| `fontSize` | The size of the graph's text, in points: tick labels, axis titles, legends and the marks over brackets. Without one, in the paper's style and the graph's own, a graph takes 7 points, or the size nearest to 7 that the document's journal takes for figure text: 8 for *PLOS ONE*, whose guide asks for 8 to 12 points. |
 | `font` | The font of the graph's text. Every output shows a graph as a vector drawing that embeds its font: Arial where the computer has it, and elsewhere Liberation Sans, which ships with Modular Papers and has Arial's letter widths. Arial is the font every export embeds, so it is the one choice for now. |
 
 The figure checks read each graph's text and lines at the sizes its style gives them, and compare
@@ -1964,6 +1985,47 @@ plain JSON, shared with co-authors who share the folder; delete it to forget the
 The findings are read again from the `.bib` file each time: a corrected entry loses its finding,
 and a cited DOI that has no answer yet is listed as added since the check.
 
+## Integrity checks
+
+The folder `integrity/` (from 1.4.4) keeps what people wrote and signed about
+the flags of **Export → Integrity checks…**. The flags themselves are in no file: each computer
+works them out from the pictures and data files of a document. Earlier versions of the app leave
+the folder alone. Share it with the paper folder, and commit it if you share the paper with git.
+
+- The checks take a document's panel and figure pictures, each raw picture that a panel's `raw:`
+  names, and the tables among the datasets, the figures' `data:` and the panels' `raw:`. A panel
+  and its own raw file count as one picture in two states, and so do two raw files of one panel.
+- A flag's id is the first 32 hexadecimal digits of a SHA-256 hash of what raised it: the
+  contents of the pictures and their places, the values of the columns, or the formulas. A
+  changed file therefore raises a flag with another id.
+- `roster.json`: who confirms. `paper` is an id made with the list, `owner` is the person who
+  set it up and `confirmers` are the people that person named; each has `name`, `key` (the
+  public half of an Ed25519 key, in base64) and `on` (a time). `signed` is the time of the last
+  change, and `signature` the owner's signature over all of these.
+- `requests/<key id>.json`: a person who asks to confirm, with `name`, `key` and `on`. A key's id
+  is the first 16 hexadecimal digits of the SHA-256 hash of its public half, which the app shows
+  in groups of four.
+- `answers/<flag id>.json`: an author's explanation, with `flag`, `summary` (the flag's title as
+  the author saw it), `explanation`, `by` and `on`. It carries no signature.
+- `confirmations/<flag id>.<key id>.json`: a confirmer's signature, with `flag`, `answer` (a hash
+  of the answer file's fields), `by`, `key`, `on` and `signature`, which covers the paper's id,
+  the flag, the answer's hash, the key and the time.
+
+Anyone with the folder can change these files, so the app counts a confirmation only where the
+signatures hold: the roster's under its owner's key, and the confirmation's under a key of the
+roster, for the answer as it stands, by a person with another name than the answer's author. A
+removed answer opens its flag again; a changed answer or roster leaves the flag waiting for
+confirmation.
+
+The private half of a key stays outside the paper folder, with the app's other secrets on the
+computer that made it, encrypted under the person's passphrase. Each computer also remembers the
+owner's key of the first roster it saw for a paper folder, and warns when a later roster carries
+another one.
+
+A submission's record (see [Submissions and responses to
+reviewers](#submissions-and-responses-to-reviewers)) holds the flags as they stood, each with its
+explanation and confirmations, as `integrityReport`.
+
 ## The paper's own words
 
 `.modpaper/spelling.txt` (from the version after 1.4.2) keeps the words that **Add to
@@ -1985,9 +2047,13 @@ it at the next word added. Exports read no word of it; delete it to forget the w
 - citation keys missing from the document's bibliography, and a missing bibliography file;
 - figures and tables never referenced;
 - a planned figure (`planned: true`), still to be made;
+- a panel or a figure that shows a placeholder (`placeholder: true`);
+- a panel's raw file (`raw:`) missing from the module's folder;
 - missing image, table and source data files, citation styles (and the parent of a dependent
   style), and Word templates or layouts;
 - a figure's `source:` file missing from the module's folder;
+- a figure whose `source:` is a link to BioRender and whose legend lacks BioRender's credit (a
+  note);
 - figure files to export again: EPS files (for every engine besides LaTeX), Illustrator files
   saved without PDF content and damaged files; and a `page:` past the last page of its file;
 - panel files missing from the module's folder, references to a panel a composed figure

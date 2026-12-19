@@ -642,9 +642,13 @@ title, year or key. Check one or several references and click **Insert citation*
 inside a citation or right next to one, the new references join it:
 `[@smith2020]` becomes `[@smith2020; @lee2021]`.
 
-**Insert reference.** Click **Reference** to pick figures, tables and numbered equations.
-Each one shows its current number in this document and its module. One goes in as
-`@fig:growth`, several as `[@fig:growth; @fig:rates]`.
+**Insert reference.** Click **Reference** to pick figures, tables, numbered equations and
+results: the tests, comparisons and groups of the paper's data. Each figure, table and equation
+shows its current number in this document and its module; each result shows the value it prints,
+such as *P* = 0.0031 or 32.8 ± 1.5. The tabs at the top, **All**, **Figures**, **Tables**,
+**Equations** and **Results**, narrow the list to one kind, and the search box finds a word of an
+id, a caption or a test's name. One figure goes in as `@fig:growth`, several as
+`[@fig:growth; @fig:rates]`; a result goes in as `@stat:growth-t`, and prints as its value.
 
 **Type @** for the same lists as you write: a list pops up with every figure, table and
 citation key, showing each figure's *current* number in this document. Keep typing to filter;
@@ -813,7 +817,11 @@ label, and each label that two equations share.
    on, a few seconds after your last change; otherwise when you click **Save**. Until then, a
    line in red under it says what it still needs, and the rest of the module saves as usual.
 
-The badge next to the id shows the figure's number in the current document.
+The badge next to the id shows the figure's number in the current document. Figures are
+numbered in the order the text first cites them. A figure the text has yet to cite takes its
+number where its module stands in the outline, after the figures cited before that place, and
+its badge reads **not cited yet**: a new paper's figures so count 1, 2, 3 down the outline.
+Cite the figure, and it takes its number from its first citation.
 
 The **×** beside the id removes the figure from the module. The message that follows offers
 **Undo** for ten seconds, which puts the figure back in its place with its caption and
@@ -844,6 +852,32 @@ leaves planned figures out and says which.
 When the figure is ready, click its **Planned** box and choose the file, or drop the file on
 the box. **Arrange panels…** and **Graph from data…** in its row make it from panels or from
 data instead. The figure is then no longer planned, and its number stays.
+
+### Figures from BioRender and other web services<a id="figures-from-web-services"></a>
+
+A schematic drawn in BioRender, a graphical abstract from Canva or a diagram from Figma, Google
+Drawings, Google Slides or draw.io comes into the paper as the file you export there. The figure
+keeps the link to its drawing, so one click takes you back to change it.
+
+1. Under **Figures**, click **Make in…** and choose the service. It opens in your browser, with
+   your own account there, and the module gains a planned figure whose **Source** is the
+   service's address.
+2. Draw the figure, and export it: a PDF where the service offers one, or a PNG at 300 dpi or
+   more.
+3. Drop the exported file on the figure's **Planned** box. The file is copied into the module's
+   folder, as for every figure.
+4. Copy the drawing's own address from the browser and paste it under **Source**. **Open in
+   BioRender** in the figure's row then opens that drawing.
+
+To change the figure later, click **Open in BioRender**, edit, export under the same file name
+and drop the file on the figure's thumbnail. A figure made earlier takes a link the same way:
+paste the address under **Source**. A link to another website works too, and its button names
+the site.
+
+The paper holds the exported file, so it reads the same offline, for co-authors without an
+account, and in the exports. BioRender asks for its credit line in the legend of each published
+figure, such as "Created in BioRender", with the citation that BioRender gives the figure:
+**Problems** notes a figure with a BioRender link whose legend lacks the credit.
 
 ### Figures from Illustrator and Prism
 
@@ -884,12 +918,15 @@ preview shows the new version.
 Name the files behind each figure, and the desktop app opens them from the editor; each new
 export of the figure then shows in the editor and the preview by itself.
 
-1. Under the figure, **Source file** names the file you edit: the Illustrator file (.ai) or
+1. Under the figure, **Source** names the file you edit: the Illustrator file (.ai) or
    the Prism project (.pzfx or .prism) behind the figure. Click **Choose…** to copy it into the
-   module's folder, or type the name of a file already there.
+   module's folder, or type the name of a file already there. For a figure drawn in a web
+   service, paste the link to its drawing (see [Figures from BioRender and other web
+   services](#figures-from-web-services)).
 2. **Data files** lists the figure's data: CSV files, Excel workbooks or Prism projects. Click
    **Add…** to copy them into the module's folder. The × next to a name takes the file off the
-   list and leaves the file in the folder.
+   list and leaves the file in the folder. A figure of panels keeps the files of each panel
+   with that panel (see [Raw files for each panel](#raw-files)).
 3. Click **Save**. The module file lists them as the figure's `source:` and `data:`
    ([file format](format.md#modules)).
 
@@ -1025,6 +1062,28 @@ journals ask for 300 dpi or more for photographs. For a PDF panel it shows the s
 label prints at about 5 pt. **Trim white edges** removes the margin Prism leaves around a
 graph.
 
+**Text at the journal's sizes.** Journals set the sizes of the text in a figure: *Nature* takes
+5 to 7 pt, *Science* 6 to 9 pt, *PLOS ONE* 8 to 12 pt. The composer keeps a figure's text at
+the sizes of the journal chosen in ⚙, or at 5 pt or more without a journal:
+
+- For a panel from a PDF or Illustrator file, the panel list shows the size its smallest text
+  prints at, such as "Smallest text 6.4 pt at this size", with a warning below the journal's
+  smallest size. Hover over it to read which text that is.
+- With **Hold text at 8 pt or more** checked in the toolbar (the number is the journal's), such
+  a panel stops shrinking where its smallest text reaches that size, both when you drag a corner
+  and when you type a width or height. A note under the panel's details says when it is held.
+  Uncheck the box to make the panel smaller all the same; **Problems** then names the figure.
+- New labels and graphs are written at a size in the journal's range, and the text sizes you
+  type for a label, a shape, a bracket or the panel letters stay at the journal's smallest size
+  or above while the box is checked. In the graph window, the sizes outside the range are
+  grayed out.
+- **Set text to 8 to 12 pt** appears when text on the page is outside the journal's range, such
+  as after you choose another journal. It moves each such size into the range: panel letters,
+  labels, the text of shapes and brackets, and the text of graph panels.
+
+The composer reads the text of PDF and Illustrator panels. Text inside a PNG, JPEG, TIFF or SVG
+panel is part of its picture, so check those panels by eye.
+
 **What the exports get.** The figure becomes one PDF: Prism and Illustrator panels stay sharp
 vector drawings, and letters and labels use Arial (or Liberation Sans, with the same letter
 widths, on a computer without Arial). Word, the web page, the PDF and **Export ▾ → Figures for
@@ -1051,6 +1110,46 @@ shows the saved PDF in Explorer; open it in Illustrator with *File → Open*.
 | The Direct Selection tool on a graph from Prism | **Edit drawing…** on the panel |
 | Panel letters typed one by one | Letters in reading order, updated as panels move, and printed in the text's references |
 | *File → Save a Copy…* as PDF | Each export draws the figure afresh |
+
+### Raw files for each panel<a id="raw-files"></a>
+
+Each panel that shows data names the files behind it: the uncropped blot, the original
+micrograph, the table of measured values. A reviewer, a journal and the paper's confirmers then
+find the files of panel b under panel b.
+
+1. Open **Arrange panels** and find the panel in the panel list. Its **Raw files** row reads
+   *Awaited* until the panel names a file.
+2. Click **Add…** and choose the files. The app copies each file into the module's folder. The
+   row takes pictures, tables, text files, zip archives and instrument files such as .czi, .nd2,
+   .lif, .scn and .fcs.
+3. Choose **From the folder…** for a file that the folder already holds. One raw file can serve
+   several panels: one membrane often stands behind two blots.
+4. Check **Drawing** for a schematic, a map or another drawing. A drawing comes without raw
+   files.
+5. Check **Placeholder** while a picture stands in for the final one. The panel list marks the
+   picture. Problems lists the placeholder as a warning until you add the final picture and
+   clear the mark.
+
+A graph drawn from data has its dataset as its raw file. A figure without panels keeps its
+files under **Data files**, with **Drawing** and **Placeholder** beside the list. In a figure of
+panels, **Data files** holds the files that serve the whole figure, and each panel still names
+its own.
+
+A file larger than 500 MB travels by hand. Copy it into the module's folder in the Finder or
+Explorer, then choose it under **From the folder…**.
+
+**Where an open panel shows.** The Problems bar counts the figures whose panels await raw files,
+and the list carries a note for each one. The journal's checklist counts *Raw files with each panel that shows data* as still to
+do. **Mark as submitted…** lists the same figures for every document. Each export stays
+available throughout, so a draft reaches your co-authors at any stage.
+
+**What the files then do.** *Figures for submission* adds each raw file to the zip under its
+panel's letter, such as *Source Data Fig. 2b.tif*. **Deposit data and code…** sends the same
+files to Zenodo. The integrity checks compare the raw pictures and read the raw tables (see
+[Check the integrity of pictures and data](#integrity-checks)).
+
+Co-authors on Modular Papers 1.4.3 or earlier keep the raw files and both marks as written.
+Their app shows the figure as before.
 
 ### Edit a figure's drawing<a id="edit-a-figures-drawing"></a>
 
@@ -1208,8 +1307,9 @@ as other figures are, and *Figures for submission* adds its data file to the zip
 
 **Style.** Every graph takes the paper's graph style, which you set once in ⚙ → **Graphs** (see
 [Format for a journal](#format-for-a-journal)). A paper that sets none draws filled circles, pale
-fills of the group colors, 0.5 pt lines and 7 pt Arial. Under **Style** in the graph window, give
-one graph options of its own:
+fills of the group colors, 0.5 pt lines and 7 pt Arial, or the nearest size the document's
+journal takes: 8 pt for *PLOS ONE*, which asks for 8 to 12 pt. Under **Style** in the graph
+window, give one graph options of its own:
 
 - **Colors**: the color of each group or series. Click a group's color to open its panel: drag
   on the wheel for the hue (around) and the saturation (out from the middle), set
@@ -2181,8 +2281,10 @@ pairing.
 
 Type a test's reference in the text, and the paper prints its result in the journal's style;
 when the data change, the text changes with them. The button under a test that shows its
-reference, such as **@stat:growth-t**, copies it, and **Insert reference** lists every test, comparison and group with the value it
-prints.
+reference, such as **@stat:growth-t**, copies it. To pick a result from a list, click
+**Reference** in the toolbar and then **Results**: **Insert reference** lists every test,
+comparison and group with the value it prints. Typing **@** offers the same results as you
+write.
 
 | You write | The paper prints |
 |---|---|
@@ -2337,7 +2439,9 @@ after it, for example.
 ### Live numbers
 
 Each card shows badges such as **Fig. 2**, **Table 1**, **Supplementary Fig. S1**. A badge
-flashes when its number changes, so you can see the effect of a move immediately.
+flashes when its number changes, so you can see the effect of a move immediately. A figure or
+table the text has yet to cite is numbered where its card stands, and its badge is gray and
+reads **not cited yet**; from its first citation on, that citation sets its number.
 
 ### Preview
 
@@ -2355,19 +2459,25 @@ Otherwise click it to see the list; click a problem to select (and sometimes ope
 module concerned. A problem on a line of the text opens the module at that line.
 With a journal chosen, the bar also counts the parts of its submission checklist that are done
 (see [Check the paper before you submit](#check-the-paper-before-you-submit)).
+The bar also counts the integrity flags that await a confirmed explanation. The first line of
+the list opens them (see [Check the integrity of pictures and data](#integrity-checks)).
 
 | Problem | What it means | What to do |
 |---|---|---|
 | *fig:x belongs to module "…", which is not in this document* | You refer to a figure whose module is not in this document. It prints as "Fig. ??" | Add that module, or reword the sentence |
 | *fig:x is not defined in any module* | Typo in the id, or the figure was renamed or deleted | Fix the reference (use the @ autocomplete) |
 | *Citation key "…" is not in the bibliography* | Typo, or the reference is not yet in your .bib file | Cite it from Zotero or EndNote with **Insert citation**, or fix the key |
-| *fig:x is not cited in the text* | Journals require every figure to be cited | Add a reference, or remove the figure |
+| *fig:x is not cited in the text* | Journals require every figure to be cited. Until then the figure is numbered where its module stands in the outline | Add a reference, or remove the figure |
 | *Figure file "…" not found* | The image is missing from the module folder | Upload it again in the editor |
 | *Add the citation style file "…" to the paper folder, or choose another style in Document settings* | The document's style file is missing: deleted, or not synced yet. The preview shows pandoc's default style until it is back | Choose another style in ⚙, or add the file; Word, PDF and HTML exports need the style |
 | *Figure file "….ai" for fig:x: Re-save this .ai file with "Create PDF Compatible File" checked, or export a PDF* | Illustrator saved the file without its PDF content | Re-save it in Illustrator with the box checked, or export a PDF |
 | *Figure file "….eps" for fig:x: Export this figure from Illustrator or Prism as a PDF…* | EPS files show in LaTeX PDFs only | Export a PDF and choose it for the figure |
 | *Figure file "…" for fig:x has 2 pages; set page: to a number from 1 to 2* | The figure's `page:` names a page past the end of its file | Correct the page number in the module file |
+| *Raw file "…" of panel y in fig:x belongs in the module's folder…* | A panel's **Raw files** row names a file that the module's folder lacks | Copy the file into the folder, or remove the name and add the file again in **Arrange panels** |
+| *Panel b of Figure 2 (fig:x) shows a placeholder…* | The panel, or the whole figure, carries the **Placeholder** mark | Add the final picture, then clear **Placeholder** |
+| *Figure 2 (fig:x) awaits raw files for panels b and d…* (or *awaits its data files*) | A panel that shows data names no raw file yet. The note keeps every export available | Add the files under **Raw files** in **Arrange panels**, or check **Drawing** for a schematic |
 | *Source file "…" for fig:x: add this file to the module's folder…* (or *Data file*) | The figure's `source:` or `data:` names a file that the module's folder lacks | Choose the file again under the figure in the editor, or correct its name |
+| *fig:x comes from BioRender, by its source link: add BioRender’s credit line to the legend…* | The figure's **Source** is a link to BioRender, and its legend leaves BioRender out | Add the credit line BioRender gives the figure, such as "Created in BioRender", to the caption (see [Figures from BioRender and other web services](#figures-from-web-services)) |
 | *No included module has a "methods" part to collect* | A collector has nothing to gather yet | Informational; add methods parts or remove the collector |
 | *The main text has 6,412 words; Nature Communications takes 6,000…* | The paper runs over a limit of the journal chosen in ⚙ (or of `wordLimits:`). The title, abstract, legends, figures and tables, references, keywords and running title are checked the same way, and so is an abstract shorter than the journal asks for | Shorten that part, or move material to the Methods or the supplement where the journal allows |
 | *The legend of fig:x starts with a panel; Nature asks for a title for the whole figure before the panels* (or *opens with a title in plain type*, *The title of the legend of fig:x has 18 words*) | The journal chosen in ⚙ asks each main-text legend to open with a title for the whole figure: *Science* in bold, *PLOS* journals of up to 15 words, and *PNAS* an overview sentence in the legends of figures with panels | Write the title at the start of the caption, as `Growth under hypoxia.`, between `**` marks where the journal asks for bold, and shorten one that runs long |
@@ -2414,6 +2524,107 @@ braces around those words in the .bib file (see [Bring in your bibliography](#br
 BibTeX](#add-references-by-doi-or-bibtex)), and **Check references** asks Crossref whether a
 cited paper is retracted and whether each DOI leads to its paper (see [Check
 references](#check-references)).
+
+### Check the integrity of pictures and data<a id="integrity-checks"></a>
+
+Modular Papers compares the pictures and reads the data files of the open document. It raises a
+*flag* at each place that deserves a person's look. Click **Export ▾ → Integrity checks…** or the
+integrity line of **Problems** to see the flags. The checks run on your computer. Your files stay
+there.
+
+| Flag | What the checks found |
+|---|---|
+| **One picture in two places** | Two figures or panels show the same file, or two files with the same contents |
+| **Two pictures look like one picture** | One picture matches another picture turned by a quarter or half turn, mirrored, shown at another size, shown with other contrast, or given a label or scale bar. The flag names the change. It also compares the grain of the two pictures. Two copies of one exposure share their grain. Two exposures of one field each carry their own |
+| **One picture in two colors** | A picture in one color matches a picture in another color. A green channel shown again in magenta is one example. Colocalization takes a separate channel for each protein |
+| **Formulas that draw random numbers** | An Excel data file holds `RAND`, `RANDBETWEEN` or `RANDARRAY` formulas. The flag names the first such cell of each sheet |
+| **Columns that repeat each other** | A column of measurements holds the values of another column: the same values, the values plus or times a constant, the values in another order, or a run of 8 or more of them |
+
+Each flag shows its pictures side by side or names its files. Each place is a link to its module.
+
+**Raw files join the checks.** The checks compare each raw picture that a panel names with every
+other picture of the paper, and they read each raw table. A raw picture of one panel that matches
+the raw picture of another panel raises a flag. A panel beside its own raw file passes. One raw
+file that several panels name passes too, since the paper says so openly. The checks read TIFF,
+PNG, JPEG, PDF and Illustrator pictures up to 256 MB. The report lists every other raw file, such
+as a .czi stack, for a person to compare by eye.
+
+**A flag asks a person to look.** Honest work raises flags too. A loading control shown under two
+blots of one experiment raises a flag. A picture repeated in a summary figure raises one. A
+column worked out from another column raises one too. Most pictures that appear twice arrived by a mix-up
+during figure assembly. The checks show the paper's authors these places ahead of its readers.
+
+**A flag stays in the list.** Each flag keeps its place until its files change. Each computer
+works the flags out again from the paper's files. A co-author who opens the shared folder
+therefore sees the same flags as you. A flag passes through three states:
+
+1. **Open.** The flag awaits an explanation.
+2. **Waiting for confirmation.** An author wrote an explanation under **Explanation** and clicked
+   **Save the explanation**. The flag shows the explanation with the author's name and the date.
+3. **Confirmed.** A *confirmer* looked at the files and signed the explanation with their own
+   key. The paper names its confirmers.
+
+An explanation belongs to the exact files of its flag. A changed picture or data file raises a
+new flag that starts as open. A rewritten explanation takes a new confirmation. A flag opens
+again when its explanation leaves the paper folder.
+
+**Who confirms.** One person sets up the confirmers and names them. A paper with twenty authors
+therefore asks this work of one or two people such as the principal investigator. The steps:
+
+1. The person who decides on the confirmers opens **Integrity checks** on their own computer and
+   clicks **Make a key…**. They enter their name and type a passphrase of 8 characters or more twice.
+   The key's private half stays on that computer under the passphrase. The paper folder receives
+   the public half alone. They then type the passphrase and click **Set up the confirmers as …**.
+   **Add … as a confirmer** lets them confirm explanations themselves.
+2. Each other confirmer makes a key on their own computer in the same way and clicks **Ask to
+   confirm as …**. The folder syncs. Their name then appears under **Asking to confirm** on the
+   first person's computer with the short form of their key, such as `ee6f 531f 24b9 bdda`.
+3. The first person compares that short form with the short form on the confirmer's own computer
+   by phone or side by side. They type their passphrase and click **Name as confirmer**.
+   **Decline** removes the request. **Take off the list** ends a confirmer's part and their
+   confirmations stop counting.
+
+**Confirm an explanation.** A confirmer opens the flag and looks at its pictures or data files.
+They check **I have checked this explanation** on each explanation they accept. They type their
+passphrase next to **Confirm** and click the button. A confirmation counts when all of these
+points hold:
+
+- the signature matches the key of a person on the list;
+- the list itself carries the signature of the person who set it up;
+- the explanation is the explanation the confirmer signed, word for word;
+- the confirmer and the author of the explanation are two people. Another confirmer confirms an
+  explanation that a confirmer wrote.
+
+The signature comes from the key. The key's private half lives on the confirmer's computer. A
+name typed into a file of the paper folder therefore fails the first of these checks.
+
+**Warnings to act on.** The dialog shows a warning at the top in three cases:
+
+- Someone set up the list of confirmers again under a new key. Ask the person who set up the
+  first list. Click **Accept the new list** once they confirm that they lost their key and set up
+  the list again.
+- The list has left the paper folder. Confirmations count again once the list is back.
+- The paper names a person with your name under a key from another computer. Compare that key
+  with the keys on your other computers. An unknown key means that another person signs under
+  your name.
+
+**The report.** **Report** at the bottom of the dialog downloads a Word file. The file lists each
+flag with its places, its explanation and author, the person who confirmed it and the short form
+of each key. Send it to anyone who asks about the checks on the paper's figures and data. **Mark
+as submitted…** keeps the same report with each submission (see [Submit to a journal and
+revise](#submit-to-a-journal-and-revise)).
+
+**What the checks cover and what stays with you.**
+
+- The checks compare whole pictures of this document with each other. A person looks for a
+  cropped part of a picture, a region copied inside one picture, a spliced lane and a picture
+  taken from another paper.
+- The checks read columns of measurements in CSV and Excel files. Invented numbers pasted in as
+  plain values pass the checks unless they repeat another column.
+- The checks see the files as they are at that moment. Earlier contents of a file are outside
+  their view.
+- The keys and the passphrase prove who confirmed. Reading the explanation and looking at the raw
+  files remain the confirmer's own work.
 
 ## 8. Format for a journal<a id="format-for-a-journal"></a>
 
@@ -2474,7 +2685,7 @@ To check a paper against a limit of your own instead, write it in the document's
 ### Check the paper before you submit
 
 With a journal chosen, the Problems bar at the bottom of the window counts what the journal asks
-for at submission, such as "8 of 14 for Nature". Click the bar to open the list, **Before you
+for at submission, such as "9 of 17 for Nature". Click the bar to open the list, **Before you
 submit to Nature**, under the problems. It goes through the paper in order:
 
 - the Title page: the title within the journal's limit, each author with an affiliation, a
@@ -2485,9 +2696,20 @@ submit to Nature**, under the problems. It goes through the paper in order:
 - the sections the journal asks for, such as *Methods*, among the headings of the outline,
   numbered or not;
 - the statements the journal prints, such as *Data availability* and *Competing interests*;
-- every figure and table cited in the text, each figure sharp enough to print at its width, its
-  text and lines no smaller than the journal asks for, and its colors apart for readers with
-  red–green color blindness, and each with alt text;
+- every figure and table cited in the text, and each figure, panel, table and data file in the
+  paper folder: the item names each file the folder lacks, such as a panel a co-author has yet
+  to send;
+- each figure sharp enough to print at its width, its text and lines no smaller than the journal
+  asks for, and its colors apart for readers with red–green color blindness, and each with alt
+  text;
+- raw files with each panel that shows data: the item names each panel that awaits its raw
+  files, and each figure without panels that awaits its data files (see [Raw files for each
+  panel](#raw-files));
+- the final picture in each panel: the item appears while a panel or a figure carries the
+  **Placeholder** mark;
+- the integrity flags, each with an explanation that a confirmer has signed. The item appears
+  once the paper's pictures or data raise a flag (see [Check the integrity of pictures and
+  data](#integrity-checks));
 - the graphical abstract, where the journal asks for one;
 - every citation found in the bibliography, and the references checked for retractions, wrong
   DOIs and missing details (see [Check references](#check-references));
@@ -2498,10 +2720,10 @@ submit to Nature**, under the problems. It goes through the paper in order:
 
 A check mark shows each part that is done, and an open circle each part still to do, with what it
 needs. Click a Title page item to open the Title page at its field, a figure item to open the
-module concerned, a cover letter item to open the letter, or the references item to open the
-References tab. An ethics or code statement
+module concerned, a cover letter item to open the letter, the references item to open the
+References tab, or the integrity item to open **Integrity checks**. An ethics or code statement
 belongs to some work only, so it counts when you write it, and so does alt text, which the
-journals' guides welcome. Where a journal takes a statement in its submission form, as *PLOS ONE* does, the list
+journals' guides welcome. A schematic settles its raw files item with the **Drawing** mark. Where a journal takes a statement in its submission form, as *PLOS ONE* does, the list
 says so: write it on the Title page and copy it into the form.
 
 The list ends with what the journal takes beside the manuscript, under **Sent with the paper, made
@@ -2794,6 +3016,11 @@ download, and opens with your last choices the next time.
   They come as "Source Data Figure 1.xlsx", or "Source Data Figure 1 (1).xlsx" and "Source Data
   Figure 1 (2).csv" for several files, named after the figure. The Problems panel names each data
   file missing from the module's folder.
+- **Raw files of each panel.** The zip carries each panel's raw files under the panel's letter:
+  "Source Data Figure 2b.tif", or "Source Data Figure 2b,c.xlsx" for a file that panels b and c
+  share (see [Raw files for each panel](#raw-files)). A raw file larger than 500 MB stays out of
+  the zip, and a message after the download names it. Send such a file to the journal or a
+  repository on its own.
 - **Figures the zip leaves out** are named in a message after the download, with what to
   change: an EPS or GIF file, for example, goes in as a PDF, TIFF or PNG export of the figure.
 
@@ -2884,7 +3111,8 @@ The dialog lists what the deposit holds:
 
 - **The figures' source data**: the files each figure lists under **Data files**, named as
   journals ask, such as *Source Data Fig. 1.csv*, or *Source Data Fig. 1 (2).csv* for a
-  figure's second file.
+  figure's second file. Each panel's raw files follow under the panel's letter, such as
+  *Source Data Fig. 2b.tif*.
 - **Other files** you add by their path in the paper folder, such as `data/counts.csv`.
 - **The code**: name a folder of the paper, such as `analysis`, under **Code folder**, and it
   goes in as `code.zip`. Hidden folders, `node_modules`, `__pycache__` and the package folders of
@@ -2946,10 +3174,21 @@ names what each still needs.
 
 ### Submit to a journal and revise
 
-When you send the paper to a journal, click **Export ▾ → Mark as submitted…**. Name the
+When you send the paper to a journal, click **Export ▾ → Mark as submitted…**. The window
+first lists what is still open: the entries of **Problems**, such as a panel file the folder
+lacks, and, with a journal chosen, the parts of its checklist still to do, such as a missing
+*Methods* section. **Show Problems** closes the window and opens the list. The window also lists
+each figure whose panels await raw files and each integrity flag that awaits a confirmed
+explanation, for every document. **Show the flags**
+opens them (see [Check the integrity of pictures and data](#integrity-checks)). The window says
+that everything is clear once each list is empty. Name the
 submission, for example "Submitted to Nature", check the date and click **Mark as submitted**.
 Modular Papers keeps the document as it was sent, with its figures and reference list, in the
 paper folder, so each co-author who shares the folder can compare with the same submission.
+The submission also keeps the integrity report of a document whose pictures or data raise
+flags: each flag as it stood, with its explanation and the person who confirmed it. **Integrity
+report** downloads it. The button stands next to the submission under **Word with changes since
+submission…**.
 Mark each round in turn: the first submission, then each revision.
 
 **The Word file with your changes.** Journals ask for the revised manuscript with its changes
@@ -3320,9 +3559,10 @@ EDITOR         double-click a card: the editor opens beside the preview · Focus
                Esc saves and closes · word counts below the text and in the Outline
 
 FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (adds a figure)
-               Alt text for screen readers · Source file (.ai, .pzfx) and Data files
+               Alt text for screen readers · Source (.ai, .pzfx or a link) and Data files
                desktop app: Open, Edit source, Show in Finder
                New figure from panels: drop panel files, drag them into place, letters in reading order
+               each panel: Raw files (Add… or From the folder…) · Drawing · Placeholder
                @fig:id/name prints the panel's letter · type @ in a legend line or a caption
                Match the text order · Finish in Illustrator
                shapes: Rectangle M, Ellipse L, Pencil N, Bracket B · Shift-click or a box selects several
@@ -3355,6 +3595,10 @@ WORD REVIEW    Export ▾ Word → co-author edits it → Export ▾ Import Word
 SUBMISSION     Export ▾ Cover letter… → draft from the paper, suggested reviewers, .docx
                Export ▾ Mark as submitted… · Word with changes since submission…
                Response to reviewers…: paste a report → Split into points → reply under each
+
+INTEGRITY      Export ▾ Integrity checks… → pictures used again and data that repeat, as flags
+               an author explains a flag · a confirmer the paper names signs with their key
+               a flag stays listed: open → waiting for confirmation → confirmed · Report (.docx)
 
 SHARED FOLDER  a co-author's change to an open module joins your text at the next save
                red banner "two versions after syncing" → Resolve… → choose where both
