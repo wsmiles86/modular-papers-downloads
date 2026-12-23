@@ -150,8 +150,8 @@ own, which pandoc leaves aside:
   zotero = {users/0/items/ABCD2345}
 }
 
-@article{okafor2022lactate,
-  author = {Okafor, Ben and Ruiz, Ana},
+@article{duncan2022lactate,
+  author = {Duncan, Ben and Ruiz, Ana},
   title = {Lactate shuttles in hypoxic growth},
   endnote = {Lab Library.enl:1}
 }
