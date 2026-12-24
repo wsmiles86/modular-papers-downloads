@@ -318,8 +318,8 @@ the first section. Its editor has:
 | **Statements** | The data and code availability, funding, competing interests, ethics approval and author contributions that journals ask for (see [Write the statements](#write-the-statements)) |
 
 The Title page saves as you type, as the module editor does: a few seconds after each pause,
-when you close it, and when you switch to another window. **Save title page** saves at once and
-closes the editor; the **Save as I type** switch in the footer turns this saving off for both
+when you close it, and when you switch to another window. **Save** saves at once, and **Done**
+closes the editor. The **Save as I type** switch in the footer turns this saving off for both
 editors. An author with an ORCID iD of the wrong form, an email address without its domain, or
 no name waits in red until the field is complete, and the other fields save meanwhile. Each
 value is saved where it belongs:
@@ -335,7 +335,7 @@ value is saved where it belongs:
 
 When a co-author changes the title page at the same time, in a shared folder, the editor joins
 their change with yours. Where you both changed the same line, saving stops and a banner says
-so: **Save title page** then replaces their version with yours.
+so: **Save** then replaces their version with yours.
 
 The byline marks each author as journals do. Affiliations are numbered (¹, ²) when there is
 more than one, and printed under the names. An author with several affiliations carries each of
@@ -499,7 +499,7 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ Modular Papers · my-paper   [ Document ▾ ] [+] [⚙]                [Export ▾]│
+│ Modular Papers · my-paper   [ Document ▾ ] [+] [⚙]   [Submit ▾]  [Export ▾]│
 ├───────────────┬─────────────────────────────┬───────────────────────────────┤
 │ LIBRARY       │ OUTLINE                     │ PREVIEW                       │
 │ Modules│Refs  │ [Title page]                │  the typeset paper,           │
@@ -512,7 +512,7 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 │               │     [Collects "methods"]    │                               │
 │               │ Supplementary information   │                               │
 ├───────────────┴─────────────────────────────┴───────────────────────────────┤
-│ PROBLEMS  ✓ None. All references resolve.                                   │
+│ PROBLEMS  ✓ None. Every figure, table, citation and number was found.       │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -521,23 +521,37 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 | **Document ▾** (top) | Switch between documents (e.g. article vs thesis chapter) |
 | **+** next to it | Create a new document |
 | **⚙** | Document settings: citation style, figure labels, figure placement, graph style |
-| **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown |
-| Magnifier, next to **Export ▾** | **Find in the whole paper** (⇧⌘F, or Ctrl+Shift+F on Windows): search and replace in every module (see [Write the text](#write-the-text)) |
+| **Submit ▾** | The steps of sending the paper to a journal: the checklist, integrity checks, cover letter and **Mark as submitted…**, then the Word file with your changes, the response to reviewers and the proof (see [Submit to a journal and revise](#submit-to-a-journal-and-revise)) |
+| **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown; make figure files, a preprint, slides or a poster; deposit data; and import a co-author's Word review |
+| Magnifier, next to **Submit ▾** | **Find in the whole paper** (⇧⌘F, or Ctrl+Shift+F on Windows): search and replace in every module (see [Write the text](#write-the-text)) |
 | **A✓**, next to the magnifier | **Check spelling**: every word of the paper against English and scientific dictionaries (see [Check the spelling](#check-the-spelling)) |
+| **Panels**, next to the magnifier | Show or hide the Library, the outline and the preview (below) |
 | **?** | This user guide, [Coming from Word](#coming-from-word), the keyboard shortcuts, **Show the tour again** and **Report a problem…** |
 | **Library** (left) | All your modules. The *References* tab lists your bibliography |
 | **Outline** (middle) | The structure of the current document, with its word counts. Drag cards here. The **Title page** card at the top holds the title, authors, date and abstract |
 | **Preview** (right) | What the paper looks like right now |
 | **Problems** (bottom) | Anything that needs attention. Click the bar to expand it |
 
+**Size the panels.** Drag the edge between two panels to change their widths. **Panels** in the
+top bar hides a panel and shows it again. **Original layout** in the same menu brings back all
+three at their first widths. The edge between the open module and the preview moves in the same
+way. The app remembers your layout. The arrow keys also move an edge once Tab has reached it.
+
 On a narrow window or a tablet the three panels become tabs (Library / Outline / Preview)
 at the top.
+
+**Messages.** A message about something the app did shows at the bottom right for a few seconds. A
+message about an error shows for 12 seconds. The Problems bar then keeps it behind an **error
+message** button at its right end. Click this button to read the message again, and close the
+message with its **×**.
 
 **With the keyboard.** Press Tab once in a new window for the skip links: **Skip to the
 outline**, **Skip to the library** and **Skip to the preview**. A dialog or menu takes the focus
 when it opens, Tab moves around inside it, and Esc closes it and returns you to the button that
 opened it. In a menu, the arrow keys, Home and End move between the items. Each card's buttons
-name their module for a screen reader, for example *Edit module “Growth under hypoxia”*.
+name their module for a screen reader, for example *Edit module “Growth under hypoxia”*. A screen
+reader also says where a card stands as the arrow keys move it, for example *item 2 of 4 in
+“Results”*.
 
 ## 5. Write modules<a id="write-modules"></a>
 
@@ -556,11 +570,19 @@ A good rule: **one module per thing you might want to move on its own.**
 ### Create a module
 
 1. In the Library, click **+ New**.
-2. Type a title, choose **Result (text + figures)** or **Section text**, click **Create and
-   edit**.
-3. The module editor opens in place of the Library and the Outline, with the preview beside
+2. Type a title and choose **Result (text + figures)** or **Section text**.
+3. Leave **Add it to “…”** checked to put the module into the document you see, after the card
+   you selected or at the end of the section it belongs in. Clear the check to keep the module
+   in the Library alone.
+4. Click **Create and edit**. The message that follows says where the module went, and **Undo**
+   takes it out of the document again. The Library keeps it.
+5. The module editor opens in place of the Library and the Outline, with the preview beside
    it, so you see the paper change as you write. Result modules get their own folder
    (`modules/results/<id>/`) so their figures and data live next to them.
+
+The text starts near the top of the editor. The **Details** line above it holds the title, status,
+tags, owner and due date: click it to open or close these fields. The links beside it, **Text**,
+**Figures**, **Tables**, **Images** and **Data**, go to each part of the module.
 
 **Focus** at the top of the editor hides the preview and gives the text the whole window;
 click it again to bring the preview back. The app remembers the choice. On a narrow window the
@@ -602,9 +624,9 @@ writes, and you can also type it yourself. Subscript on a formula subscripts its
 reference reads as its number in the open document (*Fig. 2b*), a citation as its number or as
 *Dubois et al. 2020*, a test's result as the value it prints (*P* = 0.0031), italics and bold without their marks, a heading without its `#`, and a
 methods or discussion part as a labeled box. The Markdown under each of them comes back where
-the cursor or the selection touches it, so you can still edit it. **Show marks** above the text
-shows all the Markdown, as the file holds it, and **Code font** writes in letters of one width,
-as in a code editor. The app remembers both.
+the cursor or the selection touches it, so you can still edit it. **View ▾** above the text
+changes how it reads: **Show marks** shows all the Markdown, as the file holds it, and **Code
+font** writes in letters of one width, as in a code editor. The app remembers both.
 
 **Symbols.** Click **Ω** for µ, °, °C, ±, ×, the minus sign, ≈, ≤, Greek letters, arrows and
 other marks, in groups: Units, Mathematics, Greek, Arrows and Marks. Click one to put it in at
@@ -663,7 +685,7 @@ type a word and every match is highlighted; **Enter** goes to the next one. Fill
 with**, then click **Replace** or **Replace all**. **Match case**, **Whole words** and **Regular
 expression** narrow the search. **Esc** closes the panel.
 
-**Find in the whole paper.** Click the magnifier next to **Export ▾** (⇧⌘F, or Ctrl+Shift+F on
+**Find in the whole paper.** Click the magnifier next to **Submit ▾** (⇧⌘F, or Ctrl+Shift+F on
 Windows), also while you write. It searches the titles, text and figure and table captions of
 every module, and lists the matches by module in the order the paper prints them. A citation key
 or a reference such as `@fig:growth` counts only when you search for it with its `@`, and a
@@ -715,25 +737,36 @@ editor or switch to another window. The footer says **Saving…** and then **Sav
 preview shows the new text a moment later. If a save fails (the paper's folder is out of reach,
 or the disk is full), the footer gives the reason and a **Try again** button, and your text
 stays in the editor until a save succeeds. **⌘S** (**Ctrl+S** on Windows and Linux) and the
-**Save** button save at once. **Esc** and **Close** save and close the editor.
+**Save** button save at once. **Esc** and **Done** save and close the editor.
+
+The Title page, **⚙** Document settings and the window for graphs save in the same way. Their
+**Done** button closes the window. **Discard changes** in Document settings, in the graph window
+and in **Arrange panels** puts everything back to how it was when the window opened.
 
 To save only when you choose, turn off **Save as I type** in the editor's footer. The app
-remembers the switch, and it applies to every module. With it off, **⌘S** or **Save** saves,
-and closing the editor asks first if there are unsaved changes. So do **Close Paper**,
+remembers the switch. It applies to every module, the Title page, Document settings and the
+graph window. With it off, **⌘S** or **Save** saves, and closing the editor asks first if there
+are unsaved changes. So do **Close Paper**,
 **View → Reload** and quitting the app: **Save**, **Don't Save** or **Cancel**. If that save
 fails, the app gives the reason: **Go Back** keeps the edits in the editor, and **Close Without
-Saving** lets them go. A save that runs long, as on a network drive, ends before the paper
-closes: after 5 seconds the app says that it is still saving, and **Wait** goes on once the
-edits are saved.
+Saving** closes the paper. Your computer then keeps a copy of the edits for the next time you
+open the paper (see [Get work back](#get-work-back)). A save that runs long, as on a network
+drive, ends before the paper closes: after 5 seconds the app says that it is still saving, and
+**Wait** goes on once the edits are saved.
+
+The app tries a failed save again by itself while **Save as I type** is on: after 5 seconds, then
+every 10 to 30 seconds. Your edits stay in the editor meanwhile, and the footer shows the reason.
 
 **Earlier versions.** Click **Earlier versions…** above the text box to see the versions of the
 module that this computer keeps: each save made here and each version that arrived from a
-co-author or another app, the newest 50 for up to 60 days. Saves within five minutes of each
-other count as one version, and a save that removes most of the text starts a version of its
-own. Click a version to compare it with the text in the editor: underlined text comes back when
-you restore it, and struck-out text goes. **Restore this version** puts it in the editor, where
-it saves like your typing, and the saved text it replaces stays in the list. Each computer keeps
-its own versions, outside the paper's folder.
+co-author or another app. The newest 50 stay, then one for each hour of the last week and one
+for each day of the last year. Saves within five minutes of each other count as one version,
+and a save that removes most of the text starts a version of its own. Click a version to compare
+it with the text in the editor: underlined text comes back when you restore it, and struck-out
+text goes. **Restore this version** puts it in the editor, where it saves like your typing, and
+the saved text it replaces stays in the list. Each computer keeps its own versions, outside the
+paper's folder. The clock button at the top of the window lists the versions of every other file
+(see [Get work back](#get-work-back)).
 
 The Markdown behind the buttons, for reference:
 
@@ -795,7 +828,10 @@ label, and each label that two equations share.
    (.ai) or TIFF. It is copied into the module's folder. You can also drag figure files from
    the Finder or Explorer onto the **Figures** list: each file becomes a new figure.
 3. Check the **id**: it must start with `fig:` and is what you will type in the text, e.g.
-   `fig:growth`. Pick something meaningful; it never appears in the paper.
+   `fig:growth`. Pick something meaningful; it never appears in the paper. You can change the
+   id later: type the new one and press **Enter**. Every `@fig:…` that cites the figure changes
+   with it, in all modules and abstracts of the paper, and **Undo** in the message brings the
+   old id back. The id of a table works the same way.
 4. Write the **caption** *without* a number. "Fig. 1 |" is added for you. Start it with a
    title for the whole figure, then describe the panels: `Growth under hypoxia. **a**, Growth
    curves. **b**, Doubling times.` Bold works: write `**Growth under hypoxia.**` for a journal
@@ -826,7 +862,8 @@ Cite the figure, and it takes its number from its first citation.
 The **×** beside the id removes the figure from the module. The message that follows offers
 **Undo** for ten seconds, which puts the figure back in its place with its caption and
 comments. The figure's file stays in the module's folder. Later, **Earlier versions…** above
-the text brings back a version of the module with the figure in it.
+the text brings back a version of the module with the figure in it. The **×** of a table, a
+dataset or a measurement offers **Undo** in the same way.
 
 > Tip: if your figures come out of a script (R, Python, MATLAB), save them straight into the
 > module's folder under the same file name each time. The preview and exports always use
@@ -927,7 +964,7 @@ export of the figure then shows in the editor and the preview by itself.
    **Add…** to copy them into the module's folder. The × next to a name takes the file off the
    list and leaves the file in the folder. A figure of panels keeps the files of each panel
    with that panel (see [Raw files for each panel](#raw-files)).
-3. Click **Save**. The module file lists them as the figure's `source:` and `data:`
+3. The module file lists them as the figure's `source:` and `data:` once it saves
    ([file format](format.md#modules)).
 
 In the desktop app, each figure has these buttons:
@@ -1052,9 +1089,10 @@ in. **Moves with** ties a label, an arrow or a shape to a panel: when the panel 
 resized, the item keeps its place on the panel's picture. A frame made wider or taller around
 a picture of the same size leaves the item where it is.
 
-> The first shape, item that moves with a panel, or dashed or see-through arrow makes the paper
-> format 2 when it saves. Co-authors then need Modular Papers 1.1 or later; version 1.0 shows a
-> message with **Check for Updates…** and saves nothing to the paper.
+> The first shape, item that moves with a panel, or dashed or see-through arrow changes the paper
+> to format 2. A notice above the figure says so before anything is saved, and **Save now** or
+> **Done** saves the change. Your co-authors then need Modular Papers 1.1 or later. Version 1.0
+> shows them a message with **Check for Updates…** and leaves the paper as it is.
 
 **Resolution and scale.** The panel list shows each image's resolution at its printed size;
 journals ask for 300 dpi or more for photographs. For a PDF panel it shows the scale, such as
@@ -1151,6 +1189,392 @@ files to Zenodo. The integrity checks compare the raw pictures and read the raw 
 Co-authors on Modular Papers 1.4.3 or earlier keep the raw files and both marks as written.
 Their app shows the figure as before.
 
+### Show a microscope image in a panel<a id="microscope-images"></a>
+
+A panel can show the file that your microscope wrote. The app opens files from Zeiss (.czi), Nikon
+(.nd2) and Leica (.lif) microscopes, TIFF files, OME-TIFF files, and stacks from Fiji and ImageJ.
+Your file stays as it is. The app draws the panel from the file and your settings each time you
+export the paper.
+
+1. Add the file to a figure with **Add panel** in **Arrange panels**. The **Image** window opens
+   for a Zeiss, Nikon or Leica file. For a TIFF file, click **Image…** in the panel's row. The same
+   button opens the settings again later.
+2. Choose a color for each channel, and set its brightness. **Black at** is the darkest value
+   shown, and **Brightest at** is the brightest. **Auto** chooses both for you, and each further
+   click makes the image brighter. **Reset** shows the full range of the image.
+3. Choose what to show of a stack of slices or a movie: one slice, all slices combined, or one
+   frame. **View from** shows a stack from its side.
+4. Turn the image if needed. Click **Crop** and draw the part to show. Hold Shift for a square.
+5. Check **Show which value each color stands for** if readers need to compare brightness. The panel
+   then carries a color bar with its darkest and brightest value.
+6. Add a correction or a filter if the picture needs one (see
+   [Correct and filter an image](#correct-images)).
+7. Click **Save**.
+
+**Several panels from one file.** The Image window can make more panels with the same settings:
+
+- **Save with a panel for each channel** adds a gray panel for each channel beside the colored one.
+- **Add as inset (enlarged detail)** adds the cropped part as a new panel, four times larger. A
+  frame on the first panel marks its place.
+- **Show several frames side by side** makes a panel for each frame of a movie that you type, such
+  as 1, 5, 9 or 1-4. Each panel shows its time.
+
+**Panels that readers compare.** Panels such as a mutant and its control need the same brightness
+settings. Shift-click them in **Arrange panels** and click **Same brightness settings**. The app
+then treats them as one group, and **Problems** tells you if one differs later. **Copy brightness
+and colors from…** in the Image window takes the settings of another panel.
+
+**A movie for the supplement.** Open **Movie** in the Image window of a time series. Choose the
+frames and the speed, and click **Make the movie**. The movie looks like the panel. It shows the
+time, a scale bar and the names of the channels, and you can clear the box of each one. The app
+saves an .mp4 file in the module's folder. **Save a copy…** puts it elsewhere.
+
+**The Methods paragraph.** **Image processing paragraph**, under **Images** in the module editor,
+describes in your text how the images were processed. Square brackets mark what you still need to
+fill in, such as the name of the microscope. **Problems** also names images with pixels too bright
+for the camera, and brightness curves (gamma) that your legend leaves out.
+
+Files from other microscopes open in Fiji, a free program. Save them there as OME-TIFF.
+
+#### Correct and filter an image<a id="correct-images"></a>
+
+**Add a correction or a filter…** is in the Image window and in the Measure window. The steps run
+from top to bottom, before the app shows or measures the image. Your file stays as it is, and the
+Methods paragraph lists every step.
+
+| Correction | When to use it |
+|---|---|
+| **Uneven light** | The image is brighter in the middle than at its edges |
+| **Movement during a movie (drift)** | The sample moves while you film it |
+| **Fading during a movie (bleaching)** | The fluorescence gets weaker from frame to frame |
+| **Shift between channels** | The same object lies in slightly different places in two channels |
+| **Light from another channel (bleed-through)** | One dye also shows in the channel of another |
+| **Ratio of two channels** | Your probe is read as the brightness of one channel divided by another |
+
+| Filter | What it does |
+|---|---|
+| **Subtract background** | Removes a smooth glow behind your objects |
+| **Smooth (Gaussian blur)** | Hides grain by blurring the image slightly |
+| **Remove specks (median)** | Removes single bright or dark specks and keeps edges sharp |
+| **Remove noise, keep edges (denoise)** | Averages parts of the image that look alike |
+| **Remove odd pixels (outliers)** | Replaces pixels that differ strongly from their neighbors, such as dust |
+| **Keep small things (top-hat)** | Keeps things smaller than a size you type |
+| **Keep one size (difference of Gaussians)** | Keeps things between two sizes, such as spots |
+| **Undo the lens's blur (deconvolution)** | Puts light that the lens spread back where it came from |
+| **Sharpen (unsharp mask)** | Makes edges look sharper |
+| **Average nearby pixels (mean)** | Blurs the image evenly |
+| **Shrink bright areas (minimum)** and **Grow bright areas (maximum)** | Make bright areas smaller or larger |
+| **Show edges** | Shows only where the brightness changes quickly |
+
+Filters change the brightness of pixels. Measure brightness on the original image where you can.
+
+**A ratio of two channels.** Some probes change color with calcium, pH, redox state or membrane
+order. You read them as the brightness of one channel divided by that of another. The app
+subtracts the background from both channels first. Pixels too dim for a reliable ratio stay black.
+Many papers report the ratio itself, and it needs no further settings.
+
+You can also turn the ratio into a real quantity, such as a calcium concentration. This step needs
+a calibration curve: samples whose true values you know, imaged with the same exposure and filters.
+
+1. Enter the calibration as an XY table, with the known values as X and the ratio as Y. Give X a
+   title with its unit, such as **Calcium (µM)**. The app uses this title as the name of the
+   result. Titles such as pH or log[Ca] tell the app that the values are logarithms already.
+2. Fit the table with **log(agonist) vs. response** if the ratio rises with X. Choose
+   **log(inhibitor) vs. response** if it falls. Save the module.
+3. In the Image or Measure window, set **Show the result as** to **A real value, such as pH**. Then
+   choose your fit under **Calibration curve**. The app fills in all numbers.
+
+You can also type the numbers yourself. **Value halfway (midpoint)** is the value at which the ratio
+lies midway between its two ends, such as the probe's Kd or pKa. **Problems** tells you when your
+calibration curve has changed. **Use the new curve** then updates the numbers.
+
+**Membrane order (GP).** Dyes such as Laurdan and Prodan change color with how tightly a membrane is
+packed. Generalized polarization (GP) turns this color change into a number from −1 to 1. A higher
+number means a more tightly packed membrane. Set **Show the result as** to **Membrane order (GP)**,
+and choose the blue channel first and the green one second. The app calculates GP = (blue − G ×
+green) / (blue + G × green). **Correction for your microscope (G factor)** makes up for a microscope
+that sees one color better than the other. You measure it once with a reference sample.
+
+### Measure images<a id="measure-images"></a>
+
+**Measure images…**, under **Images** in the module editor, opens the **Measure** window. The app
+measures the values in your file, so the brightness settings of a panel make no difference. The
+results become tables beside the module. You can graph them, test them and print their numbers in
+your text.
+
+| Choose this under **What to measure** | To get this |
+|---|---|
+| **Areas I draw** | The brightness, size and shape of each area |
+| **Objects the app finds** | The size, shape and brightness of everything that stands out from the background |
+| **Cells** | The size, shape, brightness and bright spots of each bacterium, yeast cell or nucleus |
+| **Count by clicking** | The number of things you click, in groups that you name |
+| **Brightness along a line** | The brightness from one end of a line to the other (line profile) |
+| **Brightness from the center outward** | The average brightness at each distance from a center (radial profile) |
+| **Brightness over time** | The brightness of each area in each frame of a movie |
+| **Channel overlap (colocalization)** | How far two signals lie in the same places |
+| **Covered area** | How much of the image cells cover, how fast they grow and how fast a gap closes |
+| **Small bright spots** | The place, brightness and path of each spot |
+| **Filaments** | The length, width and branches of each thread-like object |
+| **Fiber direction** | Which way fibers run, and how well they line up |
+| **3D objects** | The volume, surface and brightness of each object in a stack of slices |
+| **Gel or blot** | The strength of each band, compared with a loading control and a control lane |
+| **Clear zones on a plate (inhibition)** | The diameter of the clear zone around each antibiotic disc, in mm |
+| **Image quality** | Focus, grain, even light and pixels too bright for the camera |
+
+The window shows the results as a table under the image. Some column titles are technical, such as
+*solidity*. Point at an underlined title to read what it means.
+
+**How far to trust the numbers.** The brightness limits, and the measurements of areas, objects,
+gels and overlap, are tested against ImageJ. We also tried the other measurements on published
+images with known answers. They agreed well on most sets, and the sections below name the weak
+points. Check each measurement on an image of yours whose answer you know.
+
+#### Set a brightness limit (threshold)<a id="threshold"></a>
+
+The app finds things by their brightness. A limit, also called a threshold, separates the bright
+pixels from the dark ones. Choose how to set it under **Brightness limit (threshold)**:
+
+- **An automatic method**, such as **Otsu (a good first choice)**, works out the limit from the
+  brightness of all pixels. A line below the menu says which images each method suits.
+- **By hand** lets you set one limit that applies to every image.
+
+The histogram shows how many pixels have each brightness. A solid line marks the limit in use, and
+a dashed line marks the limit that the method found. Move the slider to raise or lower the limit.
+The app keeps the difference, so every image of a set is adjusted by the same amount.
+
+**Show the selected pixels in red** marks what the limit selects. Raise the limit if the red covers
+background. Lower it if parts of your objects stay clear.
+
+#### Draw areas<a id="regions"></a>
+
+- **Outline** draws freehand while you drag, or corner by corner as you click.
+- **Wand** outlines the pixels around your click that are about as bright. **Brightness may differ
+  by** sets how much they may differ.
+- The histogram of the selected area shows under the list.
+- **Open ImageJ regions…** adds areas from a file that ImageJ's ROI Manager saved. **Save for
+  ImageJ** writes such a file. Both also work for the outlines of cells.
+
+#### Spots, movies and plates<a id="more-measurements"></a>
+
+- **Small bright spots** finds each spot and its place, finer than a pixel. Move the slider to
+  decide how clearly a spot must stand out. **Look for a partner of each spot in** another channel
+  lists how many spots have a partner. The table also lists how many would have one by chance
+  alone.
+- **Follow the spots**, for a movie, gives the speed of each spot and its diffusion coefficient,
+  which says how fast it wanders at random. The app also draws the paths.
+- **Brightness over time** can compare each frame with a starting brightness, as calcium
+  measurements often do (F/F0 or ΔF/F0). **Measure how fast light returns after a laser flash
+  (FRAP)** gives two numbers for each flashed spot. The mobile fraction is the share of molecules
+  that move back in. The half-time is how long half of that return takes. Draw an area away from
+  the flash as well, so the app can correct for fading.
+- **Covered area** suits biofilms, spreading colonies and scratch wounds. Choose **They look rougher
+  (phase contrast)** when cells and background are equally bright. **Read all frames**, for a movie,
+  adds the growth rate and how fast a gap closes. Some closing gaps are photographed as separate
+  images. Set the limit by hand on the image with the widest gap, and use it for all of them. For a
+  colony of a few dozen cells, **Cells** gives better numbers.
+- **Clear zones on a plate** needs an oval along the edge of each paper disc. The app uses the
+  disc's known size, 6 mm unless you change it, to turn pixels into millimeters.
+- **3D objects** measures through all slices of a stack. Light from above and below makes every
+  object look larger than it is, so compare volumes only between images taken in the same way.
+- **Image quality** names the images of a set that are probably out of focus. The column
+  **resolution** estimates the finest detail in each image. Use it to compare images of the same
+  kind. Smoothed or compressed images give a misleading value.
+- **Ratio of two channels**, for areas and cells, divides the brightness of one channel by that of
+  another after subtracting the background.
+
+#### Use the same settings again<a id="same-settings"></a>
+
+**Reuse settings**, at the foot of the Measure window, has three buttons. **Use the settings of…**
+copies the settings of another measurement in the module. **Save settings to a file** keeps them
+for another paper or a colleague, and **Open a settings file…** reads such a file. Only the settings
+are copied. The measurement keeps its own image, areas and tables.
+
+**The Methods paragraph.** **Image processing paragraph**, under **Images** in the module editor,
+also describes how you measured the images. It uses the technical terms that reviewers expect.
+
+#### Measure a whole experiment
+
+1. Arrange your images in folders as replicate / condition / image, such as `day1/WT/01.czi`. File
+   names that hold the condition also work.
+2. Choose **New image set from a folder…** under **Image**, type the folder's path, and click **Find
+   the images**. The list shows the condition and the replicate that the app read for each image.
+3. Choose what to measure. The window shows the result on one image while you change the settings.
+4. Click **Make a table for a graph**, and choose the column to summarize. This table holds one
+   value for each replicate. A statistical test then compares replicates, as reviewers expect.
+5. Click **Measure**. The app measures every image and writes the tables. **Graph…** starts a graph
+   from a table.
+
+The images stay in their folder, on your computer or the lab's server. The paper keeps a list of
+them, with the tables and the areas you drew. A co-author without the images sees the same tables.
+**Problems** tells you when images or settings changed after you measured.
+
+**Measure blind.** Check **Hide names and conditions (measure blind)** above the images. The images
+then appear in random order with numbers in place of names. You draw and correct without knowing
+which sample you see.
+
+#### Join overlapping images (stitching)<a id="stitch-fields"></a>
+
+**Join overlapping images…** turns a grid of images into one large image. Use it when you moved the
+microscope from place to place and let the images overlap at their edges.
+
+1. Type how many images lie across and down, and roughly how much they overlap.
+2. Click **Preview**. The app finds the order of the images and matches their edges. The line below
+   the picture says how many edges match.
+3. Choose another **First image** or another **Order in which they were taken** if the picture looks
+   wrong.
+4. Click **Join**. The app saves the large image as a TIFF file in the module's folder.
+
+Images blend where they overlap. Correct **Uneven light** before you measure across the seams.
+
+#### Cells, yeast and nuclei<a id="cells"></a>
+
+Choose **Cells**, then the **Kind of cell**. The app outlines each cell and lists its length, width,
+area, shape and brightness.
+
+**Find the cells**
+
+- **Found by → Their brightness (threshold)** suits cells that stand out from the background. Check
+  **Cells are darker than the background** for phase contrast.
+- **Draw each outline → At the cell's own edge** keeps cell sizes the same when you move the
+  brightness limit. **At the brightness limit** makes the outlines follow the slider, as MicrobeJ
+  does.
+- **What counts as a cell** leaves out dirt and clumps by their size and shape. The image shows them
+  in a second color.
+- **Sharpest bend (angularity)**, for rods, separates two cells that touch at an angle from one bent
+  cell. An upper limit near 0.4 suits straight cells. Strongly curved cells need a higher limit.
+  MicrobeJ uses the same measure, so its limit is a good start.
+- A closed ring of touching rods is left out, because it encloses background. Draw its cells with
+  **Add a cell**.
+
+**Correct the outlines.** The tools above the image add, reshape, cut and join cells, and leave
+cells out. **Reshape** pulls an outline to the cell's true edge while you drag. The app lists each
+correction and keeps it with the image.
+
+**Measure inside each cell**
+
+- **Small bright spots (foci)** counts the spots in each cell and lists where each one lies. The app
+  compares a spot with the grain inside its own cell, so an evenly lit cell counts none. Set **How
+  much brighter a spot must be** to keep only brighter spots.
+- **Walls that divide a cell (septa)** and **Measure where a cell narrows before it divides** find
+  cells in division.
+- **Compare the cell's edge with its inside** shows whether a protein sits at the membrane. A cell is
+  thinner at its edge, so an evenly spread protein gives a value below 1. Compare your protein with
+  an evenly spread one, such as free GFP.
+- **Picture of the average cell** shows where the light usually lies. The app combines all cells of
+  a condition into one cell of average size. The two ends look alike unless you turn each cell by
+  its brighter end or by its stalk.
+- **Draw all cells side by side, sorted by length (demograph)** and **Draw each cell straightened**
+  make pictures for a figure.
+- **Find stalks** measures the thin tail of cells such as *Caulobacter*. The length of the cell then
+  leaves the stalk out. **How clearly a stalk must show** decides which faint tails count.
+- **Count side branches of a cell** lists the number of branches and their length.
+
+**Follow cells through a movie**
+
+- **Follow the cells** links each cell to the same cell in the next frame and notes when it divides.
+  You get a table of mothers and daughters, and a drawing of the family trees.
+- **Find when something first happens** gives the time at which a cell first meets your rule, such
+  as its first dividing wall.
+
+**Sort cells into groups** counts short and long cells apart, for example.
+
+Look at the outlines in a few images before you measure the whole set. Touching cells and grainy
+images need corrections more often.
+
+#### Teach the app by example<a id="teach-by-example"></a>
+
+**Found by → Examples that I paint** suits images in which one brightness limit fails, such as cells
+on an uneven background. You paint a few examples, and the app learns from them. This choice works
+for cells, objects and covered area.
+
+1. Click **Paint a cell**, and drag a short stroke inside a few cells. Choose dim cells and bright
+   ones.
+2. Click **Paint background**, and drag right beside the cells. The outline runs midway between your
+   two kinds of strokes. Background painted far from the cells makes the outlines too wide.
+3. Look at the outlines, and add a stroke wherever one is wrong. The outlines change after each
+   stroke.
+4. Move **How sure the app must be**. A higher number makes all outlines tighter and leaves out dim
+   cells. A lower number includes more.
+
+The strokes on all images of a set count together, so paint in an image of each condition. The app
+learns on your own computer, from your strokes alone. A co-author who opens the paper gets the same
+cells.
+
+#### Find cells packed closely together<a id="packed-cells"></a>
+
+**Found by → Lines between packed cells** suits crowded cells, such as a small colony on agar. A
+brightness limit joins such cells into one large shape. This choice looks for the thin lines
+between neighbors.
+
+1. Choose **Lines between packed cells** under **Found by**.
+2. Type **About how wide one cell is**. A value up to a quarter too large or too small still works.
+3. Check **Cells are darker than the background** for phase contrast.
+4. Correct the outlines that are wrong.
+
+Expect to correct some. We tried this choice on published movies of four species of bacteria whose
+cells were outlined by hand. About two thirds of the outlines matched a cell. They covered a little
+more than half of all cells. An ordinary brightness limit separated almost none. In very tight rows,
+a cell in the middle can come out about 7% too short.
+
+#### Use a trained model<a id="trained-model"></a>
+
+**Found by → A trained model** helps where cells touch. A trained model has learned from many
+images in which people outlined the cells by hand. Two free programs train such models: Cellpose
+and Omnipose. The app comes without a model, and you add the model's file to your paper.
+
+1. Get a model that suits your images. A lab that works with similar cells may share one, and
+   archives such as [Zenodo](https://zenodo.org) hold others. The model's license says how you may
+   use it.
+2. Convert the model to an .onnx file, which is the form that the app reads. A person who works
+   with Python can do so with the steps below.
+3. Put the .onnx file into the module's folder, and choose it under **Model file (ends in .onnx)**.
+4. Choose Cellpose or Omnipose under **Program that trained the model**.
+5. Type how wide your cells are in pixels, and how wide the cells of the model's training were.
+   The app resizes your image so that the two agree. A Cellpose model expects cells of 30 pixels
+   unless its authors say otherwise.
+
+A model finds only cells that look like those it learned from. A model trained on bright cells
+finds nothing in an image of dark cells. Compare its outlines with your image before you measure.
+A model takes seconds to a minute for each image.
+
+These lines convert a model of Cellpose 3 named `my_model`, after `pip install "cellpose<4" onnx`.
+An Omnipose model holds a network of the same form, so a person who works with Omnipose can
+adapt them:
+
+```python
+import torch
+from cellpose import models, resnet_torch
+
+def style(self, x):
+    mean = x.mean((2, 3))
+    return mean / (mean**2).sum(1, keepdim=True) ** 0.5
+
+resnet_torch.make_style.forward = style
+net = models.CellposeModel(gpu=False, pretrained_model="my_model").net.eval()
+net.mkldnn = False
+size = {2: "height", 3: "width"}
+torch.onnx.export(net, torch.zeros(1, 2, 224, 224), "my_model.onnx",
+                  input_names=["image"], output_names=["flows", "style"],
+                  dynamic_axes={"image": size, "flows": size})
+```
+
+#### From a graph's point to its cell<a id="point-to-cell"></a>
+
+Open a graph of a measured table with **Edit graph…**, and click one of its points. The window
+names the image and the cell behind the value. **Show the cell** opens the Measure window on that
+cell. A value for a whole replicate names its images. A cell that you leave out there also leaves
+the graph at the next **Measure**.
+
+#### One image in the figure, the whole set in the data<a id="representative-image"></a>
+
+**Image for the figure** in the Measure window puts one image of the set into a figure. **Most typical
+image** finds the image closest to the middle value (median) of its condition. This gives you a
+reason to call the image representative. **Show this image in a figure…** takes the image you see.
+The paper keeps a copy of what the panel shows, with the name of the original file.
+
+The set itself goes out as data: **Deposit data and code…** sends every image with its list and
+its tables (see [Deposit the data and code](#deposit-the-data-and-code)).
+
 ### Edit a figure's drawing<a id="edit-a-figures-drawing"></a>
 
 **Edit drawing…** opens a PDF, Illustrator or SVG figure to change it as in Illustrator: move
@@ -1228,7 +1652,7 @@ follow.
      [Choose a test](#choose-a-test) matches each kind of data with its table.
    - **Variables**: for a table of many variables, how each column is read: *Number*,
      *Category*, *Yes or no* (0 and 1, yes and no, true and false), or *Names the subjects* for a
-     first column of names. Under **Reference, or no**, a category's reference is the level the
+     first column of names. Under **Compared with**, a category's reference is the level the
      others are compared with, the first in the file unless you choose another, and a yes-or-no
      column's choice, such as *No is 0*, is the value that counts as no. Such a table has one
      layout, a row per subject, so it has no **Layout**.
@@ -1248,8 +1672,7 @@ follow.
      asking when they hold values. Excluded values and the column letters of formulas move with
      their columns. The graph draws the mean of each X's replicates with its error bar; check
      **Each value as a point** to draw each replicate behind it, in a paler shade. A curve fit
-     reads each replicate as a point. **Save** writes the new layout; until then,
-     ⌘Z (Ctrl+Z) takes it back.
+     reads each replicate as a point. ⌘Z (Ctrl+Z) takes the new layout back.
 3. Choose the kind of graph: **Bars with points**, **Scatter dot plot**, **Box and whiskers**,
    **Violin plot**, **Before–after** or **Estimation plot** for one factor, a **Bland–Altman
    plot** of two methods on the same samples, or a **QQ plot** or **Histogram** for the spread of
@@ -1257,7 +1680,7 @@ follow.
    **Volcano plot** of multiple t tests; **XY** for curves, with the fitted line or dose–response
    curve of its test; **Survival curves**, with **Number at risk** for a row per group under
    the time axis that counts the subjects still followed at each tick; **Bars of counts**, side by side, or stacked to 100%
-   with **Percentages of each row**; **Nested scatter plot**, which draws each subject's values
+   with **Show each row as percentages**; **Nested scatter plot**, which draws each subject's values
    side by side within its group, with the group's mean of the subjects' means and its error bar
    (clear **Each value as a point** to draw each subject's mean alone); or **Scatter of two
    variables** for a table of many variables, a point for each subject, with the variables it
@@ -1267,13 +1690,12 @@ follow.
    map** of a correlation matrix or a hierarchical clustering, or the **Scree plot** and
    **Biplot** of a principal component analysis; or a **Pie chart**, a **Donut chart** or
    **Stacked bars to 100%** of a table of parts of a whole. **Arrange**
-   stands grouped
-   bars or dots **Side by side in each row**, **Separated by data set** (a block for each data
-   set, with a bar for each row in the row's color) or, for bars, **Stacked in each row**, with
-   **Percentages of each row** for bars stacked to 100%. **Draw across** draws bars, dots, boxes
-   and violins across, with the categories down the left and the brackets at the right. A
+   stands grouped bars or dots **Side by side in each row** or in **One block for each data set**.
+   Bars can also be **Stacked in each row**, and **Show each row as percentages** then stacks them
+   to 100%. **Turn the graph on its side** lists the groups down the left, with the brackets at
+   the right. A
    stacked graph draws no brackets.
-4. Set the error bars (mean ± SD, mean ± SEM, mean with 95% CI, median with range, median with
+4. Open the **Graph** tab at the right. Set the error bars (mean ± SD, mean ± SEM, mean with 95% CI, median with range, median with
    interquartile range, or geometric mean with geometric SD, for values above 0 that spread
    evenly once logged), the axis titles and limits (a logarithmic axis for doses), and the size. Axis titles take the
    module text's marks: `OD~600~` gives a subscript. **Break from** and **to** under an axis
@@ -1288,10 +1710,11 @@ follow.
    another dataset of the module after the graph's own, such as a second file of the same
    kind of table, each in the next color; check **Show** beside one of its tests to draw its
    fit or comparisons too.
-5. Check the test the app added, under **Tests** (see [Statistics](#statistics)), or ask
+5. Check the test the app added, in the **Tests** tab (see [Statistics](#statistics)), or ask
    **Which test?** for a suggestion. **Show on graph** draws its comparisons as brackets, with
-   stars or P values.
-6. Click **Save**, and write the caption. Say in it what the bars show, the n of each group and
+   stars or P values. **Results** under the graph gives what each test found, and **Details**
+   beside a result opens that test.
+6. Click **Done**, and write the caption. Say in it what the bars show, the n of each group and
    what it counts, and the test: "Mean ± s.d.; n = 5 mice; Welch's t test". Problems names what
    a legend leaves out (see [Statistics in the legends](#statistics-in-the-legends)).
 
@@ -1308,8 +1731,8 @@ as other figures are, and *Figures for submission* adds its data file to the zip
 **Style.** Every graph takes the paper's graph style, which you set once in ⚙ → **Graphs** (see
 [Format for a journal](#format-for-a-journal)). A paper that sets none draws filled circles, pale
 fills of the group colors, 0.5 pt lines and 7 pt Arial, or the nearest size the document's
-journal takes: 8 pt for *PLOS ONE*, which asks for 8 to 12 pt. Under **Style** in the graph
-window, give one graph options of its own:
+journal takes: 8 pt for *PLOS ONE*, which asks for 8 to 12 pt. The **Style** tab of the graph
+window gives one graph options of its own:
 
 - **Colors**: the color of each group or series. Click a group's color to open its panel: drag
   on the wheel for the hue (around) and the saturation (out from the middle), set
@@ -1334,7 +1757,7 @@ figure checks test the text and lines at the style's sizes, so a journal that as
 such as *PLOS ONE*, accepts a graph whose style sets 8 pt.
 
 **In the grid.** The grid shows the file as the tests read it. A CSV file is edited there: type
-over a cell, paste a block from Excel, and **Save** writes the file in its own layout and
+over a cell or paste a block from Excel, and the app saves the file in its own layout and
 encoding. Excel on Windows saves "CSV (Comma delimited)" in Windows-1252, which holds µ, °, ±
 and the accented letters of Western Europe; to type β or another character outside it, save the
 file in Excel as CSV UTF-8 first. Enter ends the typing and moves down, Tab moves along the row,
@@ -1356,7 +1779,8 @@ left out too, as R leaves it out.
 **The spread of the values.** A **QQ plot** draws each group's values, in increasing order,
 against the quantiles of a normal distribution, with a line through the first and third
 quartiles: values from a normal distribution lie close to the line. A **Histogram** counts each
-group's values in bins, side by side. **Bin width** and **First bin starts at** set the bins; left
+group's values in bins, side by side. **Width of each bar (bin width)** and **First
+bar starts at** set the bins; left
 empty, they follow the Freedman–Diaconis rule, and each box shows in gray the width or start
 chosen. The table below them lists the frequency distribution, the number of values in each bin,
 for a table in the paper. Tests show their results in their cards beside these two graphs.
@@ -1648,7 +2072,7 @@ test's result, says in plain words what the numbers show:
   differed. A small P makes chance an unlikely explanation; it says nothing of whether the effect
   is large enough to matter. A P above 0.05 does not show that nothing differs: a small experiment
   can miss an effect that matters, and its CI shows how large an effect the data still allow.
-- **Comparisons** after an ANOVA say which groups differ, with their P values adjusted for the
+- The comparisons after an ANOVA say which groups differ, with their P values adjusted for the
   number of comparisons made.
 
 In the example, with A8 excluded, the treated wells average 4.36 ng/mL more than the control
@@ -1675,9 +2099,9 @@ the module editor. When you choose a file, the app adds the usual test for the d
 | Two groups | Welch's t test (paired t test for matched rows) | Student's t test, one-sample t test, Mann–Whitney test, Wilcoxon tests, Kolmogorov–Smirnov test (two samples), ratio paired t test and Bland–Altman analysis for matched rows |
 | Three or more groups | One-way ANOVA with Tukey's comparisons (repeated-measures ANOVA for matched rows) | Welch's ANOVA, Brown–Forsythe ANOVA, Kruskal–Wallis with Dunn's comparisons, Friedman test; Dunnett's comparisons with a control; Fisher's LSD test; Holm, Šidák, Bonferroni and false-discovery-rate adjustments |
 | Two factors | Two-way ANOVA (with repeated measures for matched rows) | Comparisons within each row, with Šidák's (the default), Holm–Šidák, Holm, Bonferroni or false-discovery-rate adjustment; multiple t tests, one per row |
-| XY | Linear regression | Pearson and Spearman correlation, dose–response curve (four parameters, or three with **Hill slope of 1**) with its EC50 or IC50, curve fit of 25 models (see [Fit a curve](#fit-a-curve)), Deming regression (see [Straight lines](#straight-lines)), area under the curve, simple logistic regression of a Y of 0 and 1 |
+| XY | Linear regression | Pearson and Spearman correlation, dose–response curve (four parameters, or three with **Fix the steepness (Hill slope 1)**) with its EC50 or IC50, curve fit of 25 models (see [Fit a curve](#fit-a-curve)), Deming regression (see [Straight lines](#straight-lines)), area under the curve, simple logistic regression of a Y of 0 and 1 |
 | Survival | Log-rank (Mantel–Cox) test | Gehan–Breslow–Wilcoxon test; **Test for trend** across three or more groups in their order |
-| Counts | Fisher's exact test (2 × 2), chi-square test (larger tables) | Chi-square test of a 2 × 2 table, with or without **Yates's correction**; McNemar's test of matched pairs, with or without its **Continuity correction**; chi-square test for trend across ordered rows |
+| Counts | Fisher's exact test (2 × 2), chi-square test (larger tables) | Chi-square test of a 2 × 2 table, with or without **Correct for small counts (Yates)**; McNemar's test of matched pairs, with or without **Correct for small counts (continuity correction)**; chi-square test for trend across ordered rows |
 | Nested | Nested t test (two groups), nested one-way ANOVA with Tukey's comparisons (more) | Dunnett's comparisons with a control; Holm–Šidák, Šidák, Holm, Bonferroni and false-discovery-rate adjustments |
 | Parts of a whole | Fraction of total | Chi-square goodness-of-fit test, against equal proportions or those under **Expected proportions** |
 | Many variables | None: a regression needs its outcome chosen | Multiple linear regression, multiple logistic regression, Poisson regression, Cox proportional-hazards regression, multifactor ANOVA, the correlation matrix, principal component analysis, hierarchical clustering and k-means clustering (see [Regression on many variables](#regression-on-many-variables)) |
@@ -1694,21 +2118,23 @@ Prism does: the group is a fixed effect, and each subject has an intercept of it
 values of one animal count as one animal. Their n is the number of subjects in each group, and
 the result gives the number of values beside it: *n* = 4 subjects per group (20 values each).
 The notes give the SD between subjects and a test of whether the subjects differ. The tests take
-Kenward and Roger's degrees of freedom, as Prism 11.2 does, and **Degrees of freedom** and
-**Variance of zero** under the test offer Prism's other choices (see
+Kenward and Roger's degrees of freedom, as Prism 11.2 does. Two menus under the test offer Prism's
+other choices: **How to count independent information (degrees of freedom)** and **If subjects do
+not differ from each other (variance of zero)** (see
 [Choices of a mixed-effects model](#mixed-model-df)).
 
 **Missing values in repeated measures.** Repeated-measures ANOVA needs a value of every subject in
 every condition. On a repeated-measures test, **Model** chooses what happens when one is missing:
-*Repeated-measures ANOVA, or a mixed-effects model when a value is missing* (the default, as in Prism) fits a mixed-effects
-model, which keeps every value, and says so in the notes; *Mixed-effects model* fits the model
-on complete data too; *Repeated-measures ANOVA of complete subjects* leaves out each subject with
-a missing value, and a two-way ANOVA with repeated measures asks for complete data. The model's
+*Let the app choose: a mixed-effects model when values are missing* (the default, as in Prism) uses
+repeated-measures ANOVA on complete data. It changes to a mixed-effects model when a value is
+missing, and says so in the notes. *Mixed-effects model: uses every value* fits the model on
+complete data too. *Repeated-measures ANOVA: complete subjects only* leaves out each subject with a
+missing value. A two-way ANOVA with repeated measures then asks for complete data. The model's
 comparisons are t tests of its means, with Holm's correction by default after one factor, and
-Šidák's within each row after two. The model's tests offer the same choices as the nested tests
-(see [Choices of a mixed-effects model](#mixed-model-df)). Repeated-measures one-way ANOVA itself
-corrects for sphericity by Greenhouse and Geisser's method, and **Sphericity** chooses whether to
-assume it instead.
+Šidák's within each row after two. The model's tests offer the same choices as the nested tests (see
+[Choices of a mixed-effects model](#mixed-model-df)). Repeated-measures one-way ANOVA itself
+corrects for sphericity by Greenhouse and Geisser's method, and **Equal variation between conditions
+(sphericity)** chooses whether to assume it instead.
 
 **Which test?** under **Tests** asks a question or two in plain words: what you want to know
 (whether the groups differ, whether a group differs from a set value, or whether two measures go
@@ -1763,8 +2189,8 @@ the values of each group:
   the graph and the tests as **Exclude value** in the grid does; **Include** takes it back. The
   test marks the values, and you decide: each value stays in until you click.
 
-**After a one-way ANOVA.** With **Fisher's LSD test** or a correction chosen under
-**Comparisons**, **Pairs to compare** lists every pair of groups, each checked: leave checked the
+**After a one-way ANOVA.** With **Fisher's LSD test** or a correction chosen under **How to
+compare the groups**, **Pairs to compare** lists every pair of groups, each checked: leave checked the
 pairs you planned to compare, and the comparisons and their correction cover those pairs alone,
 as Prism's selected pairs do. **Test for linear trend** adds the slope of the group means
 across the groups in their order, such as doses from low to high, with its CI and P.
@@ -1795,29 +2221,29 @@ spread and shape as well as their middle.
 > one you chose. You choose the test: decide on it before you look at the result, and
 > say which test you used in the Methods.
 
-**Multiple t tests (one per row)** compare two groups in each row of a grouped table, such as
-one row per gene, as Prism's multiple t tests do. **Test per row** chooses Welch's t test (the
+**Multiple t tests (one per row)** compare two groups in each row of a grouped table, such as one
+row per gene, as Prism's multiple t tests do. **Test for each row** chooses Welch's t test (the
 default), Student's t test, the paired t test (for matched rows: the second replicate of one group
-with the second of the other) or the Mann–Whitney test. **Comparisons** chooses the correction
-across rows: the two-stage step-up method of Benjamini, Krieger and Yekutieli (the default, as in
-Prism) or Benjamini–Hochberg, which keep the false discovery rate at **False discovery rate Q (%)** (1% unless you
-change it) and give each row a q value; or Holm–Šidák, Šidák, Holm, Bonferroni or none, at
-**Alpha** (0.05 unless you change it). A table lists each row with its difference (the first
-group less the second), its P, its q value or adjusted P, and whether it is a discovery; a table
-of more than 100 rows lists the 100 of smallest P. Each row is cited by its name, such as
-`@stat:genes-rows/gapdh`. A **Volcano plot** draws the rows: the difference against −log₁₀ P,
-the discoveries in the color of the group they are higher in, and a dashed line at the P below
-which rows are discoveries. **Difference threshold** adds dashed lines at ± that difference, and
-grays the discoveries between them.
+with the second of the other) or the Mann–Whitney test. **How to compare the groups** chooses the
+correction across rows: the two-stage step-up method of Benjamini, Krieger and Yekutieli (the
+default, as in Prism) or Benjamini–Hochberg, which give each row a q value and accept the **Share of
+false findings to accept, Q (%)** that you type (1% unless you change it); or Holm–Šidák, Šidák,
+Holm, Bonferroni or no correction, at the **Cut-off for P (alpha)** (0.05 unless you change it). A
+table lists each row with its difference (the first group less the second), its P, its q value or
+adjusted P, and whether it is a discovery; a table of more than 100 rows lists the 100 of smallest
+P. Each row is cited by its name, such as `@stat:genes-rows/gapdh`. A **Volcano plot** draws the
+rows: the difference against −log₁₀ P, the discoveries in the color of the group they are higher in,
+and a dashed line at the P below which rows are discoveries. **Highlight only differences larger
+than** adds dashed lines at ± that difference, and grays the discoveries between them.
 
-**Area under the curve** adds the area under each series of an XY table by the trapezoid rule,
-from the means at each X, above **Baseline (Y)** (0 unless you change it); a curve that dips below
-the baseline is cut where it crosses it. Each region above the baseline is a peak when it rises
-at least **Smallest peak (% of the range of Y)** of the way from the lowest Y to the highest (10% unless you change
-it). With replicates at every X, and a curve that stays above its baseline, the area comes with
-its 95% CI, as Prism computes it. A table lists the area of each series, and of each peak where a
-series has more than one; an XY graph that shows the test shades the areas and draws the
-baseline.
+**Area under the curve** adds the area under each series of an XY table by the trapezoid rule, from
+the means at each X, above the level you type under **Measure the area above Y =** (0 unless you
+change it); a curve that dips below the baseline is cut where it crosses it. Each region above the
+baseline counts as a peak. **Leave out peaks smaller than (% of the range of Y)** drops the small
+ones (under 10% unless you change it). With replicates at every X, and a curve that stays above its
+baseline, the area comes with its 95% CI, as Prism computes it. A table lists the area of each
+series, and of each peak where a series has more than one; an XY graph that shows the test shades
+the areas and draws the baseline.
 
 Fisher's exact test and the chi-square test of a 2 × 2 table also give the relative risk of
 the first outcome (the first row's risk over the second's), with Koopman's score interval, and
@@ -1877,7 +2303,8 @@ into the Methods paragraph, as in *nested one-way ANOVA (mixed-effects model, RE
 Roger's degrees of freedom)*.
 
 **Variance of zero.** When the subjects differ less than their values do, the variance between
-subjects is estimated as zero, a singular fit, and the notes say so. **Variance of zero** chooses
+subjects is estimated as zero, a singular fit, and the notes say so. **If subjects do not differ from
+each other (variance of zero)** chooses
 what the model does then:
 
 - *Keep the term, with its variance at zero* (the default, as in Prism and R's lme4) keeps the
@@ -1904,13 +2331,13 @@ Kenward–Roger** sets it. The guide suggests; the test stays the one you choose
 before you read the result, and name it in the Methods.
 
 **Sphericity.** Repeated-measures one-way ANOVA of complete subjects assumes that the differences
-between every pair of conditions have the same variance. **Sphericity** chooses how it treats that
-assumption: *Not assumed: Greenhouse–Geisser correction* (the default, as in Prism) lowers the
-degrees of freedom by ε, which suits most repeated measures, where conditions near in time
-correlate more than distant ones; *Assumed: no correction* tests on the full degrees of freedom,
-which suits conditions given in random order to each subject. The notes give ε either way. A
-mixed-effects model assumes the same correlation between every pair of a subject's values, and
-takes no correction.
+between every pair of conditions have the same variance. **Equal variation between conditions
+(sphericity)** chooses how it treats that assumption: *Not assumed: Greenhouse–Geisser correction*
+(the default, as in Prism) lowers the degrees of freedom by ε, which suits most repeated measures,
+where conditions near in time correlate more than distant ones; *Assumed: no correction* tests on
+the full degrees of freedom, which suits conditions given in random order to each subject. The notes
+give ε either way. A mixed-effects model assumes the same correlation between every pair of a
+subject's values, and takes no correction.
 
 In the module's file these choices are the test's `ddf:`, `variance:` and `sphericity:` keys (see
 [the file format](format.md)).
@@ -1952,14 +2379,14 @@ enzyme, so that the others are compared on a curve of the same shape. A paramete
 **Constant** has one value already, and so is not shared. The graph draws each series' curve in
 the series' color.
 
-**Compare with** fits a second model to the same points and says which fits better, as Prism's
-comparison of models does: the extra sum-of-squares F test where one model is a special case of
-the other, such as Michaelis–Menten and the allosteric curve, or one site and two sites, and AICc
+**Compare with another model** fits a second model to the same points and says which fits better, as
+Prism's comparison of models does: the extra sum-of-squares F test where one model is a special case
+of the other, such as Michaelis–Menten and the allosteric curve, or one site and two sites, and AICc
 otherwise. The fuller model is preferred by the F test where P < 0.05, and by AICc the model with
 the lower AICc, with the probability that it is the better. On several series, check a parameter
 under **Test whether these differ between the series** to test whether, say, the LogEC50 differs
-between them: the fit with a value for each series against the fit with one for all. The card
-names the fit preferred with the test, which `@stat:kin-fit/comparison` cites; with the F test,
+between them: the fit with a value for each series against the fit with one for all. The card names
+the fit preferred with the test, which `@stat:kin-fit/comparison` cites; with the F test,
 `@stat:kin-fit` prints its P, and `@stat:kin-fit/full` its F and P. A fit compares with another
 model or between its series, one at a time.
 
@@ -1987,13 +2414,13 @@ bottom, says so in place of a value; dilute it and measure it again. **List the 
 data** makes a dataset of the samples' X, grouped by name: samples whose names differ only by a closing number share a group
 (Control 1 and Control 2 go in the group Control), to graph and test, as a dataset of each series' values is.
 
-**Weights** weight each point by 1/Y, 1/Y², 1/X or 1/X², for data whose scatter grows with Y or
-X. **CIs of the parameters** are asymptotic, from each parameter's SE, as Prism and R give them,
-or by the profile likelihood, which follows a curve's shape better on few points. **Band on the
-graph** draws the 95% confidence band of the curve, or the prediction band of a new point, about
-the curve. **Curve from X** and **To** draw the curve over a range of your own, wider than the
-data, which widens the X axis to hold it. A model on the log of the dose, such as log(agonist),
-is fitted on the logs of the doses, as a dose–response curve is.
+**Weights** weight each point by 1/Y, 1/Y², 1/X or 1/X², for data whose scatter grows with Y or X.
+**How to find the confidence intervals** offers a quick way (asymptotic, as Prism and R do it) and a
+more accurate one (profile likelihood), which suits few points. **Shaded band around the curve**
+draws where the true curve probably lies (the 95% confidence band), or where 95% of new points would
+fall (the prediction band). **Curve from X** and **To** draw the curve over a range of your own,
+wider than the data, which widens the X axis to hold it. A model on the log of the dose, such as
+log(agonist), is fitted on the logs of the doses, as a dose–response curve is.
 
 **Your own equation…**, at the foot of **Model**, fits a curve you write, such as
 `Y = Vmax * X^h / (Khalf^h + X^h) + NS * X`. Write X for the data's X and name each parameter
@@ -2022,9 +2449,10 @@ points less the curve, which the fit assumes to be normal. A check with P below 
 orange and adds a note. Each has a copy button: `@stat:kin-fit/runs`, `@stat:kin-fit/replicates`
 or `@stat:kin-fit/normality` prints, say, "7 runs, P = 0.61".
 
-**Robust fit: leave out outliers** finds outliers by ROUT, the method of **Identify outliers**:
-the curve is fitted so that a few wild points barely move it, and each point far from it at the
-false discovery rate **Q** (1% unless you type another) is an outlier. The outliers are left out
+**Leave out points that lie far from the curve (robust fit)** finds outliers by ROUT, the method of
+**Identify outliers**: the curve is fitted so that a few wild points barely move it, and each point
+far from it is an outlier. **Strictness Q (%)** is 1 unless you type another number, and a smaller
+one leaves out fewer points. The outliers are left out
 and the rest fitted by least squares, as Prism does; the card lists them, and the graph draws
 them open and leaves them out of the means. With no outlier, the fit is the least-squares fit.
 Each series is judged on its own; with shared parameters, every point together. The Methods say
@@ -2085,18 +2513,18 @@ series with its YIntercept and Slope, the bands and the checks of any curve fit:
   Slope and test YIntercept instead, to ask whether the parallel lines sit at different heights.
 - **Through the origin.** Check **Constant** beside YIntercept and leave it at 0, for a line that
   must pass through zero, such as a response to no stimulus.
-- **A line or a curve?** **Compare with** a quadratic tests whether the points bend: the F test
-  prefers the quadratic where P < 0.05.
+- **A line or a curve?** **Compare with another model**, a quadratic, tests whether the points bend:
+  the F test prefers the quadratic where P < 0.05.
 - **Read X from Y.** Rows with a Y and a name in place of X are read from the line, as from any
   standard curve, such as a BCA assay's.
 
 **Deming regression**, under **Add a test** on XY data, fits a line when X as well as Y is measured
-with error, as when two methods measure the same samples: linear regression assumes X has no
-error, which pulls the slope toward zero. It gives the slope and the Y intercept with their 95% CIs, by the jackknife;
-two methods agree where the slope's CI includes 1 and the intercept's includes 0. **Error SD ratio (Y's
-method ÷ X's)** is 1 when both methods have the same measurement error; type the ratio of their SDs, from
-replicates of each method, when they differ. The graph draws the line without a band.
-`@stat:methods/slope` and `@stat:methods/intercept` cite them.
+with error, as when two methods measure the same samples: linear regression assumes X has no error,
+which pulls the slope toward zero. It gives the slope and the Y intercept with their 95% CIs, by the
+jackknife; two methods agree where the slope's CI includes 1 and the intercept's includes 0. **Error
+of the Y method ÷ error of the X method (SD)** is 1 when both methods are equally precise. When they
+differ, type the ratio of their SDs, from replicates of each method. The graph draws the line
+without a band. `@stat:methods/slope` and `@stat:methods/intercept` cite them.
 
 **Bland–Altman analysis**, under **Add a test** on a column table of two methods that measured
 the same samples, each sample on a row with **Matched rows** checked, asks how closely the methods
@@ -2130,7 +2558,7 @@ by side. `@stat:cycle-fractions/treated/g1` prints a part's percentage with its 
 A table of many variables holds a row per subject, such as a patient or a mouse, and a column per
 variable measured on it: choose *Many variables (a row per subject)* under **Table**, or open a
 file laid out so, which the app reads as such. **Variables** lists each column with its kind:
-*Number*, *Category*, *Yes or no*, or *Names the subjects*. Under **Reference, or no**, a
+*Number*, *Category*, *Yes or no*, or *Names the subjects*. Under **Compared with**, a
 category's reference is the level its other levels are compared with, the first by default, and
 a yes-or-no variable's choice, such as *No is no*, is the value that counts as no. The
 **Scatter of two variables** graph draws one against another, a point for each subject, and
@@ -2139,7 +2567,8 @@ a yes-or-no variable's choice, such as *No is no*, is the value that counts as n
 **Multiple linear regression**, under **Add a test**, fits an outcome of numbers to several
 predictors at once, so that each predictor's coefficient is its effect with the others held
 constant: Age's coefficient is how much the outcome rises with each year of age, in subjects of the
-same sex and stage. Choose the **Outcome**, and check the **Predictors**; each subject with a value
+same sex and stage. Choose the **Outcome**, and check the variables that may
+explain it, called predictors; each subject with a value
 of each counts, and the card says how many were left out. A category gives a term for each level
 but its reference, compared with the reference, such as Stage: III vs I. **Add interaction** adds
 the interaction of two predictors, where the effect of one depends on the other, such as an effect
@@ -2150,7 +2579,8 @@ F test, whose P is the test's. Copy a term's reference with the button beside it
 `@stat:glucose-model/age` prints Age's coefficient with its CI, `/p` after it the P alone, and
 `/full` the coefficient, its CI, its t test and P. The variance inflation factors say how much each
 predictor overlaps the others: above 5, its coefficient is hard to tell from theirs, and the card
-says so. Under **Each predictor, dropped from the model**, the card tests each predictor whole,
+says so. Under **How much each
+predictor matters**, the card tests the model without each predictor in turn,
 all of a category's levels at once, such as Stage: `@stat:glucose-model/stage/test` prints *F*(2,
 23) = 8.97, *P* = 0.0013. The results match R's `lm`, `drop1` and car's `vif`.
 
@@ -2169,15 +2599,16 @@ ratios from so few lean away from 1, and when a predictor separates the outcomes
 treated mouse survived. The results match R's `glm`, `confint`, `drop1` and pROC.
 
 **Cox proportional-hazards regression** models the time to an event, such as death or relapse,
-on the predictors you check. Choose the **Time to the event**, such as Days, and the **Event**, a
+on the predictors you check. Choose the **Time to the event**, such as Days, and
+**Whether the event happened**, a
 yes-or-no variable whose yes is the event; a subject without it is censored at the end of its
 time. Each term's estimate is a hazard ratio: how many times the rate of the event multiplies
 with each unit of a number, or at a level of a category against its reference, at any time of the
 follow-up. Its 95% CI and P come from the Wald test, as R's `coxph` gives them, with Efron's
 method for times that tie; the test's P is the likelihood-ratio test of the whole model, and the
 card adds the number of events and the concordance, the share of pairs of subjects in which the
-one with the higher risk had the event first. Under **Proportional hazards**, the card tests
-whether each hazard ratio stays the same over the follow-up, as R's `cox.zph` tests it: a small P
+one with the higher risk had the event first. Under **Whether each hazard ratio stays the same over
+time (proportional hazards)**, the card gives the test of R's `cox.zph`: a small P
 means the hazard ratio changes with time, and the one the card gives is an average over the
 follow-up. `@stat:survival-model/ph` prints the test of the whole model. The card warns when fewer
 than 10 events come to each term, and when a hazard ratio runs off to 0 or infinity, as when no
@@ -2190,17 +2621,18 @@ hazard ratios, on a logarithmic axis, and at 0 for the coefficients of a linear 
 draws a multiple linear regression's residuals against its fitted values: scattered evenly about
 zero, they suit the model; a curve or a funnel in them asks for a transform or another predictor.
 
-**Multifactor ANOVA** compares an outcome of numbers across the groups that two or more factors
-set, such as sex, diet and strain, as Prism's multifactor ANOVA does: three-way ANOVA, and ANOVA
-with more factors. Choose the **Outcome** and check the **Factors**, each a category or a yes-or-no
-variable; a number becomes a factor once **Variables** sets it as a category, such as a year. The
-card gives the main effect of each factor and each interaction, such as Sex × Diet, with its F
-test and partial η², and the F test of the whole model, whose P is the test's. Each effect is
-tested by its type III sum of squares, which holds the other effects constant when the groups
-differ in size, as R's `car::Anova` with sum-to-zero contrasts gives it. **Interactions** leaves
-out the interactions of three or more factors, or all of them, when a combination of levels has
-no subject, as the card then asks. `@stat:mass-anova/sex:diet/full` prints the interaction of sex
-and diet, such as *F*(2, 315) = 7.92, *P* = 0.00044, and `/sex/effect` the partial η² of sex.
+**Multifactor ANOVA** compares an outcome of numbers across the groups that two or more factors set,
+such as sex, diet and strain, as Prism's multifactor ANOVA does: three-way ANOVA, and ANOVA with
+more factors. Choose the **Outcome** and check the factors, each a category or a yes-or-no variable;
+a number becomes a factor once **Variables** sets it as a category, such as a year. The card gives
+the main effect of each factor and each interaction, such as Sex × Diet, with its F test and partial
+η², and the F test of the whole model, whose P is the test's. Each effect is tested by its type III
+sum of squares, which holds the other effects constant when the groups differ in size, as R's
+`car::Anova` with sum-to-zero contrasts gives it. **Test whether factors change each other's effect
+(interactions)** leaves out the interactions of three or more factors, or all of them, when a
+combination of levels has no subject, as the card then asks. `@stat:mass-anova/sex:diet/full` prints
+the interaction of sex and diet, such as *F*(2, 315) = 7.92, *P* = 0.00044, and `/sex/effect` the
+partial η² of sex.
 
 **Correlation matrix** gives the correlation of each pair of the number variables you check under
 **Variables**, such as age, glucose and dose, as Prism's correlation matrix does: Pearson's r
@@ -2217,18 +2649,18 @@ variable: each cell's color runs from the first color under **Style** at −1, t
 to the second at +1, with its r printed where it fits, and a color bar beside the square gives
 the scale.
 
-**Principal component analysis** sums up the number variables you check under **Variables** in
-a few components, each a weighted sum of them, the first holding as much of their variance as one
-can, the second as much of the rest, and so on, as Prism's PCA does. **Standardize each
-variable**, on by default, scales each to a mean of 0 and an SD of 1, so that variables in
+**Principal component analysis** sums up the number variables you check under **Variables** in a few
+components, each a weighted sum of them, the first holding as much of their variance as one can, the
+second as much of the rest, and so on, as Prism's PCA does. **Put all variables on the same scale
+(standardize)**, on by default, scales each to a mean of 0 and an SD of 1, so that variables in
 different units weigh alike; unchecked, each is only centered, and the larger values weigh more.
 Each subject with a value of each variable counts. **Components to keep** keeps those whose
 eigenvalue is above 1 by default, Kaiser's rule, or the first so many. The card lists each
 component's eigenvalue and share of the variance, and each variable's loading on the components
 kept: for standardized values, its correlation with the component. `@stat:cohort-pca/pc1/variance`
-prints PC1's percentage of the variance, `/pc1/eigenvalue` its eigenvalue and `/pc1/age` the
-loading of age; the results match R's `prcomp`, with each component's largest coefficient made
-positive, as a component's sign is arbitrary.
+prints PC1's percentage of the variance, `/pc1/eigenvalue` its eigenvalue and `/pc1/age` the loading
+of age; the results match R's `prcomp`, with each component's largest coefficient made positive, as
+a component's sign is arbitrary.
 
 The **Scree plot** draws each component's eigenvalue in order, the components kept filled, with
 a dashed line at the cut of Kaiser's rule. The **Biplot** draws each subject's scores on PC1 and
@@ -2238,10 +2670,11 @@ category, such as sex. Variables whose arrows point the same way rise and fall t
 **Hierarchical clustering** groups the subjects that are alike in the number variables you check
 under **Variables**, as Prism's cluster analysis does. It joins the two nearest subjects, then
 the two nearest subjects or clusters, and so on until one cluster is left, by Euclidean distance
-between their values, each standardized under **Standardize each variable** as for a PCA.
-**Linkage** sets how far apart two clusters are: their farthest subjects (complete, the default),
-their nearest (single), the mean of every pair (average) or how much joining them adds to the
-spread within clusters (Ward's). **Clusters** cuts the tree into so many clusters, and the card
+between their values, each on the same scale as for a PCA.
+**How to compare two clusters (linkage)** sets how far apart two clusters are: by their two most
+distant subjects (complete, the default), their two closest (single), the average of every pair
+(average), or how much joining them adds to the spread within clusters (Ward's). **Number of
+clusters** cuts the tree into so many clusters, and the card
 lists their subjects: `@stat:cohort-clusters/cluster-1/n` prints the number in the first. The
 trees, and the clusters cut, match R's `hclust` and `cutree`.
 
@@ -2251,7 +2684,7 @@ under **Style** through white at 0 to the second; the subjects' tree runs down t
 variables' across the top. With clusters cut, a strip of their colors runs beside the rows, with
 a key under the color bar.
 
-**K-means clustering** divides the subjects into the number of **Clusters** you choose, 2 by
+**K-means clustering** divides the subjects into the **Number of clusters** you choose, 2 by
 default, each subject in the cluster whose mean is nearest, as R's `kmeans` does from 25 starts,
 keeping the clusters with the least spread within them. The card lists each cluster's subjects
 and its mean of each variable, in the variable's own units, and the share of the variation
@@ -2273,7 +2706,7 @@ experiments", "mean ± SEM", "error bars show the SD" or "Welch's t test", and n
 information, what it leaves out. **Add to the legend**, beside such a problem, adds the missing
 items at the end of the legend, as references that print the values: `@stat:growth-t/n` and
 `@stat:growth-t/method`. Where brackets show stars, Problems also asks for the exact P value, in
-the legend or the text; choose **P values** under **Brackets show** to print it on the graph. A
+the legend or the text; choose **P values** under **Show significance as** to print it on the graph. A
 test that treats matched rows as independent groups is a warning, with the test that uses the
 pairing.
 
@@ -2365,10 +2798,11 @@ at a glance what still needs work. **Tags** make the Library search more useful.
 
 ### Tasks and deadlines<a id="tasks-and-deadlines"></a>
 
-Under the title in the module editor, **Owner** names the author writing the module, chosen
-from the paper's author list, and **Due** gives the day it is due. Both are saved in the module
-file, next to its status, so co-authors who share the folder see them as soon as it syncs. A
-module is done once its status is **final**.
+**Owner** names the author writing a module, chosen from the paper's author list, and **Due**
+gives the day it is due. Set them in the **Tasks** tab of the Library, with the calendar beside
+the module, or in the module editor under **Details**. Both are saved in the module file, next to
+its status, so co-authors who share the folder see them as soon as it syncs. A module is done
+once its status is **final**.
 
 The **Tasks** tab in the Library lists the modules still to finish. **By owner** groups them
 under each author, the soonest due first; **By date** sorts them into past due, due within 7
@@ -2393,7 +2827,7 @@ go.
   Results ("Hypoxia accelerates early growth" as a subheading above each result).
 - **Collapse** a long section with its arrow.
 - **Remove a section** via **▾** → *Remove section*. This only takes it out of the
-  document; your modules are kept. A note at the bottom of the window offers **Undo**.
+  document; your modules are kept. The message that follows offers **Undo**.
 
 ### Add modules to the document
 
@@ -2414,8 +2848,8 @@ per document). The **Unused** filter shows modules not yet in this document.
   (**Esc** cancels).
 - Remove a module from this document with the **×** on its card. The module stays in the
   Library and in your other documents.
-- **Undo:** after you remove a card or move it to another section, a note at the bottom of the
-  window says what changed, with **Undo**. **⌘Z** (**Ctrl+Z** on Windows and Linux) undoes the
+- **Undo:** after you remove a card or move it to another section, a message at the bottom right
+  says what changed, with **Undo**. **⌘Z** (**Ctrl+Z** on Windows and Linux) undoes the
   latest outline changes one by one, while the cursor is outside the text fields and no editor
   is open. A change a co-author makes to the outline meanwhile clears what there is to undo.
 
@@ -2454,9 +2888,11 @@ reads **not cited yet**; from its first citation on, that citation sets its numb
 
 ### Problems
 
-The bar at the bottom says "None. All references resolve." when everything is consistent.
-Otherwise click it to see the list; click a problem to select (and sometimes open) the
-module concerned. A problem on a line of the text opens the module at that line.
+The bar at the bottom says "None. Every figure, table, citation and number in the text was
+found." when everything is consistent.
+Otherwise click it to see the list. A click on a problem opens its place: the words in the text,
+the figure or the table in the module editor, a field of the Title page, or a choice in Document
+settings.
 With a journal chosen, the bar also counts the parts of its submission checklist that are done
 (see [Check the paper before you submit](#check-the-paper-before-you-submit)).
 The bar also counts the integrity flags that await a confirmed explanation. The first line of
@@ -2510,7 +2946,7 @@ the list opens them (see [Check the integrity of pictures and data](#integrity-c
 | *The legend of fig:x leaves out what the error bars show, n and what it counts and the test…* | The legend of a graph from data lacks what journals ask of it (see [Statistics in the legends](#statistics-in-the-legends)) | Click **Add to the legend**, or write the items in the caption, such as "Mean ± SD; n = 4 mice; Welch's t test" |
 | *The legend of fig:x gives n without what n counts…* | The legend gives a number of values without saying what each one is | Write "n = 4 mice" or "three independent experiments", or fill in **What n counts** in the graph window and write `@stat:x/n` |
 | *The legend of fig:x says the error bars show the SEM, but the graph draws the SD…* | The legend and the graph name different error bars | Correct the legend, or set **Error bars** in the graph window to match it |
-| *fig:x marks P values with stars, but the paper gives no exact P value for stat:x…* | The brackets show stars, and neither the legend nor the text gives the P value | Choose **P values** under **Brackets show**, or write `@stat:x` in the legend or the text |
+| *fig:x marks P values with stars, but the paper gives no exact P value for stat:x…* | The brackets show stars, and neither the legend nor the text gives the P value | Choose **P values** under **Show significance as**, or write `@stat:x` in the legend or the text |
 | *stat:x treats the matched rows of data:x as independent groups…* | The dataset's rows are matched, and its test compares the groups as distinct samples | Choose the test for matched data that the message names, or clear **Matched rows** if the rows hold different subjects |
 
 ### References tab
@@ -2527,8 +2963,8 @@ references](#check-references)).
 
 ### Check the integrity of pictures and data<a id="integrity-checks"></a>
 
-Modular Papers compares the pictures and reads the data files of the open document. It raises a
-*flag* at each place that deserves a person's look. Click **Export ▾ → Integrity checks…** or the
+Modular Papers compares the pictures of the open document and reads its data files and its text.
+It raises a *flag* at each place that deserves a person's look. Click **Submit ▾ → Integrity checks…** or the
 integrity line of **Problems** to see the flags. The checks run on your computer. Your files stay
 there.
 
@@ -2537,8 +2973,14 @@ there.
 | **One picture in two places** | Two figures or panels show the same file, or two files with the same contents |
 | **Two pictures look like one picture** | One picture matches another picture turned by a quarter or half turn, mirrored, shown at another size, shown with other contrast, or given a label or scale bar. The flag names the change. It also compares the grain of the two pictures. Two copies of one exposure share their grain. Two exposures of one field each carry their own |
 | **One picture in two colors** | A picture in one color matches a picture in another color. A green channel shown again in magenta is one example. Colocalization takes a separate channel for each protein |
+| **Two pictures share a part** | A part of one picture holds the same pixels as a part of another picture. Two crops of one micrograph that overlap are one example. A lane that two blots share is another. The flag gives the part's size and its place in each picture. It finds the part turned by quarter or half turns and mirrored too |
+| **A part of a picture appears twice** | One picture holds the same pixels in two places. A band copied into another lane is one example. Ground copied over a band is another. The flag names both places. It finds a copy that is mirrored, flipped, or made brighter or darker |
 | **Formulas that draw random numbers** | An Excel data file holds `RAND`, `RANDBETWEEN` or `RANDARRAY` formulas. The flag names the first such cell of each sheet |
 | **Columns that repeat each other** | A column of measurements holds the values of another column: the same values, the values plus or times a constant, the values in another order, or a run of 8 or more of them |
+| **The values of a file favor some last digits** | The last digits of a file's measured values lean toward some digits. An instrument spreads last digits evenly. A person who types numbers leans toward favorites. The check takes 100 or more values |
+| **Columns of a file share one spread** | The standard deviations of a sheet's columns lie closer to each other than samples of that size give |
+| **A typed P value differs from its statistic** | The text gives a test statistic with its degrees of freedom and a P value, such as *t*(28) = 2.20, *P* = 0.01. The statistic gives another P value. The check reads *t*, *F*, χ², *r* and *z* |
+| **A typed percentage differs from its counts** | The text gives counts with a percentage, such as 7 of 15 mice (42.3%). The counts give another percentage |
 
 Each flag shows its pictures side by side or names its files. Each place is a link to its module.
 
@@ -2551,7 +2993,9 @@ as a .czi stack, for a person to compare by eye.
 
 **A flag asks a person to look.** Honest work raises flags too. A loading control shown under two
 blots of one experiment raises a flag. A picture repeated in a summary figure raises one. A
-column worked out from another column raises one too. Most pictures that appear twice arrived by a mix-up
+column worked out from another column raises one too. An uncropped blot shown beside its own
+crop shares a part with the crop. Values converted from another unit favor some last digits. A
+P value from a one-sided test differs from the P value that the checks work out. Most pictures that appear twice arrived by a mix-up
 during figure assembly. The checks show the paper's authors these places ahead of its readers.
 
 **A flag stays in the list.** Each flag keeps its place until its files change. Each computer
@@ -2616,11 +3060,20 @@ revise](#submit-to-a-journal-and-revise)).
 
 **What the checks cover and what stays with you.**
 
-- The checks compare whole pictures of this document with each other. A person looks for a
-  cropped part of a picture, a region copied inside one picture, a spliced lane and a picture
-  taken from another paper.
-- The checks read columns of measurements in CSV and Excel files. Invented numbers pasted in as
-  plain values pass the checks unless they repeat another column.
+- The checks compare whole pictures of this document with each other. They also look for parts
+  that hold the same pixels. Such a part shows in files that kept their pixels since the copy
+  or the crop. TIFF and PNG files keep them. A JPEG file changes its pixels at each save, and a
+  part saved as a JPEG image therefore passes in most cases.
+- A person looks for a part at another size, a part turned by a small angle, a spliced lane and
+  a picture taken from another paper. A picture without visible noise, an enlarged picture and
+  a strongly compressed picture give the part checks little to read.
+- The check for a part inside one picture reads pictures of one color. A picture of several
+  colors shows its channels beside their merge. The merge holds the channels' pixels a second
+  time.
+- The checks read columns of measurements in CSV and Excel files, and statistics typed in the
+  text. Invented numbers pass when they repeat no other column, spread their last digits evenly
+  and vary as measurements do. The P value check reads a statistic typed with its degrees of
+  freedom. It skips a P value that the text calls adjusted or corrected.
 - The checks see the files as they are at that moment. Earlier contents of a file are outside
   their view.
 - The keys and the passphrase prove who confirmed. Reading the explanation and looking at the raw
@@ -2825,8 +3278,7 @@ footnotes are marked \*, †, ‡ and so on, so the notes stand apart from the c
 For any other journal, type part of its name and click **Search all styles…** (or press Enter).
 Modular Papers looks the name up among the more than 10,000 journal styles of the
 [Zotero Style Repository](https://www.zotero.org/styles) and lists the matches. Click one to
-download it into the paper's `styles/` folder, where co-authors find it as well, then click
-**Save settings**. The search needs an internet connection; the bundled styles and the paper's
+download it into the paper's `styles/` folder, where co-authors find it as well. The search needs an internet connection; the bundled styles and the paper's
 own styles work offline.
 
 Many journal styles are *dependent* styles: a journal's name and a link to the style whose rules
@@ -2860,8 +3312,8 @@ Word template:
   **Choose a .docx or .dotx file…** and pick the file: Modular Papers copies it into the paper's
   `templates/` folder and shows its name, with **Replace** for a newer version.
 
-Both built-in layouts print on the **Paper size** chosen above, A4 or US Letter. Click
-**Save settings**, and the next Word export has the new layout.
+Both built-in layouts print on the **Paper size** chosen above, A4 or US Letter. The next Word
+export has the new layout.
 
 pandoc takes a template's styles (fonts, spacing, headings), margins, header and footer, and
 skips its sample text. Journals often give these styles names of their own, such as
@@ -2976,7 +3428,7 @@ Export → Figures for Submission…**) and choose:
 
 | Choice | Options |
 |---|---|
-| **File format** | *TIFF*: RGB with LZW compression, as most journals require. *PDF*: one page per figure; PDF, Illustrator and SVG figures stay as vectors, sharp at every size. *PNG*: lossless images |
+| **File format** | *TIFF*: the format most journals ask for (RGB, with LZW compression, which loses no detail). *PDF*: one page per figure, with graphs and drawings sharp at every size. *PNG*: images compressed without losing detail |
 | **Resolution** | *300 dpi* for photos and graphs; *600 dpi* for figures with fine text; *1000 dpi* for line art, or the resolution the journal's guidelines name |
 | **File names** | *Same as the document's figure labels*: "Figure 1.tif", "Supplementary Figure S1.tif", or "Fig. 1.tif" with the label "Fig.". *Short*: "Fig1.tif", "FigS1.tif" |
 | **Figure legends** | "Figure legends.docx" and "Figure legends.txt" |
@@ -3114,6 +3566,9 @@ The dialog lists what the deposit holds:
   figure's second file. Each panel's raw files follow under the panel's letter, such as
   *Source Data Fig. 2b.tif*.
 - **Other files** you add by their path in the paper folder, such as `data/counts.csv`.
+- **Image sets**: every image of the sets behind your measurements, with its list, tables and
+  regions, in one archive for each set. Uncheck **Image sets** to leave them out. Zenodo takes up
+  to 50 GB in one deposit.
 - **The code**: name a folder of the paper, such as `analysis`, under **Code folder**, and it
   goes in as `code.zip`. Hidden folders, `node_modules`, `__pycache__` and the package folders of
   Python and R environments stay out.
@@ -3124,10 +3579,10 @@ and the paper's title, and its authors, affiliations, ORCID iDs and keywords fro
 the dialog shows them under the files.
 
 Make a trial run first. With **Zenodo sandbox** chosen, the deposit goes to Zenodo's test site,
-whose DOIs resolve nowhere, so the statements stay as they are. Each site takes a token of its
-own, and the sandbox an account of its own: sign in there, create a personal access token on the
-site's Applications page with the deposit:write and deposit:actions scopes, paste it under
-**Token** and click **Save**. The token stays on this computer, outside the paper folder, so
+whose DOIs resolve nowhere, so the statements stay as they are. Each site takes a token of its own,
+and the sandbox an account of its own: sign in there, create a personal access token on the site's
+Applications page and check the boxes deposit:write and deposit:actions there. Paste it under
+**Access token** and click **Save**. The token stays on this computer, outside the paper folder, so
 shared folders and co-authors' copies leave it out.
 
 1. **Reserve DOI and upload** makes a draft on Zenodo, uploads the files and reserves the DOI.
@@ -3148,7 +3603,7 @@ folder, the license and each deposit's DOI under `deposit:` (see
 
 ### Write the cover letter
 
-Click **Export ▾ → Cover letter…**. A new letter starts as a draft made from the paper: a
+Click **Submit ▾ → Cover letter…**. A new letter starts as a draft made from the paper: a
 sentence that offers the manuscript to the journal by its title and article type, the main
 finding as the abstract states it ("Here we show that…"), a passage in square brackets for you to
 write, and the declaration that the work is under consideration nowhere else. Write over the
@@ -3174,7 +3629,7 @@ names what each still needs.
 
 ### Submit to a journal and revise
 
-When you send the paper to a journal, click **Export ▾ → Mark as submitted…**. The window
+When you send the paper to a journal, click **Submit ▾ → Mark as submitted…**. The window
 first lists what is still open: the entries of **Problems**, such as a panel file the folder
 lacks, and, with a journal chosen, the parts of its checklist still to do, such as a missing
 *Methods* section. **Show Problems** closes the window and opens the list. The window also lists
@@ -3192,7 +3647,7 @@ submission…**.
 Mark each round in turn: the first submission, then each revision.
 
 **The Word file with your changes.** Journals ask for the revised manuscript with its changes
-marked. Click **Export ▾ → Word with changes since submission…**, choose a submission (the
+marked. Click **Submit ▾ → Word with changes since submission…**, choose a submission (the
 newest comes selected) and click **Download .docx**. The file has the document's Word layout,
 and each change since that submission is a tracked change under your name:
 
@@ -3207,7 +3662,7 @@ co-author's edits back into the paper, have them edit a copy of a plain Word exp
 [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)). **Remove**, next to a
 submission in the same dialog, takes back a submission marked by mistake.
 
-**The letter to the reviewers.** Click **Export ▾ → Response to reviewers…**, paste a
+**The letter to the reviewers.** Click **Submit ▾ → Response to reviewers…**, paste a
 reviewer's report and click **Split into points**: each numbered or bulleted item becomes a
 point, followed by a box for your reply. Where the split took one item apart, click **Join with
 the point above**. Then paste the next reviewer's report, and, if the journal asks for one,
@@ -3218,7 +3673,7 @@ Word file: a heading for each reviewer, and each point indented in italics above
 ### Check the proof
 
 Once the paper is accepted, the publisher sends a proof: the paper typeset as the journal prints
-it, as a PDF. Click **Export ▾ → Check proof…** and **Choose the proof…**. Modular Papers reads
+it, as a PDF. Click **Submit ▾ → Check proof…** and **Choose the proof…**. Modular Papers reads
 the proof's text and looks for each word of the paper in it, in order, and lists each
 difference with the proof's page, the module or legend it is in, and the words around it: the
 proof's words struck through, the paper's words underlined.
@@ -3275,6 +3730,11 @@ Open the module and click **Earlier versions…**. Pick a version from before th
 paragraph shows underlined. Copy it from there into the text, or click **Restore this version**
 to bring back the whole module as it was.
 
+**A table or a figure was saved over.**
+Click the clock button at the top of the window, choose the file and pick a version from before
+the change. **Restore this version** puts it back in the paper (see
+[Get work back](#get-work-back)).
+
 **You want to drop a result for a shorter version.**
 In a copy of the document, click × on that card. The Problems bar lists any sentences
 elsewhere that still refer to its figures ("Fig. ??"), so nothing dangling slips through.
@@ -3319,11 +3779,12 @@ Drive **Available offline**, and in iCloud **Download Now**.
 
 **If two people save the same file at once**, the sync service keeps both versions: one as the
 file, the other as a copy named, for example, `module (Ana's conflicted copy 2026-11-28).md`, or
-in OneDrive `module-ANA-LAPTOP.md`. For a module, Modular Papers settles the copy by itself
-wherever the two of you changed different words: it combines the two versions, removes the copy,
-and keeps both versions in `.modpaper/conflicts` first. It does so for a copy of a version saved
-on your own computer, and for a copy under a name that only a sync service gives. Where you both
-changed the same words, and for the paper's other files, it asks:
+in OneDrive `module-ANA-LAPTOP.md` or `module-Anas-MacBook-Pro.md`, after the computer. For a
+module, Modular Papers settles the copy by itself wherever the two of you changed different
+words: it combines the two versions, removes the copy, and keeps both versions in
+`.modpaper/conflicts` first. It does so for a copy of a version saved on your own computer, and
+for a copy under a name that only a sync service gives. Where you both changed the same words,
+and for the paper's other files, it asks:
 
 - A red banner says which file has two versions, the **Problems** bar lists it, and the
   module's card is marked **two versions**. Until you settle it, the app keeps using the
@@ -3390,12 +3851,12 @@ in a result's folder. The sync service carries it to your co-authors along with 
   next open the module, and the line under the text names the co-authors, for example
   *Highlighted: text Ben added; struck through: text deleted since you last opened this
   module*. To return deleted words to the text, point at them and click **Put back**: they are
-  written where they stood, as your own words. To read the text without the deleted words, click
-  **Show deletions** above the text, which appears when there are any; the app remembers this
-  setting. Text changed in another app
+  written where they stood, as your own words. To read the text without the deleted words, uncheck
+  **View ▾ → Show deletions** above the text, which appears when there are any; the app remembers
+  this setting. Text changed in another app
   has a faint dotted gray underline, without a name. When your save meets a co-author's change to
   the same words, the editor names them too.
-- **Show authors.** Click **Show authors** above the text to tint each author's words in their
+- **Show authors.** Check **View ▾ → Show authors** above the text to tint each author's words in their
   color, yours included, with the authors listed under the text. Text without a color was
   written before authors were recorded, or in another app. The app remembers this setting.
 - **What counts as yours.** Everything you type is yours, also where you retype a co-author's
@@ -3431,8 +3892,8 @@ modules, with references still automatic:
    with its replies, goes onto the words it is about in the module, where you can reply to it
    (see [Write the text](#write-the-text)), and your next Word export carries it back to the
    co-author. **Undo** reopens a rejected or done item, and takes an accepted change back out
-   of the text, keeping your edits around it; after **Accept all**, the note at the bottom of
-   the window offers **Undo** for all of them. A change whose text you edited after accepting
+   of the text, keeping your edits around it; after **Accept all**, the message at the bottom right
+   offers **Undo** for all of them. A change whose text you edited after accepting
    it stays: change it in the module editor, where **Earlier versions…** has the text as it was.
 
 **Accept all** first shows the text as it will read: each paragraph a change touches, with
@@ -3515,6 +3976,43 @@ a module's id**, change `id:` in its file and in the documents that list it.
 
 ## 14. Troubleshooting<a id="troubleshooting"></a>
 
+### Get work back<a id="get-work-back"></a>
+
+**Work that was not saved.** Your computer keeps a copy of each change until the paper's folder
+holds it. The copy is about one second behind your typing. It covers the text and figures of a
+module, the Title page, the outline, both letters, Document settings and the windows Graph from
+data, Image, Measure and Edit drawing.
+
+A bar at the top of the window lists the copies after a crash, a power cut or a save that
+failed. **Open** shows the work in its own window. **Keep it** goes on with this work, and **Use
+the saved version** returns to the paper's file. **Discard** in the bar removes a copy. Copies
+stay for half a year, outside the paper's folder.
+
+The desktop app shows a message if the editor stops by itself. **Open the Editor Again** brings
+the editor back, along with the work that was not saved.
+
+**Closing a window.** Each window asks before it discards a change. So does the switch to another
+module, and so does a comment or reply that you have started to type.
+
+**Earlier versions of any file.** Click the clock button at the top of the window. The list shows
+the modules, data files, regions, letters, outlines and settings that this computer has seen
+change, and each figure or data file that an upload replaced. Choose a file and then a version.
+Text is compared with the file as it is now, and a picture is shown. **Restore this version** puts
+the version in the paper, and the version it replaces joins the list. **Save a copy of this
+version** downloads it.
+
+A deleted file stays in the list with its versions. Restore puts it back in its folder. The
+versions follow the paper when you move or rename its folder on the same computer. Each computer
+keeps its own versions, so look on the computer where the file last read correctly.
+
+| What the list keeps | For how long |
+|---|---|
+| Text, tables and regions | The newest 50 versions, then one for each hour of the last week and one for each day of the last year |
+| Tables and data files of up to 8 MB | As above, up to 64 MB for each file |
+| Figure and data files that an upload replaced | The newest 10 of each name, up to 1 GB |
+
+### Messages and what to do
+
 | Symptom | Fix |
 |---|---|
 | macOS: "'Modular Papers' is an app downloaded from the Internet. Are you sure you want to open it?" | Click **Open**. macOS asks this once for each app from the internet |
@@ -3546,17 +4044,20 @@ IN THE TEXT    @fig:id        Fig. 2          @fig:id/b             Fig. 2b
                @data:id/group 32.8 ± 1.5      @stat:id/a-vs-b       a comparison's adjusted P
                ::: {.part name="methods" title="Assays"} … :::   moves to Methods
 
+PANELS         drag the edge between two panels · Panels in the top bar hides and shows them
+
 OUTLINE        drag cards (or Space + arrows)     × removes from this document
                H = module titles as subheadings    ▾ = rename, add collector, remove
                drop into "Supplementary information" for S-numbered figures
 
 EDITOR         double-click a card: the editor opens beside the preview · Focus hides the preview
-               Owner and Due beside Status · Library → Tasks: what is left, by owner or by date
+               Details: title, status, tags, owner, due date · links to Text, Figures, Tables, Images, Data
+               Library → Tasks: what is left, by owner or by date · the calendar sets both
                toolbar: B I x² x₂ Ω, H, lists, fn (footnote), comment, Citation, Reference, Find
                ⌘B ⌘I ⇧⌘= ⌘= (Ctrl on Windows) · ⌘F finds · ⇧⌘F finds in the whole paper
-               type @ for suggestions · +- gives ± · Show marks, Code font · Split or merge…
+               type @ for suggestions · +- gives ± · View ▾ Show marks, Code font · Split or merge…
                saves as you type ("Save as I type" in the footer) · Ctrl/⌘+S saves at once
-               Esc saves and closes · word counts below the text and in the Outline
+               Esc or Done saves and closes · word counts below the text and in the Outline
 
 FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (adds a figure)
                Alt text for screen readers · Source (.ai, .pzfx or a link) and Data files
@@ -3571,7 +4072,8 @@ FIGURES        drop a file on a thumbnail (replaces it) or on the Figures list (
                Edited copy of x.pdf · Back to the original
 
 GRAPHS         New graph from data… → a CSV, Excel or .pzfx file, or Start table · check Table and Layout
-               choose the graph · error bars, axes, size · Tests: the suggested one, Add a test
+               choose the graph · Graph tab: error bars, axes · Tests tab: the suggested one, Add a test
+               Results under the graph · Done saves and closes · Discard changes puts everything back
                Show on graph draws brackets · the @stat:id button copies the reference
                Data → Add data… (numbers in the text alone) · Data and tests… · Arrange panels: Add graph…
 
@@ -3592,11 +4094,14 @@ WORD REVIEW    Export ▾ Word → co-author edits it → Export ▾ Import Word
                Review tab: Accept / Reject / Accept all (shows the result first) · Undo
                comments: Done, or Keep in the text to answer in the next Word export
 
-SUBMISSION     Export ▾ Cover letter… → draft from the paper, suggested reviewers, .docx
-               Export ▾ Mark as submitted… · Word with changes since submission…
-               Response to reviewers…: paste a report → Split into points → reply under each
+SUBMISSION     Submit ▾ Checklist… → what the chosen journal asks for, done or still to do
+               Submit ▾ Cover letter… → draft from the paper, suggested reviewers, .docx
+               Submit ▾ Mark as submitted… · Word with changes since submission…
+               Submit ▾ Response to reviewers…: paste a report → Split into points → reply under each
 
-INTEGRITY      Export ▾ Integrity checks… → pictures used again and data that repeat, as flags
+INTEGRITY      Submit ▾ Integrity checks… → pictures used again and data that repeat, as flags
+               also: a part of a picture that appears twice · last digits and spreads that
+               deserve a look · a typed P value or percentage that differs from its numbers
                an author explains a flag · a confirmer the paper names signs with their key
                a flag stays listed: open → waiting for confirmation → confirmed · Report (.docx)
 
@@ -3604,8 +4109,8 @@ SHARED FOLDER  a co-author's change to an open module joins your text at the nex
                red banner "two versions after syncing" → Resolve… → choose where both
                changed → Save merged version (both versions kept in .modpaper/conflicts)
                "new text" on a card: a co-author's words, highlighted in their color once opened,
-               and their deletions struck through (Show deletions above the text hides them)
-               Show authors (above the text) colors each author's words · Change your name
+               and their deletions struck through (View ▾ Show deletions hides them)
+               View ▾ Show authors colors each author's words · Change your name
 
 CITE FROM      Citation → Zotero or EndNote tab → search → Add and cite
 ZOTERO/ENDNOTE entries carry a zotero/endnote field and follow their records

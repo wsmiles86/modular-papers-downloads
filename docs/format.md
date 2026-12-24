@@ -114,9 +114,16 @@ becomes format 4 as a module first saves one, as for format 3, and version 1.3 t
 closed. A paper whose modules hold them, typed in by hand, is reported until project.yaml says
 `format: 4`.
 
-The tests open a paper made with each format, kept in `packages/core/test/format-1/`,
-`format-2/`, `format-3/` and `format-4/`, and check that each reads as it did when it was
-frozen. The format-4 paper gains the keys of 1.4's later steps until 1.4 ships.
+**Format 5** adds a panel's `image:`, which shows a microscope file through its planes, colors,
+display ranges and declared steps, and a module's `imageSets:` and `measurements:` (see
+[Images and measurements](#images-and-measurements)). Version 1.4 would print such a panel
+without its colors and display ranges. A paper therefore becomes format 5 as a module first saves
+one of these keys, as for format 3, and version 1.4 then leaves it closed. A paper whose modules
+hold them, typed in by hand, is reported until project.yaml says `format: 5`.
+
+The tests open a paper made with each format, kept in `packages/core/test/format-1/` to
+`format-5/`, and check that each reads as it did when it was frozen. The format-5 paper is frozen
+with version 1.5.0.
 
 ### Live editing
 
@@ -150,8 +157,8 @@ own, which pandoc leaves aside:
   zotero = {users/0/items/ABCD2345}
 }
 
-@article{okafor2022lactate,
-  author = {Okafor, Ben and Ruiz, Ana},
+@article{duncan2022lactate,
+  author = {Duncan, Ben and Ruiz, Ana},
   title = {Lactate shuttles in hypoxic growth},
   endnote = {Lab Library.enl:1}
 }
@@ -364,6 +371,229 @@ follows:
   moves or resizes that panel, the item keeps its place on the panel's picture. Its position
   stays in millimeters on the page. A `panel:` that names none of the figure's panels is
   reported, and the item stays where it is.
+
+### Images and measurements
+
+A panel's `image:` shows a TIFF, .czi, .nd2 or .lif file of the module's folder (format 5). The
+file keeps the values that the microscope wrote. The app draws the panel from the file and these
+keys at each export:
+
+```yaml
+panels:
+  - name: merge
+    file: ftsz-01.czi
+    at: [0, 0, 40, 30]
+    image:
+      series: 1                   # the image of a file that holds several, from 1
+      plane:
+        z: max                    # a slice from 1, or max | min | average | sum | median | sd of every slice
+        t: 12                     # a frame, from 1
+        section: { along: x, at: 240 }   # a side view of the stack, along x or y (in place of z)
+      channels:                   # in the file's order; a missing entry keeps the file's own color
+        - { name: Membrane, colour: magenta, range: [310, 2650] }
+        - { name: FtsZ-GFP, colour: green, range: [150, 2000], gamma: 0.8 }
+        - { show: false }         # left out of this panel
+      steps:                      # corrections and filters, run on the file's own values
+        - { op: drift }
+        - { op: ratio, channels: [1, 2], calibration: { name: Calcium, unit: µM, midpoint: 0.22, low: 0.4, high: 6 } }
+        - { op: subtract-background, radius: 50 }
+        - { op: gaussian, sigma: 1, channel: 2 }
+        - { op: median, radius: 1 }
+        - { op: unsharp, sigma: 1, weight: 0.6 }
+      flip: horizontal            # horizontal | vertical, before the turn
+      rotate: 90                  # degrees clockwise
+      crop: [412, 228, 640, 480]  # x, y, width and height in pixels, after the turn
+      enlarge: 4                  # pixels made from each pixel, 2 to 16
+      smooth: true                # interpolate the enlarged pixels
+      compare: FtsZ-GFP           # panels of one group share their display ranges
+      bar: { channel: 2, place: top-right, length: 12, width: 2, label: a.u. }   # an intensity bar
+      movie: { file: ftsz-01.mp4, from: 1, to: 60, every: 2, fps: 10, time: true, bar: 5, names: true }
+```
+
+- `z` also takes a part of the stack: `z: { project: max, from: 3, to: 9 }`.
+- `colour` is gray, green, magenta, cyan, yellow, red, blue, `#rrggbb` or one of ImageJ's lookup
+  tables, such as `fire`. `range` holds the values shown as black and as the full color. Without
+  a range, a channel runs from its smallest value to its largest.
+- A step without `channel` runs on every channel. `subtract-background` takes `light: true` for a
+  light ground and `paraboloid: true` for a sliding paraboloid. The other filters are `mean`,
+  `minimum` and `maximum` (`radius`), `outliers` (`radius`, `threshold` and `which: bright | dark`),
+  `top-hat` (`radius`, `light`), `difference` (`small` and `large`, two sigmas), `denoise`
+  (`strength`), `deconvolve` (`sigma`, `iterations`) and `edges`.
+- The corrections run ahead of the projection and the filters, in their order: `flat-field`
+  (`sigma`, `dark`), `drift` (`to: previous | first`, and `most`, the longest shift), `align`
+  (`channel`, `to`, and `x` and `y` for a shift by hand), `bleach` (`method: ratio | exponential`,
+  `ground`; the exponential has an offset, as in ImageJ), `unmix` (`channel`, `from`, `share`)
+  and `ratio`. `ratio` adds a channel after the file's own. It takes a `name`, the two channels' `ground`, `least` (the share of its brightest
+  pixels at which the second channel is bright enough, 0.1 by default) and a `calibration`.
+- `calibration` turns the ratio into what the probe reports. `name` and `unit` say what that is,
+  and `midpoint` is its value halfway along the curve, such as a Kd. `scale: log` marks values
+  that are logs already, such as pH, whose midpoint is a pKa. `low` and `high` are the ratios at
+  the two ends of the curve, and `hill` is its slope, 1 by default.
+  `fit: "stat:bcecf"` names the curve fit that gave these values, or
+  `fit: "stat:bcecf/wt"` for one series of several. Problems says when that fit gives other values.
+- `bar` draws a strip of a channel's colors with the display range at its two ends. `place` is
+  top-right, top-left, bottom-right, bottom-left or `beside`, which stands right of the picture.
+  `length` and `width` are in millimeters. `colour` is the color of its text and outline: white
+  inside the picture and black beside it by default. `bar: { place: top-right }` is enough.
+- `movie` holds the movie made from the panel's time series: its .mp4 file beside the module, the
+  frames it shows (`from`, `to`, `every`), the frames per second, and what it carries. `bar` is the
+  length of its scale bar in µm, or `false`.
+- `ratio` with `as: polarization` gives the generalized polarization (A − G × B) / (A + G × B) of
+  its two channels, where `factor` is G, 1 by default.
+- `stitched` says how the file was joined from overlapping fields: the `set` and the `files`, the
+  `columns` and `rows`, the `order` (`rows`, `rows-snake`, `columns` or `columns-snake`), the
+  `overlap` as a share, and how many `pairs` of neighbors `matched`.
+- A turn by quarters moves pixels whole. Another angle interpolates them.
+- `from:` marks a panel whose file keeps the shown planes of an image of a set:
+  `from: { set: "images:division", file: day2/WT/01.tif, sha256: …, chosen: nearest-median, measure: length (µm) }`.
+  `chosen` is `nearest-median` or `by-hand`. `applied` lists the corrections that the kept planes
+  already hold, such as a drift worked out over the whole movie.
+- A panel with `image:` serves as its own raw file.
+
+**Image sets.** A module's `imageSets:` name the folders of its experiments:
+
+```yaml
+imageSets:
+  - id: images:division
+    folder: /Volumes/lab/2026-03-division   # a full path, or a path from the module's folder
+    match: "*.czi"                          # default: each microscope file, in subfolders too
+    conditions: { from: folder }            # or { from: name, pattern: "(?<condition>.+)_(?<replicate>\\d+)" }
+    list: division-images.csv
+```
+
+The images stay in their folder. `list` is a table beside the module with one row for each image:
+its path, size, SHA-256 fingerprint, day, condition and replicate. With `from: folder`, an image
+at `day1/WT/01.czi` has the condition WT and the replicate day1. A condition or a replicate
+corrected in the list stays as corrected.
+
+**Measurements.** A module's `measurements:` keep the settings of each measurement. The app writes
+the results as tables beside the module, and `datasets:` read those tables as any other file:
+
+```yaml
+measurements:
+  - id: measure:cells
+    kind: cells             # regions | objects | cells | counts | profile | over-time | gel | colocalization |
+                            # spots | filaments | volumes | coverage | radial | orientation | zones | quality
+    image: images:division  # a set, or a file of the module's folder
+    series: 1
+    plane: { z: max }       # as in a panel
+    channel: 1
+    steps:                  # corrections and filters ahead of the measurement
+      - { op: subtract-background, radius: 50 }
+    regions: cells-regions.yaml
+    background: background  # a region whose mean is subtracted
+    cells:
+      type: rods            # rods | cocci | yeast | nuclei
+      find: threshold       # threshold | crowded | model | hand
+      threshold: { method: Otsu, bright: true, offset: 40 }   # or { lower: 400, upper: 9000 }
+      edge: half            # half | threshold
+      smooth: 1
+      split: true           # cut touching cells apart
+      excludeEdges: true
+      limits: { area: [0.5, 12], width: [0.5, 1.6] }
+      kinds:
+        - { name: long, limits: { length: [6, 100] } }
+      foci:
+        - { channel: 2, prominence: 400 }         # or signalToNoise: 6
+      septum: { channel: 1 }
+      constriction: { depth: 0.1 }
+      polarity: { channel: 2 }
+      demograph: { channel: 2 }
+      average: { channels: [1, 2], scale: each }
+      straightened: { channel: 2, tracks: [1, 4] }
+      stalk: { channel: 1, length: 0.5, score: 5 }
+      branches: true
+      neighbors: 2
+      localization:
+        - { channel: 2, rim: 0.2 }
+      track:
+        maxMove: 1.5
+        gapFrames: 1
+        divisions: true
+        events:
+          - { name: first septum, measure: septa, atLeast: 1 }
+    table: cells.csv
+    summaries:
+      - { measure: length (µm), statistic: mean, file: cells-length.csv }
+    measured: { fingerprint: 5f0c…, images: 6, rows: 71, on: 2026-12-22 }
+```
+
+- Lengths are in µm where the file states its pixel size, and in pixels otherwise. Limits read
+  `[smallest, largest]`.
+- `objects` holds `threshold`, `fillHoles`, `watershed`, `size`, `circularity` and
+  `excludeEdges`. `profile` holds `line: [x1, y1, x2, y2]`, `width` and `kymograph`. `gel` holds
+  `lanes` as rectangles, their `names`, `darkBands`, `baseline`, `prominence`, `bands` (each with
+  `name`, `at` and `loading`) and the `control` lane. `colocalization` holds two `channels`, a
+  `region`, `thresholds` (`costes` or two values), `block` and `shuffles`. `measure` lists the
+  columns of a table of regions or objects by ImageJ's headings.
+- `spots` holds `sigma` in pixels, `signalToNoise`, `partner` (`channel`, `within`) and `track`
+  (`maxMove`, `gapFrames`, `shortest`). `filaments` holds `threshold`, `fillHoles`, `prune` and
+  `shortest`. `volumes` holds `threshold`, `watershed`, `size` and `excludeEdges`. `coverage`
+  holds `threshold`, `texture`, `fillHoles`, `smallest` and `everyFrame`. `radial: { normalize: true }`
+  runs each profile from 0 to 1. `orientation: { scale: 2 }` sets the size of the structures in
+  pixels, and `zones: { disc: 6 }` the diameter of a disc in mm.
+- `ratio: { channels: [1, 2], calibration: … }` adds the ratio of two channels to a table of
+  regions or cells. `as: polarization` and `factor` work as in a panel's step.
+- `examples: { certainty: 60, channels: [1, 2] }` finds cells, objects or covered area by the
+  strokes painted in the regions file, in place of the threshold. `certainty` is in percent, 50 by
+  default. `channels` are those the app learns from, by default the channel measured.
+- `average` draws the mean light of the cells of each condition on one cell of average shape.
+  With `scale: each`, each cell counts alike. With `none`, brighter cells count more.
+- An `over-time` measurement takes `normalize: { baseline: [1, 5], as: change }`, where `as` is
+  `fold` (F/F0) or `change` (ΔF/F0), and `frap: { reference: unbleached, before: [1, 5],
+  bleached: 6 }`.
+- `localization` compares a channel's light within `rim` of the outline with the light inside, and
+  gives the share at each pole.
+- `offset` moves the level that the method finds, in the file's own values. Objects take it too.
+- `edge` says where a cell's outline runs: `half`, at half the height of the cell's own edge, or
+  `threshold`, at the threshold's level.
+- `stalk` finds the thin line that leaves a rod's pole and lists its length. `length` is the
+  shortest stalk that counts, and `score` says how clearly it stands out of its ground.
+  `branches` counts and measures the branches of each rod.
+- `straightened` lays each cell out straight in one channel, frame by frame in a movie. `tracks`
+  names the cells of a movie to show.
+- `events` name the first frame in which a cell's value in a column lies within `atLeast` and
+  `atMost`.
+- `find: crowded` finds cells packed side by side, by comparing each pixel with the light around it.
+  `crowded: { width: 0.9, bright: false }` gives the cells' width and names dark cells.
+- `find: model` reads `model: { file: ../../models/bacteria.onnx, diameter: 24, trainedOn: 30 }`.
+  `family` is cellpose, the default, or omnipose.
+  `probability`, `flow` and `probabilityChannel` tune how its output becomes cells.
+- `summaries` are tables for graphs and tests: one column for each condition, and one row for each
+  replicate. `statistic` is mean, median, count or sum.
+- More tables take the main table's name and a word: `cells-foci.csv`, `cells-classes.csv`,
+  `cells-demograph.csv`, `cells-lineages.csv`, `cells-events.csv`, `blot-profiles.csv`,
+  `spots-pairs.csv`, `spots-tracks.csv`, `spots-msd.csv`, `intensity-frap.csv`,
+  `fibers-directions.csv` and `coverage-rates.csv`. Pictures
+  do the same: `cells-lineages.svg`, `spots-tracks.svg`, `cells-straightened.tif`, `cells-demograph-WT.tif`, `cells-foci-map-WT.tif`, `cells-average-cell-WT.tif`, `profile-kymograph.tif` and
+  `colocalization-scatter.tif`. A set adds each image's path to the name of its trees, paths and
+  straightened cells, such as `cells-lineages-day1-WT-01.svg`.
+- `measured` holds the fingerprint of the images, the regions and the settings at the last run.
+  Problems names a measurement whose fingerprint differs from the present one.
+
+**Regions** are a text file beside the module, in pixels. `edits` holds the author's corrections
+of the cells found in each image:
+
+```yaml
+regions:                      # in every image
+  - { name: background, type: rect, at: [12, 20, 40, 40] }
+  - { name: dividing, type: point, points: [[40, 81], [202, 17]] }
+images:                       # in single images of a set
+  day1/WT/01.tif:
+    - { name: pole, group: old, type: polygon, points: [[60, 10], [90, 10], [90, 38]] }
+edits:
+  day1/WT/01.tif:
+    - { op: set-aside, at: [30, 26] }
+    - { op: split, line: [[50, 60], [58, 71]], frame: 3 }
+examples:                     # strokes painted as examples, with their width in pixels
+  day1/WT/01.tif:
+    - { on: object, width: 6, points: [[30, 26], [38, 28]] }
+    - { on: ground, width: 6, points: [[30, 40], [60, 40]], frame: 3 }
+```
+
+The types are `rect`, `oval`, `polygon`, `freehand`, `traced` (from the wand), `line`,
+`polyline` and `point`. `regions:`
+also takes an ImageJ .roi or .zip file.
 
 ### Edited copies
 
@@ -1731,6 +1961,7 @@ deposit:
   files:                  # files of the paper folder beside the figures' source data
     - data/counts.csv
   code: analysis          # a folder of the paper, deposited as code.zip
+  imageSets: false        # leaves the image sets out; they go in by default
   zenodo:                 # the deposit on Zenodo; sandbox: holds the trial run's
     id: 1234567
     doi: 10.5281/zenodo.1234567
@@ -1740,7 +1971,8 @@ deposit:
 ```
 
 A deposit holds each figure's `data` files, named as for a journal ("Source Data Fig. 1.csv"),
-then `files`, then `code.zip`. Its title is "Source data and code for" and the paper's title;
+then `files`, then `code.zip`. Each image set of the document's modules goes in as one archive,
+`Images division.zip`, with its images, its list, its measured tables and its regions. Its title is "Source data and code for" and the paper's title;
 its creators, affiliations, ORCID iDs and keywords come from the authors and keywords. An upload
 to Zenodo writes the DOI into `statements.data`, and with `code` into `statements.code`, in
 place of a Zenodo DOI the statement gives already. An upload after publishing starts a new
@@ -1856,7 +2088,7 @@ Two folders support importing co-authors' edited copies of a Word export (see th
 
 Two folders hold what the user guide describes in *Submit to a journal and revise*:
 
-- `.modpaper/submissions/<document>/<id>.json.gz`: written by **Export → Mark as submitted…**,
+- `.modpaper/submissions/<document>/<id>.json.gz`: written by **Submit → Mark as submitted…**,
   compressed with gzip. The id is the submission's date and name, such as
   `2026-06-01-submitted-to-nature`. The record holds `label`, `date` (YYYY-MM-DD), `createdAt`
   and the document as prepared for export, in pandoc's JSON, with its citations and reference
@@ -1917,9 +2149,9 @@ publication as an Article in Nature.
 
 When a sync service (Dropbox, OneDrive, iCloud, Google Drive, Syncthing, Nextcloud) leaves a file
 in two versions, the copy is recognized by its name, such as `module (Ana's conflicted copy
-2026-11-28).md`, `module-ANA-LAPTOP.md`, `module.sync-conflict-20261128-101500-ABCDEFG.md`,
-`module [Conflict].md` or `module 2.md`, and modules and documents also by having the same `id`
-as another file. The original is always the one used. Settling a conflict in the editor (or with
+2026-11-28).md`, `module-ANA-LAPTOP.md`, `module-Anas-MacBook-Pro.md`,
+`module.sync-conflict-20261128-101500-ABCDEFG.md`, `module [Conflict].md` or `module 2.md`, and
+modules and documents also by having the same `id` as another file. The original is always the one used. Settling a conflict in the editor (or with
 `modpaper conflicts --keep`) saves both versions and a `log.json` in
 `.modpaper/conflicts/<date and time>/` before writing the result and removing the copy.
 
@@ -1932,9 +2164,14 @@ places, or changed one field differently, the two outlines are offered as a sing
 merged manifest that lists a module twice, or holds a key twice, is refused.
 
 To merge the two versions against the one they started from, each computer keeps a short history
-of the paper's text files (the last 50 versions, at most 60 days) outside the shared folder: in
-the desktop app's settings folder, or else in the system cache folder (`~/.cache/modular-papers`,
-`~/Library/Caches/Modular Papers`, `%LOCALAPPDATA%\Modular Papers\Cache`).
+of the paper's text files outside the shared folder: in the desktop app's settings folder, or
+else in the user's data folder (`~/.local/state/modular-papers/history`,
+`~/Library/Application Support/Modular Papers Server/history`,
+`%LOCALAPPDATA%\Modular Papers\Data\history`). A merge reads the last 50 versions of up to 60
+days. The history keeps more for the author: the newest 50 versions of each file, then one an hour
+for a week and one a day for a year, tables and regions files included, and the figure and data
+files that uploads replaced. The `drafts` folder beside it holds copies of work the editor has yet
+to save.
 
 ## Authors files
 
@@ -1952,7 +2189,7 @@ It holds:
   the module file has changed since (edited in another app, or synced in ahead of its authors
   file), the runs are carried over to the module's text word by word, and words added meanwhile
   count as by an unknown author.
-- `from` (from the version after 1.4.2): the versions of the module file this record's version was made from,
+- `from` (from 1.4.3): the versions of the module file this record's version was made from,
   newest first and starting with the version itself. Each is named by a hash: the first 16
   hexadecimal digits of the SHA-1 of the whole module file, read as UTF-8 with `\n` line ends and
   no byte order mark. A co-author's computer reads from this list whether a version that arrives
@@ -1988,16 +2225,18 @@ and a cited DOI that has no answer yet is listed as added since the check.
 ## Integrity checks
 
 The folder `integrity/` (from 1.4.4) keeps what people wrote and signed about
-the flags of **Export → Integrity checks…**. The flags themselves are in no file: each computer
-works them out from the pictures and data files of a document. Earlier versions of the app leave
+the flags of **Submit → Integrity checks…**. The flags themselves are in no file: each computer
+works them out from the pictures, the data files and the text of a document. Earlier versions of the app leave
 the folder alone. Share it with the paper folder, and commit it if you share the paper with git.
 
 - The checks take a document's panel and figure pictures, each raw picture that a panel's `raw:`
   names, and the tables among the datasets, the figures' `data:` and the panels' `raw:`. A panel
   and its own raw file count as one picture in two states, and so do two raw files of one panel.
+  The checks also read the body of each module of the document for a test statistic typed with
+  its P value and for counts typed with their percentage.
 - A flag's id is the first 32 hexadecimal digits of a SHA-256 hash of what raised it: the
-  contents of the pictures and their places, the values of the columns, or the formulas. A
-  changed file therefore raises a flag with another id.
+  contents of the pictures and their places, the values of the columns, the formulas, or the
+  typed statistic with its module. A changed file therefore raises a flag with another id.
 - `roster.json`: who confirms. `paper` is an id made with the list, `owner` is the person who
   set it up and `confirmers` are the people that person named; each has `name`, `key` (the
   public half of an Ed25519 key, in base64) and `on` (a time). `signed` is the time of the last
@@ -2028,7 +2267,7 @@ explanation and confirmations, as `integrityReport`.
 
 ## The paper's own words
 
-`.modpaper/spelling.txt` (from the version after 1.4.2) keeps the words that **Add to
+`.modpaper/spelling.txt` (from 1.4.3) keeps the words that **Add to
 dictionary** in **Check spelling** added: genes, reagents and surnames that the app's
 dictionaries leave out. It is plain text, a word to a line in alphabetical order, shared with
 co-authors who share the folder. A line may hold several words, and `#` starts a note. The check
