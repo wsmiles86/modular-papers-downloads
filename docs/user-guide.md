@@ -130,9 +130,11 @@ the paper, after asking about unsaved edits, and shows the invite screen.
 every few hours, downloads it in the background, and asks whether to restart: **Restart Now**
 finishes the update, and with **Later** the new version installs when you quit Modular Papers.
 Your papers are saved first and stay as they are. Help → **Check for Updates…** checks on
-demand. On a Mac, keep the app in the Applications folder, where it can update itself. Version
-1.0.0-beta.8 and earlier offer a **Download** button instead: install the new version over the
-old one, once, and later versions arrive by themselves.
+demand. On a Mac, keep the app in the Applications folder, where it can update itself. The
+Windows app checks the signature of each update first. An update without a matching signature gets a
+**Download** button, for an install by hand. Version 1.0.0-beta.8 and earlier offer a **Download**
+button too: install the new version over the old one, once, and later versions arrive by
+themselves.
 
 ### The start window
 
@@ -173,8 +175,8 @@ editor) repeats it.
 **Help → Report a Problem…** (or **?** → **Report a problem…** in the editor) asks what happened,
 then opens an email to the developer in your email app, with your description, the app's version
 and your computer's system. For the report, the app saves a copy of its log, a file of what went
-wrong in the app, and shows it in its folder: attach that file before you send the email. The
-email goes only when you send it.
+wrong in the app that also holds your whole description, and shows it in its folder: attach that
+file before you send the email. The email goes only when you send it.
 
 **Help → Licenses** opens the folder with the license of Modular Papers and the licenses of the
 programs it includes, such as pandoc.
@@ -235,13 +237,13 @@ saved as `IMPORT-SUMMARY.md` in the paper's folder.
 | A **Methods** subsection whose heading shares its words with a result ("Early growth measurements" for "Hypoxia accelerates early growth") | That result's methods part; the outline's Methods section collects the parts in results order |
 | The other Methods subsections (Statistics …) | A shared Methods module, in their place |
 | A picture with a caption above or below it ("Figure 1. …", or Word's Caption style) | A figure of its module: the picture file is copied next to the module, and the caption text after "Figure 1." becomes the figure's caption |
-| A table with a "Table 1. …" caption | A table of its module; a table without a caption stays in the text |
+| A table with a "Table 1. …" caption | A table of its module; a table without a caption stays in the text. A merged cell's text stands in its first cell, and the other cells it covered are empty |
 | A cross-reference to a caption (Word's Insert → Cross-reference) | A figure or table reference (`@fig:…`, `@tbl:…`) that renumbers itself; "Figure 1a" becomes `@fig:growth/a` |
 | Figure and table numbers typed as text: "Fig. 1A", "Figs. 2 and 3", "Figure 1b–d", "Table 1", "Supplementary Fig. S1" | The same references, matched to the figures and tables by the numbers in their captions; "Fig. 1A, B" becomes `[@fig:growth/A; @fig:growth/B]` |
 | Citations inserted with Zotero, Mendeley or EndNote | Citations such as `[@ferreira2019, p. 3]`, each work once in `references.bib`, keyed by first author and year |
 | Next to those, citations typed as text, such as "(Ferreira et al., 2019)" or "Ferreira and Chen (2019)" | Citations of the `references.bib` entry with the same first author and year, when exactly one entry has them |
 | Bold, italics, super- and subscripts, lists, footnotes, equations | The same, in Markdown |
-| The reference list | Rebuilt from the citations; `IMPORT-SUMMARY.md` keeps the Word list. With every citation typed as text, the list stays as a References module, so exports print it |
+| The reference list | Rebuilt from the citations; `IMPORT-SUMMARY.md` keeps the Word list. With every citation typed as text, the list stays as a References module, so exports print it. Figures and tables after the list come across in a module named “Figures and tables” |
 
 The citation style starts as APA 7 when the manuscript cites as (Author, year), through Zotero,
 Mendeley or EndNote or as typed text, as IEEE when it cites as [1], and as Nature otherwise;
@@ -282,6 +284,13 @@ and the author list arrive as **By hand** items, with the new text shown.
   one elsewhere, cut its `::: {.part name="methods"}` block and paste it into the right module.
 - **Figures** that came without a caption, and pictures Word stored as EMF or WMF (charts drawn in
   Word or pasted from Excel): add a caption, or save the picture as PNG, JPEG, SVG or PDF.
+- **Tables with cells merged over rows**: fill in the empty cells below a merged value where the
+  table needs them. The summary names each such table.
+- **Text in grouped or rounded shapes, and charts drawn in Word**, stay out of the paper. The
+  summary quotes the text of each shape, ready to copy. Save each chart as a picture in Word, and
+  add it as a figure.
+- **Pictures grouped in Word**: the first picture of a group comes across, and the summary counts
+  the others. Ungroup the pictures in Word and import the file again.
 - **Problems** lists each figure that the text cites nowhere; cite it with `@fig:…`.
 - **Lines above the first heading** that are neither title nor authors (correspondence,
   keywords): the summary quotes them, ready to copy where they belong.
@@ -364,12 +373,12 @@ in the folder.
 
 ### Write the statements
 
-Under **Statements** on the Title page, write each statement as it should be printed, such as
-*The authors declare no competing interests.* For **Funding**, **Add grant** for each grant,
-with its funder and number: the paper prints *This work was supported by the Wellcome Trust
-(grant 212345/Z/18/Z) and EMBO.* Left empty, **Author contributions** is written from each
-author's checked **Contributions**, as the gray text in the field shows: *Ana Ferreira:
-Conceptualization, Investigation. Tomás Lindqvist: Formal analysis.*
+Under **Statements** on the Title page, write each statement as it should be printed, such as *The
+authors declare no competing interests.* For **Funding**, **Add grant** for each grant, with its
+funder and number: the paper prints *This work was supported by the Wellcome Trust (grant
+212345/Z/18/Z) and EMBO.* The app saves a grant once its funder is named. Left empty, **Author
+contributions** is written from each author's checked **Contributions**, as the gray text in the
+field shows: *Ana Ferreira: Conceptualization, Investigation. Tomás Lindqvist: Formal analysis.*
 
 The paper prints each statement with text under its own heading, before the references. With a
 journal chosen in ⚙, the statements take the journal's headings and order, and those the journal
@@ -402,7 +411,13 @@ free *Better BibTeX* plugin: right-click your collection → *Export Collection�
 *Better BibTeX*, check **Keep updated**, and save it as `references.bib` in the project
 folder. Zotero then rewrites the file whenever you add a reference, and Modular Papers picks
 up the change immediately. Mendeley, EndNote, Paperpile and JabRef can all export BibTeX
-too.
+too. The app reads a file saved in UTF-8, UTF-16 or the older encoding Windows-1252. The
+**Problems** bar names a `.bib` file or a module in Windows-1252, so that you can check its accented
+letters.
+
+Several papers can share one library. Keep the `.bib` file beside the papers' folders and write
+its place in `project.yaml`, such as `bibliography: ../library.bib`. References you add join that
+file. The app needs a file on your computer whose name ends in `.bib`.
 
 **Capitals in titles.** Many citation styles print article titles in sentence case, and keep a
 capital only where the `.bib` file puts the word in braces: `{Escherichia} coli in {Germany}`.
@@ -427,8 +442,10 @@ references at the cursor once they are added.
 Each new entry gets a citation key in the form your `.bib` file already uses (`smith2020`,
 `Smith_2020` or `smith2020hypoxia`), and the capitals of its title are protected. A `%`, `#`
 or unpaired `$` that a journal's page leaves bare gets a backslash, `30\%`, so that the paper
-prints it. A reference the file has already, with the same DOI, or the same title and year,
-keeps its entry, and the app names its key.
+prints it. An abbreviation such as `journal = jbc` is written out when you paste its `@string`
+line too. A reference the file has already keeps its entry, and the app names its key. The app
+compares the DOIs. It compares the title, the year and the first author where one of the two
+entries lacks a DOI.
 
 ### Check references
 
@@ -631,7 +648,8 @@ font** writes in letters of one width, as in a code editor. The app remembers bo
 **Symbols.** Click **Ω** for µ, °, °C, ±, ×, the minus sign, ≈, ≤, Greek letters, arrows and
 other marks, in groups: Units, Mathematics, Greek, Arrows and Marks. Click one to put it in at
 the cursor. As you type, `+-` (or `+/-`) becomes ±, `->` becomes →, `<=` becomes ≤, `>=` becomes
-≥ and `!=` becomes ≠. To type these as written, uncheck **Replace as you type** at the bottom of
+≥ and `!=` becomes ≠. `<->` becomes ↔. `<-` becomes ← once a space or a letter follows, so
+“<-5” stays as it is. To type these as written, uncheck **Replace as you type** at the bottom of
 the palette; the app remembers it.
 
 **Footnotes.** Click **fn** after a word: the note's text goes between the brackets of
@@ -686,12 +704,14 @@ with**, then click **Replace** or **Replace all**. **Match case**, **Whole words
 expression** narrow the search. **Esc** closes the panel.
 
 **Find in the whole paper.** Click the magnifier next to **Submit ▾** (⇧⌘F, or Ctrl+Shift+F on
-Windows), also while you write. It searches the titles, text and figure and table captions of
-every module, and lists the matches by module in the order the paper prints them. A citation key
-or a reference such as `@fig:growth` counts only when you search for it with its `@`, and a
-part's name stays as it is. Click a match to open its module there. Fill in **Replace with** and click **Replace all…**: the app says how
-many matches in how many modules it will change, and **Undo** in the message afterward brings
-the text back.
+Windows), also while you write. It searches the titles, text and figure and table captions of every
+module, and lists the matches by module in the order the paper prints them. A citation key or a
+reference such as `@fig:growth` counts only when you search for it with its `@`, and a part's name
+stays as it is. A search for a word also leaves file names, links' addresses, code and math as they
+are. A search for one of them, such as `growth.png`, `https://example.org` or `\mu`, finds it
+there. Click a match to open its module there. Fill in **Replace with** and click **Replace all…**:
+the app says how many matches in how many modules it will change, and **Undo** in the message
+afterward brings the text back.
 
 **Comments.** Select some text and click the speech bubble (⌥⌘M, or Ctrl+Alt+M on Windows),
 write the comment and click **Add comment**. The text shows a small mark with your initials
@@ -718,8 +738,10 @@ module and click **Split**. The text from that line on becomes a new module righ
 one, in every document, and the figures and tables that only that text cites go with it. Data
 goes with the graphs that draw it, and a graph stays here when a graph that stays draws the same
 data; results in the text of either module still print. To join two modules, open the first one and click **Merge "…" into this**: the next module's
-text, figures and tables move to the end of this one, and its module file is deleted. The next module
-leaves every document, so where a document uses it without this one, the merge stops and names
+text, figures and tables move to the end of this one, and its module file is deleted. The tags of
+both modules join, and the next module's owner, due date and other settings go where this one has
+none. This module keeps its own value of a setting that both have, and the message afterward
+shows the other value. The next module leaves every document, so where a document uses it without this one, the merge stops and names
 that document: add this module to it, or take the next module out of it, then merge again. The
 message afterward offers **Undo**.
 
@@ -752,7 +774,13 @@ fails, the app gives the reason: **Go Back** keeps the edits in the editor, and 
 Saving** closes the paper. Your computer then keeps a copy of the edits for the next time you
 open the paper (see [Get work back](#get-work-back)). A save that runs long, as on a network
 drive, ends before the paper closes: after 5 seconds the app says that it is still saving, and
-**Wait** goes on once the edits are saved.
+**Wait** goes on once the edits are saved. A change to several files, such as **Accept all** in a
+review, ends before the paper closes too.
+
+Your last edits are saved before the paper's files are read: at each download from **Export ▾** or
+**Submit ▾**, at **Mark as submitted**, at a deposit's upload or publication and at **Check
+proof**. The app does so with **Save as I type** off too. It names the edits that stay unsaved
+after a failed save. You then choose whether to go on with the last saved version.
 
 The app tries a failed save again by itself while **Save as I type** is on: after 5 seconds, then
 every 10 to 30 seconds. Your edits stay in the editor meanwhile, and the footer shows the reason.
@@ -947,6 +975,9 @@ preview shows the new version.
 - **TIFF images** keep the resolution Prism gave them, up to 300 dpi in Word and the web
   page. The app converts images of up to 64 million pixels; export larger ones at a lower
   resolution.
+- **Photographs from a phone or a camera** show upright in every output. Many cameras store a
+  photograph on its side with a note on how they were held. Word and LaTeX read the pixels alone,
+  so their files get an upright copy.
 - **EPS files** show in LaTeX PDFs only. For the preview, Word and the web page, export a
   PDF from Illustrator or Prism in place of the EPS file.
 
@@ -1054,7 +1085,8 @@ see the letter at the corner.
 growth-curves") and writes `@fig:growth/growth-curves`, which prints "Fig. 2b". When the panel
 moves to the place of panel c, every reference to it reads "Fig. 2c". References written with
 letters, such as `@fig:growth/b`, keep working; the composer counts them and offers **Use panel
-names**, which rewrites them as names so they follow the panels too.
+names**, which rewrites them as names so they follow the panels too. Type a new name in the
+panel's row of the list and press Enter to rename a panel.
 
 **Letters in the order of the text.** Journals ask for panels lettered in the order the text
 first mentions them. When the text mentions panel c before panel b, the Problems panel says
@@ -1192,13 +1224,14 @@ Their app shows the figure as before.
 ### Show a microscope image in a panel<a id="microscope-images"></a>
 
 A panel can show the file that your microscope wrote. The app opens files from Zeiss (.czi), Nikon
-(.nd2) and Leica (.lif) microscopes, TIFF files, OME-TIFF files, and stacks from Fiji and ImageJ.
+(.nd2) and Leica (.lif) microscopes, TIFF files, OME-TIFF files, and stacks from Fiji and ImageJ. It
+also opens PNG and JPEG pictures, such as a scan from a gel imager.
 Your file stays as it is. The app draws the panel from the file and your settings each time you
 export the paper.
 
 1. Add the file to a figure with **Add panel** in **Arrange panels**. The **Image** window opens
-   for a Zeiss, Nikon or Leica file. For a TIFF file, click **Image…** in the panel's row. The same
-   button opens the settings again later.
+   for a Zeiss, Nikon or Leica file. For a TIFF, PNG or JPEG file, click **Image…** in the panel's
+   row. The same button opens the settings again later.
 2. Choose a color for each channel, and set its brightness. **Black at** is the darkest value
    shown, and **Brightest at** is the brightest. **Auto** chooses both for you, and each further
    click makes the image brighter. **Reset** shows the full range of the image.
@@ -1211,13 +1244,23 @@ export the paper.
    [Correct and filter an image](#correct-images)).
 7. Click **Save**.
 
+**Look at one channel.** The buttons over the image show one channel alone. **Panel** shows them
+together again. The keys 1 to 9 choose a channel, and 0 goes back. Only your view changes. The panel
+keeps its own channels.
+
+**Run through a stack.** **Play the slices** and **Play the frames** show a stack or a movie as it runs.
+**Stop** goes back to the slice or frame of the panel. **Side views** adds two cuts through the stack,
+one along a row and one along a column. Click the image to choose the place. Click a side view to
+choose the slice.
+
 **Several panels from one file.** The Image window can make more panels with the same settings:
 
 - **Save with a panel for each channel** adds a gray panel for each channel beside the colored one.
 - **Add as inset (enlarged detail)** adds the cropped part as a new panel, four times larger. A
   frame on the first panel marks its place.
 - **Show several frames side by side** makes a panel for each frame of a movie that you type, such
-  as 1, 5, 9 or 1-4. Each panel shows its time.
+  as 1, 5, 9 or 1-4. Each panel shows its time. A stack offers **Show several slices side by side**, and
+  each panel shows its depth.
 
 **Panels that readers compare.** Panels such as a mutant and its control need the same brightness
 settings. Shift-click them in **Arrange panels** and click **Same brightness settings**. The app
@@ -1236,6 +1279,58 @@ for the camera, and brightness curves (gamma) that your legend leaves out.
 
 Files from other microscopes open in Fiji, a free program. Save them there as OME-TIFF.
 
+#### Combine separate images<a id="combine-images"></a>
+
+Some microscopes write one file for each channel, slice or frame. **Combine images…** makes one image
+from such files. The button is in **Arrange panels** and in the **Measure** window.
+
+1. Check the images in the list. **Add from this computer…** copies further files into the module's
+   folder.
+2. Put them in order with the arrows.
+3. Choose what they are under **These images are**.
+4. Look at the small picture and at the line below it. The line counts the channels, slices and frames.
+5. Click **Combine**. The app saves the new image as a TIFF file in the module's folder. Your files
+   stay as they are.
+
+| Choose this | To make this |
+|---|---|
+| **Channels of the same field** | One image in several colors, such as DAPI and GFP |
+| **Slices of a stack** | A Z stack from single images |
+| **Frames of a movie** | A movie from single images, or one movie from several |
+| **Channels, slices and frames, by their file names** | A stack with several of these (a hyperstack). The app reads marks such as C1, Z03 and T010 in the names. It also reads the names that MetaXpress and Harmony write |
+| **Parts side by side** or **Parts one above the other** | One wide or one tall image |
+
+The images need the same size in pixels. Check **Lay smaller images on a black background** if their
+sizes differ. A channel can be a gray image or an image in one color, such as yellow. The new image
+keeps the brightness values of your files. The Methods paragraph names the files it came from.
+
+#### Save an image as a new file<a id="save-image-file"></a>
+
+**Save as a new file…** in the Image window saves the image after your corrections, filters, turn and
+crop. The new file is a TIFF that Fiji and ImageJ open. You can save the whole image, or one file for
+each channel, slice or frame. **Side by side on one sheet** lays all slices or frames next to each other
+(montage). The Measure window has the same button under its image.
+
+#### Slices, frames and scale<a id="stack-steps"></a>
+
+These steps are in the menu **Add a correction or a filter…**, under **The stack and its size**:
+
+| Step | When to use it |
+|---|---|
+| **Size of a pixel (set scale)** | The file leaves out how large a pixel is, or how far slices and frames lie apart |
+| **Slices are frames or channels** | A movie opens as a stack of slices. Some programs save it this way |
+| **Keep part of the stack** | You need some slices, frames or channels, or another order. Type 1-10, or 1-99/2 for every second one, or 10-1 to turn the order around |
+| **Join neighboring pixels, slices or frames (bin)** | A dim image is too grainy |
+| **Fewer or more pixels (scale)** | The image is larger than you need |
+| **See a stack from all around (3D projection)** | You want to turn a stack in space. Each angle becomes a frame, and **Movie** saves the turn as a video |
+| **Show repeating patterns (FFT)** | You look for a regular pattern or for stripes |
+
+**TIFF files from other programs.** The app reads TIFF files that are uncompressed or compressed
+with LZW, ZIP (Deflate), PackBits or JPEG. A message names the reason when it cannot read a file.
+Open that file in Fiji and save it as TIFF. A scan can store white as 0. Its picture then starts
+with the color **Inverted gray**, and the Image window tells you. Measurements read the stored
+values, so a dark band in such a scan has high values.
+
 #### Correct and filter an image<a id="correct-images"></a>
 
 **Add a correction or a filter…** is in the Image window and in the Measure window. The steps run
@@ -1249,7 +1344,12 @@ Methods paragraph lists every step.
 | **Fading during a movie (bleaching)** | The fluorescence gets weaker from frame to frame |
 | **Shift between channels** | The same object lies in slightly different places in two channels |
 | **Light from another channel (bleed-through)** | One dye also shows in the channel of another |
+
+| New channel | When to use it |
+|---|---|
 | **Ratio of two channels** | Your probe is read as the brightness of one channel divided by another |
+| **Add, subtract or compare two channels** | You want the sum, the difference or the product of two channels, or the pixels that are white in both |
+| **Stains and colors of a photograph** | A tissue section is stained with hematoxylin, eosin or DAB. The app separates the stains. It can also pick out one color |
 
 | Filter | What it does |
 |---|---|
@@ -1265,12 +1365,24 @@ Methods paragraph lists every step.
 | **Average nearby pixels (mean)** | Blurs the image evenly |
 | **Shrink bright areas (minimum)** and **Grow bright areas (maximum)** | Make bright areas smaller or larger |
 | **Show edges** | Shows only where the brightness changes quickly |
+| **Show uneven areas (variance)** | Shows grainy or patterned areas as bright |
+| **Keep a range of sizes, or remove stripes (FFT bandpass)** | Fades things larger or smaller than you type, and scan lines |
+| **Smooth through the slices (3D filters)** | Reads the slices above and below too |
+| **Weights of your own (convolution)** | Applies a filter that you type as rows of numbers |
+| **Calculate with each pixel (math)** | Adds, multiplies or inverts, or gives the light absorbed (optical density) |
+| **Even out the contrast (histogram equalization)** | Brings out detail in dark and bright parts at once. State it in the figure legend |
+
+**Black and white images.** **Black and white (threshold)** turns every pixel white or black by a limit of
+brightness. **Shrink, grow or separate white areas (binary)** then works on the white areas. It fills
+holes, cuts touching areas apart, thins them to a line or draws lines midway between them.
 
 Filters change the brightness of pixels. Measure brightness on the original image where you can.
 
 **A ratio of two channels.** Some probes change color with calcium, pH, redox state or membrane
 order. You read them as the brightness of one channel divided by that of another. The app
 subtracts the background from both channels first. Pixels too dim for a reliable ratio stay black.
+A measurement of this channel leaves such pixels out. A line after **Measure** names each area that
+is too dim for a ratio.
 Many papers report the ratio itself, and it needs no further settings.
 
 You can also turn the ratio into a real quantity, such as a calcium concentration. This step needs
@@ -1302,6 +1414,11 @@ measures the values in your file, so the brightness settings of a panel make no 
 results become tables beside the module. You can graph them, test them and print their numbers in
 your text.
 
+Choose an image of the module under **Image**, or click **Open from this computer…** for another
+TIFF, PNG, JPEG, .czi, .nd2 or .lif file. The app copies the file into the module's folder. Your original stays
+as it is. Images in a folder of their own can stay there (see
+[Measure a whole experiment](#measure-experiment)). This way also suits files larger than 500 MB.
+
 | Choose this under **What to measure** | To get this |
 |---|---|
 | **Areas I draw** | The brightness, size and shape of each area |
@@ -1314,7 +1431,7 @@ your text.
 | **Channel overlap (colocalization)** | How far two signals lie in the same places |
 | **Covered area** | How much of the image cells cover, how fast they grow and how fast a gap closes |
 | **Small bright spots** | The place, brightness and path of each spot |
-| **Filaments** | The length, width and branches of each thread-like object |
+| **Filaments** | The length from tip to tip, the width and the branches of each thread-like object |
 | **Fiber direction** | Which way fibers run, and how well they line up |
 | **3D objects** | The volume, surface and brightness of each object in a stack of slices |
 | **Gel or blot** | The strength of each band, compared with a loading control and a control lane |
@@ -1350,6 +1467,14 @@ background. Lower it if parts of your objects stay clear.
 - **Outline** draws freehand while you drag, or corner by corner as you click.
 - **Wand** outlines the pixels around your click that are about as bright. **Brightness may differ
   by** sets how much they may differ.
+- **Bent line** draws a line with corners. A double click ends it. **Angle** measures the angle between
+  three points that you click. Check **Angle** under **Columns of the table** to see it.
+- **Change “region-1”** under the list changes the area you selected. You can type its place and size,
+  make it larger or smaller, or keep a band around it. You can also turn it, fit an oval to it, or
+  take everything outside it. **Combine the two** joins two areas, or cuts one with the other.
+- **Measure each area in** gives a row for every slice of a stack or every frame of a movie.
+- **Type the size of a pixel…** turns pixels into micrometers when the file leaves out its scale.
+- **Grid**, a button over the image, lays an even grid over it. It helps you choose places evenly.
 - The histogram of the selected area shows under the list.
 - **Open ImageJ regions…** adds areas from a file that ImageJ's ROI Manager saved. **Save for
   ImageJ** writes such a file. Both also work for the outlines of cells.
@@ -1367,11 +1492,19 @@ background. Lower it if parts of your objects stay clear.
   (FRAP)** gives two numbers for each flashed spot. The mobile fraction is the share of molecules
   that move back in. The half-time is how long half of that return takes. Draw an area away from
   the flash as well, so the app can correct for fading.
+- Files from Zeiss, Nikon and Leica microscopes state the time of each frame. The app uses these times,
+  so a movie that starts fast and continues slowly gives correct half-times, speeds and rates. A
+  line after **Measure** says when the frames of a movie follow at uneven times.
 - **Covered area** suits biofilms, spreading colonies and scratch wounds. Choose **They look rougher
   (phase contrast)** when cells and background are equally bright. **Read all frames**, for a movie,
   adds the growth rate and how fast a gap closes. Some closing gaps are photographed as separate
   images. Set the limit by hand on the image with the widest gap, and use it for all of them. For a
   colony of a few dozen cells, **Cells** gives better numbers.
+- **Also say how rough the area is (fractal dimension)**, for the covered area, gives a number from 1 for
+  a line to 2 for a full area.
+- **Gel or blot** compares each band with the same band of the control lane. Mark a loading control to
+  correct for uneven loading first. Name the bands when a lane lacks one of them, so that each band
+  is compared with its own kind. A line after **Measure** says which lanes lack a named band.
 - **Clear zones on a plate** needs an oval along the edge of each paper disc. The app uses the
   disc's known size, 6 mm unless you change it, to turn pixels into millimeters.
 - **3D objects** measures through all slices of a stack. Light from above and below makes every
@@ -1392,7 +1525,7 @@ are copied. The measurement keeps its own image, areas and tables.
 **The Methods paragraph.** **Image processing paragraph**, under **Images** in the module editor,
 also describes how you measured the images. It uses the technical terms that reviewers expect.
 
-#### Measure a whole experiment
+#### Measure a whole experiment<a id="measure-experiment"></a>
 
 1. Arrange your images in folders as replicate / condition / image, such as `day1/WT/01.czi`. File
    names that hold the condition also work.
@@ -1406,7 +1539,9 @@ also describes how you measured the images. It uses the technical terms that rev
 
 The images stay in their folder, on your computer or the lab's server. The paper keeps a list of
 them, with the tables and the areas you drew. A co-author without the images sees the same tables.
-**Problems** tells you when images or settings changed after you measured.
+**Problems** tells you when images or settings changed after you measured. It also names a table
+that an earlier version of the app wrote from less accurate readings or arithmetic. Click
+**Measure** to write such a table again.
 
 **Measure blind.** Check **Hide names and conditions (measure blind)** above the images. The images
 then appear in random order with numbers in place of names. You draw and correct without knowing
@@ -1423,6 +1558,9 @@ microscope from place to place and let the images overlap at their edges.
 3. Choose another **First image** or another **Order in which they were taken** if the picture looks
    wrong.
 4. Click **Join**. The app saves the large image as a TIFF file in the module's folder.
+
+All images of a grid need the same size and the same scale (µm per pixel). Each one is a single
+image or a Z stack. Save the frame you want from a movie before you join.
 
 Images blend where they overlap. Correct **Uneven light** before you measure across the seams.
 
@@ -1461,8 +1599,9 @@ correction and keeps it with the image.
   thinner at its edge, so an evenly spread protein gives a value below 1. Compare your protein with
   an evenly spread one, such as free GFP.
 - **Picture of the average cell** shows where the light usually lies. The app combines all cells of
-  a condition into one cell of average size. The two ends look alike unless you turn each cell by
-  its brighter end or by its stalk.
+  a condition into one cell of average size. **Give each cell the same weight** leaves out the cells
+  without clear light in a channel. A line after **Measure** says how many cells the picture shows.
+  The two ends look alike unless you turn each cell by its brighter end or by its stalk.
 - **Draw all cells side by side, sorted by length (demograph)** and **Draw each cell straightened**
   make pictures for a figure.
 - **Find stalks** measures the thin tail of cells such as *Caulobacter*. The length of the cell then
@@ -1603,7 +1742,8 @@ The file stays as it is, and your changes go into a copy beside it.
 5. Click **Save copy**. The app saves `growth-edited.pdf` beside `growth.pdf`, and the figure or
    panel shows the copy from then on; a panel keeps its place and its crop. Each page and each
    figure gets a copy of its own: page 2 of `multi.pdf` saves as `multi-p2-edited.pdf`. Before
-   you save, ⌘Z (Ctrl+Z) undoes each change, and **Cancel** closes without saving.
+   you save, ⌘Z (Ctrl+Z) undoes each change, and **Cancel** closes without saving. The window
+   takes changes again if the save fails.
 
 The figure then reads "Edited copy of growth.pdf". **Edit drawing…** opens the copy for more
 changes, saved under the same name; the copy before goes to `.modpaper/edits/`, where the five
@@ -1662,7 +1802,9 @@ follow.
      title (*Wide (a column per subject)*), and a second row can name the subjects; long, they
      name the columns of the groups, the subjects and the values.
    - **Matched rows**: each row holds the same subject in every group, for paired and
-     repeated-measures tests.
+     repeated-measures tests. A subject can have several values in a group, such as technical
+     replicates. These tests then average them first and count the subject once, and the test's
+     notes and the Methods text say so.
    - **Entered as**: *Each value*, or each group's *Mean, SD and n* or *Mean, SEM and n*, for
      a column, grouped or XY table of summaries (see below).
    - **Replicates**: in an XY or grouped table, the number of Y values for each X or row, side
@@ -1704,6 +1846,13 @@ follow.
    series, check a series under **Against a right Y axis** to draw it on a second Y axis at the
    right, with its own title, limits and scale under **Right Y axis**.
 
+   The graph draws what lies within an axis's limits. It leaves out the points beyond them, cuts
+   lines, bars and error bars at the edge, and says how many values it left out. A logarithmic
+   axis starts above 0, so its limits are numbers above 0. Values of 0 or less have no point on
+   that axis, and the means and error bars still count them. A group of more than 2,000 values
+   spreads its points by how many lie at each height. Points that would print as one are drawn
+   once from 5,000 points on.
+
    Under **Series** (**Groups** for a column table, **Data sets** for a grouped one), clear a
    series to leave it out of the graph, and **Move up** and **Move down** set the order the
    graph draws them in and the legend lists them. **Add series from** draws the series of
@@ -1712,7 +1861,10 @@ follow.
    fit or comparisons too.
 5. Check the test the app added, in the **Tests** tab (see [Statistics](#statistics)), or ask
    **Which test?** for a suggestion. **Show on graph** draws its comparisons as brackets, with
-   stars or P values. **Results** under the graph gives what each test found, and **Details**
+   stars or P values. To draw some of them, check these under **On graph** in the test's table. A
+   graph with more brackets than it has room for draws the narrowest ones that fit, and a message
+   says how many are missing: choose fewer comparisons, or make the graph larger. Name in the
+   caption which comparisons the graph leaves out. **Results** under the graph gives what each test found, and **Details**
    beside a result opens that test.
 6. Click **Done**, and write the caption. Say in it what the bars show, the n of each group and
    what it counts, and the test: "Mean ± s.d.; n = 5 mice; Welch's t test". Problems names what
@@ -1764,7 +1916,8 @@ file in Excel as CSV UTF-8 first. Enter ends the typing and moves down, Tab move
 and Esc leaves the cell as it was; Tab after the grid's last column moves on to the graph and
 its settings. ⌘Z (Ctrl+Z) takes back the grid's last change, and ⇧⌘Z (Ctrl+Y) makes it again.
 An Excel or Prism file shows as it is: edit it in Excel or Prism (**Edit source** in the desktop
-app), save it, and the window follows. **Exclude value** leaves the selected value out of the
+app), save it, and the window follows. A CSV file changed on disk while the grid holds edits of
+yours keeps your edits in the grid, with **Show the new version** above them. **Exclude value** leaves the selected value out of the
 graph and the tests, and shows it struck through; the file keeps it.
 
 Numbers are read with the file's decimal mark. A column whose values use the other mark, such as
@@ -1772,8 +1925,13 @@ Numbers are read with the file's decimal mark. A column whose values use the oth
 Problems names the column. A comma after a leading 0 is a decimal comma: in a file of decimal
 points, 0,512 is 0.512 and 1,234 is 1234.
 
+A cell that starts with a quotation mark, such as "5 mm plate without its closing mark, takes in
+the cells and rows after it. Problems names such a cell. Open the file in a text editor and
+delete the mark.
+
 An empty cell, or NA as R writes it, is a missing value, and the graph and the tests leave it
-out. In a long table, a row whose group, row level or subject is NA (or N/A, #N/A or NaN) is
+out. A table of counts is the exception: an empty cell there counts as 0, and a note asks you
+to confirm it. A row of counts with an excluded cell is left out whole. In a long table, a row whose group, row level or subject is NA (or N/A, #N/A or NaN) is
 left out too, as R leaves it out.
 
 **The spread of the values.** A **QQ plot** draws each group's values, in increasing order,
@@ -1812,7 +1970,8 @@ others. Give it a **Name**, which titles its column, and the **Formula**: `B / A
 parentheses, log (base 10), log10, ln, exp, sqrt and abs of a value, and mean, sd, sem, sum, min,
 max, median and n of a column. The grid shows the calculated column after the file's, shaded and
 read only; graphs and tests read it as they read the file's columns, by its name, and each test
-already there keeps reading the groups it read. The file keeps its values as measured. A formula
+already there keeps reading the groups it read. A block pasted across the calculated column
+continues in the columns after it. The file keeps its values as measured. A formula
 the app cannot read says what to fix below it, and a row whose value it cannot work out, such as a
 division by zero, stays empty and is named there.
 
@@ -2200,7 +2359,8 @@ weights each death by the number still at risk, so the early deaths count the mo
 before you see the data when the early part of the curves matters most to the question. With
 three or more groups in an order, such as stages I to III, **Test for trend** asks whether the
 risk rises or falls across them, scoring the groups 1, 2, 3 in the order of the table's columns,
-which the card's method names.
+which the card's method names. A group whose subjects are all censored before the first event has
+nothing to compare. The tests leave it out, and a note names it.
 
 **Effect sizes.** Under its P value, a test shows how large its effect is, with a 95% CI: Cohen's
 d and Hedges' g for t tests, the rank-biserial correlation for Mann–Whitney and Wilcoxon tests, η²
@@ -2602,9 +2762,10 @@ treated mouse survived. The results match R's `glm`, `confint`, `drop1` and pROC
 on the predictors you check. Choose the **Time to the event**, such as Days, and
 **Whether the event happened**, a
 yes-or-no variable whose yes is the event; a subject without it is censored at the end of its
-time. Each term's estimate is a hazard ratio: how many times the rate of the event multiplies
-with each unit of a number, or at a level of a category against its reference, at any time of the
-follow-up. Its 95% CI and P come from the Wald test, as R's `coxph` gives them, with Efron's
+time. A column titled *Censored* reads the other way in a survival table and here: its 1 is a
+censored subject and its 0 an event, and the app tells you so. Each term's estimate is a hazard
+ratio: how many times the rate of the event multiplies with each unit of a number, or at a level
+of a category against its reference, at any time of the follow-up. Its 95% CI and P come from the Wald test, as R's `coxph` gives them, with Efron's
 method for times that tie; the test's P is the likelihood-ratio test of the whole model, and the
 card adds the number of events and the concordance, the share of pairs of subjects in which the
 one with the higher risk had the event first. Under **Whether each hazard ratio stays the same over
@@ -2750,6 +2911,12 @@ Without a journal, choose the style in ⚙ → **P values**. A P value has two s
 or more where two would round it up to a threshold of the stars, so 0.0496 prints as 0.0496 beside
 its \*. A result the app cannot compute, such as a test of a group that left the file, prints
 "??" and shows in **Problems**.
+
+A group's name in a reference is in lowercase, with a hyphen in place of each space. Greek letters
+and signs are spelled out, so IL-1α is `il-1-alpha` and −1 is `minus-1`. The copy buttons write
+these names for you. **Problems** tells you when a reference from an earlier version fits several
+groups, and lists the names to choose from. It also tells you when such a reference now prints
+another result: `1` once stood for −1 as well, and now stands for 1.
 
 ### Add tables
 
@@ -2903,6 +3070,7 @@ the list opens them (see [Check the integrity of pictures and data](#integrity-c
 | *fig:x belongs to module "…", which is not in this document* | You refer to a figure whose module is not in this document. It prints as "Fig. ??" | Add that module, or reword the sentence |
 | *fig:x is not defined in any module* | Typo in the id, or the figure was renamed or deleted | Fix the reference (use the @ autocomplete) |
 | *Citation key "…" is not in the bibliography* | Typo, or the reference is not yet in your .bib file | Cite it from Zotero or EndNote with **Insert citation**, or fix the key |
+| *The entry smith2020 on line 12 of references.bib needs a closing brace…* | A `}` is missing in the `.bib` file | Open the file in a text editor and add the `}` to the entry. The app leaves the file as it is until then |
 | *fig:x is not cited in the text* | Journals require every figure to be cited. Until then the figure is numbered where its module stands in the outline | Add a reference, or remove the figure |
 | *Figure file "…" not found* | The image is missing from the module folder | Upload it again in the editor |
 | *Add the citation style file "…" to the paper folder, or choose another style in Document settings* | The document's style file is missing: deleted, or not synced yet. The preview shows pandoc's default style until it is back | Choose another style in ⚙, or add the file; Word, PDF and HTML exports need the style |
@@ -2912,6 +3080,7 @@ the list opens them (see [Check the integrity of pictures and data](#integrity-c
 | *Raw file "…" of panel y in fig:x belongs in the module's folder…* | A panel's **Raw files** row names a file that the module's folder lacks | Copy the file into the folder, or remove the name and add the file again in **Arrange panels** |
 | *Panel b of Figure 2 (fig:x) shows a placeholder…* | The panel, or the whole figure, carries the **Placeholder** mark | Add the final picture, then clear **Placeholder** |
 | *Figure 2 (fig:x) awaits raw files for panels b and d…* (or *awaits its data files*) | A panel that shows data names no raw file yet. The note keeps every export available | Add the files under **Raw files** in **Arrange panels**, or check **Drawing** for a schematic |
+| *The Word review reviews/….json is damaged…* | Another program or a merge changed the review's file, so the Export menu leaves the review out. The paper's text stays as it is | Restore the file from a backup, or import the Word file again |
 | *Source file "…" for fig:x: add this file to the module's folder…* (or *Data file*) | The figure's `source:` or `data:` names a file that the module's folder lacks | Choose the file again under the figure in the editor, or correct its name |
 | *fig:x comes from BioRender, by its source link: add BioRender’s credit line to the legend…* | The figure's **Source** is a link to BioRender, and its legend leaves BioRender out | Add the credit line BioRender gives the figure, such as "Created in BioRender", to the caption (see [Figures from BioRender and other web services](#figures-from-web-services)) |
 | *No included module has a "methods" part to collect* | A collector has nothing to gather yet | Informational; add methods parts or remove the collector |
@@ -2936,6 +3105,14 @@ the list opens them (see [Check the integrity of pictures and data](#integrity-c
 | *fig:x has text of 4.5 pt at 89mm wide…* | The figure's smallest text prints below the size the journal chosen in ⚙ asks for, or 5 pt without a journal. Modular Papers reads the text of PDF, Illustrator and composed figures at the size they print | Enlarge the text where the figure was made, or print the figure wider |
 | *fig:x has lines of 0.1 pt…* or *has lines of zero width (hairlines)…* | Lines print thinner than the journal asks for, or 0.25 pt without a journal; a hairline prints at each printer's own thinnest width | Draw the lines 0.5 pt thick or more |
 | *fig:x uses red (#d62728) and green (#2ca02c), which look alike to readers with red–green color blindness* | About 1 man in 12 sees the two colors as one. Every figure is checked, pictures included | Use blue and orange, or magenta and green, or tell the parts apart by shape or label as well |
+| *modules/….md is a link to a place outside the paper folder* | The file is a symbolic link that leads out of the paper folder. The app leaves it out and writes nothing to it | Put a copy of the file in its place |
+| *project.yaml could not be read…* | Another program holds the file, or your account may not open it. The paper shows and exports without its title, authors and settings | Close other programs that use the file, or ask its owner for access. Then open the paper again |
+| *references.bib is saved in an older encoding, Windows-1252…* (or a module or an outline) | The app reads the accented letters and symbols, and every export prints them. A few older files use another encoding, and their letters then read wrong | Look at the authors' names in the reference list. If some read wrong, save the `.bib` file as UTF-8 in your reference manager. The app stores a module or an outline as UTF-8 at its next save |
+| *Your saves reach the paper, but this computer could not store them in Earlier versions…* | The disk of this computer is full, or your account may not write to the app's folder | Make room on the disk. The message goes once the app stores versions again |
+| *This export downloaded the picture https://…* | The text shows a picture from a website, and the export holds a copy of it | Keep a copy in the paper folder, so that every export shows the same picture |
+| *The picture http://… is on this computer or its network…* | The text names a picture by an address that only your own network knows. Exports leave it out | Copy the picture into the paper folder |
+| *The text of module "…" holds the HTML tag `<iframe>`…* | The tag brings in another web page or a style sheet. Exports leave it out | Show the page as a picture, or write a link to it |
+| *Take the command \input out of "…"* | A PDF made by a LaTeX engine leaves out commands that can read files or run programs on your computer | Paste the text of the file into the module |
 | *Line 12 starts with a tab or four spaces, so it prints as code* | An indented paragraph prints in a code font, as written | Remove the indent |
 | *Line 8 joins the list item above it* | A paragraph right under a list, without an empty line, prints as part of the last item | Leave an empty line before it |
 | *Line 3 still has the starter text "…"* | The example text of an earlier version is still in the module | Replace it with your text |
@@ -3029,7 +3206,8 @@ therefore asks this work of one or two people such as the principal investigator
    confirmations stop counting.
 
 **Confirm an explanation.** A confirmer opens the flag and looks at its pictures or data files.
-They check **I have checked this explanation** on each explanation they accept. They type their
+They check **I have checked this explanation** on each explanation they accept. The box empties
+when that explanation changes, so a signature always covers the text they read. They type their
 passphrase next to **Confirm** and click the button. A confirmation counts when all of these
 points hold:
 
@@ -3042,11 +3220,15 @@ points hold:
 The signature comes from the key. The key's private half lives on the confirmer's computer. A
 name typed into a file of the paper folder therefore fails the first of these checks.
 
-**Warnings to act on.** The dialog shows a warning at the top in three cases:
+**Warnings to act on.** The dialog shows a warning at the top in four cases:
 
 - Someone set up the list of confirmers again under a new key. Ask the person who set up the
   first list. Click **Accept the new list** once they confirm that they lost their key and set up
   the list again.
+- An earlier list is back in the paper folder, for example after a sync service restored an old
+  file. It may name a person who was taken off the list since. Confirmations wait until you accept
+  the list. Check the names with the person who set it up. That person can take a name off again.
+  Click **Accept this list** once the names are right.
 - The list has left the paper folder. Confirmations count again once the list is back.
 - The paper names a person with your name under a key from another computer. Compare that key
   with the keys on your other computers. An unknown key means that another person signs under
@@ -3071,9 +3253,11 @@ revise](#submit-to-a-journal-and-revise)).
   colors shows its channels beside their merge. The merge holds the channels' pixels a second
   time.
 - The checks read columns of measurements in CSV and Excel files, and statistics typed in the
-  text. Invented numbers pass when they repeat no other column, spread their last digits evenly
-  and vary as measurements do. The P value check reads a statistic typed with its degrees of
-  freedom. It skips a P value that the text calls adjusted or corrected.
+  text. They compare up to 1,500 columns of a paper with each other. The dialog names each file
+  with further columns under **Files left for you to check**. Invented numbers pass when they
+  repeat no other column, spread their last digits evenly and vary as measurements do. The P value
+  check reads a statistic typed with its degrees of freedom. It skips a P value that the text calls
+  adjusted or corrected.
 - The checks see the files as they are at that moment. Earlier contents of a file are outside
   their view.
 - The keys and the passphrase prove who confirmed. Reading the explanation and looking at the raw
@@ -3391,6 +3575,11 @@ page margins in millimeters, whose left one (35 mm unless you change it) is the 
 and where the references go: **one list at the end**, with each work cited in any chapter
 listed once, or **after each chapter**.
 
+A supervisor's edits in the Word file of a whole thesis stay out of **Import Word review…**, as a
+review goes into one paper. Make those edits in the chapters by hand. For edits that come back by
+themselves, send the Word export of each chapter's own document (see
+[Co-authors who use Word](#co-authors-who-use-word-import-their-edits)).
+
 For a thesis, **Export ▾** offers PDF, Word, web page and Markdown. Slides, a poster, a preprint
 and a journal's figure files come from each paper's own document.
 
@@ -3588,18 +3777,27 @@ shared folders and co-authors' copies leave it out.
 1. **Reserve DOI and upload** makes a draft on Zenodo, uploads the files and reserves the DOI.
    On Zenodo, the data availability statement gains *The source data are available in Zenodo at
    https://doi.org/10.5281/zenodo.1234567.*, and with a code folder the code availability
-   statement gains a sentence of its own. In a statement that gives a Zenodo DOI already, the new
-   DOI takes the old one's place.
+   statement gains a sentence of its own. In a statement that gives the DOI of your earlier
+   upload, the new DOI takes its place. The DOI of another dataset, such as one you reuse, stays.
 2. **Check it on Zenodo** opens the draft, where you can add a longer description, related works
    or more files.
 3. **Publish…** makes the deposit public. Zenodo keeps a published deposit and its files for
-   good, so check the draft first.
+   good, so check the draft first. The app compares the draft with the list in the window before
+   it publishes. It asks you to upload again after a file, the list or the license changed, and
+   after an upload that stopped before its end.
 
 After a change to the data, **Upload again** sends the files to the draft once more, under the
-same DOI. After publishing, **Upload a new version** makes a new version of the deposit with a
-DOI of its own, which the statements then give. The document's file keeps the files, the code
-folder, the license and each deposit's DOI under `deposit:` (see
-[the format](format.md#deposits)).
+same DOI. Files you added to the draft on Zenodo stay there, and publishing makes them public too.
+After publishing, **Upload a new version** makes a new version of the deposit with a DOI of its
+own, which the statements then give. The document's file keeps the files, the code folder, the
+license and each deposit's DOI under `deposit:` (see [the format](format.md#deposits)).
+
+A document you made from a copy starts with the deposit of the original. Before its first upload,
+the dialog asks where the files go. **Update that deposit** suits another version of the same
+paper. **Make a new deposit** suits another paper, which gets a DOI of its own.
+
+An upload that stops, or a computer that shuts down during one, leaves an unfinished draft on
+Zenodo. **Upload again** goes on with that draft and its DOI.
 
 ### Write the cover letter
 
@@ -3695,7 +3893,8 @@ proof's words struck through, the paper's words underlined.
 
 The check compares the proof with the paper as it stands now, so check before you change the
 paper for other reasons. A proof made of pictures of pages holds no text to compare; the check
-says so.
+says so. It also says when a PDF holds another text than the paper, such as the proof of
+another paper.
 
 ## 11. Recipes for common revisions<a id="recipes"></a>
 
@@ -3782,9 +3981,10 @@ file, the other as a copy named, for example, `module (Ana's conflicted copy 202
 in OneDrive `module-ANA-LAPTOP.md` or `module-Anas-MacBook-Pro.md`, after the computer. For a
 module, Modular Papers settles the copy by itself wherever the two of you changed different
 words: it combines the two versions, removes the copy, and keeps both versions in
-`.modpaper/conflicts` first. It does so for a copy of a version saved on your own computer, and
-for a copy under a name that only a sync service gives. Where you both changed the same words,
-and for the paper's other files, it asks:
+`.modpaper/conflicts` first. A paragraph or sentence that one of you moved while the other edited
+it stands in its new place once, with the edit. The app settles a copy of a version saved on your
+own computer, and a copy under a name that only a sync service gives. Where you both changed the
+same words, and for the paper's other files, it asks:
 
 - A red banner says which file has two versions, the **Problems** bar lists it, and the
   module's card is marked **two versions**. Until you settle it, the app keeps using the
@@ -3814,12 +4014,24 @@ saves, the app combines the two from the version you both had and writes the mod
 both authors' words stay on both computers. Where you both changed the same words, your version
 goes beside the module as a copy, and the app asks as for any file with two versions. This also
 covers a version that arrives while the app is closed: the app combines it when you next open
-the paper. Your co-author's words still arrive as fast as the sync service delivers them, which
+the paper. It covers a co-author who was offline for weeks, and papers with three or more authors.
+Your co-author's words still arrive as fast as the sync service delivers them, which
 takes from a few seconds to a minute.
 
-Two cases stay as they arrive. A file that reads as one of its own earlier versions again was
-put back on purpose, in another program or from a backup, and the app takes it as the newer
-version. And in a paper folder under Git, the app leaves combining versions to Git.
+**Modules edited in another program.** A version saved in a text editor names none of the
+versions it was made from. The app compares the texts instead. It combines the two versions where
+one lacks words of the other, and asks you where both changed the same words. Words that someone
+took out in a text editor can come back once in this way. Delete them again then.
+
+Three kinds of version stay as they arrive, as the newer one:
+
+- **An earlier version of the module.** Someone put it back on purpose, in another program or from
+  a backup.
+- **A late version from another program.** It arrives more than a week after the module last changed
+  on your computer.
+- **Any version in a paper folder under Git.** Git combines the versions there.
+
+**Earlier versions** has the text that such a version replaced.
 
 **The app keeps a co-author's change when you save.** If a module you're editing was changed
 on another computer meanwhile, saving combines your edits with theirs and asks only about the
@@ -3831,11 +4043,17 @@ you choose. If you close the paper or quit before choosing, the app asks first. 
 moment you did, your change is merged into theirs, or, when you both changed the same part,
 their version is shown and the app asks you to make your change again.
 
+**A window takes a co-author's change in too.** **Graph from data**, **Image** and **Measure** join
+a co-author's new settings with yours while they are open. Where you both changed the same setting,
+yours stays and a message says so. **Undo** and **Discard changes** in **Arrange panels** take back
+your own steps, and a label or a panel that a co-author added meanwhile stays.
+
 **Two versions of an outline.** When a sync service keeps two versions of a document's file
 and both rearranged the outline, **Resolve…** merges them entry by entry: a module one person
 moved goes where they put it, a section one person renamed keeps its new name, modules added
-on either side join, and every module is listed once. Only when you both moved the same module
-to different places does it ask, offering the two outlines as one choice. A merged file that
+on either side join, and every module is listed once. Comments in the outline stay. The app asks
+where you both moved the same module to different places, or each moved one of two sections into
+the other, and offers the two outlines as one choice. A merged file that
 would list a module twice, or name a setting twice, is refused with what to change.
 
 ### See who wrote what<a id="see-who-wrote-what"></a>
@@ -3896,6 +4114,9 @@ modules, with references still automatic:
    offers **Undo** for all of them. A change whose text you edited after accepting
    it stays: change it in the module editor, where **Earlier versions…** has the text as it was.
 
+The Word file of a whole thesis is no copy of one paper, so the import refuses it with a message.
+Send your co-author the Word export of each chapter's own document in its place.
+
 **Accept all** first shows the text as it will read: each paragraph a change touches, with
 the deleted words struck through and the new words underlined. A change that deletes a
 module's title, a section heading, the paper's title, a heading inside a module or the start
@@ -3915,10 +4136,14 @@ What comes back:
   exactly what you wrote (`@fig:growth/b`). If they typed "see Fig. 2", it becomes
   `@fig:metabolites`, using the numbers of the version they read. If they changed a number
   inside a reference, the app follows it and tells you.
+- **Results stay references too.** A test result or a value that the app fills in (`@stat:rates/p`)
+  stays a reference while your co-author leaves its text alone. A result typed over in Word is
+  listed as a change of its own. Its note says that accepting the change puts typed text in place
+  of the result.
 - Your own wording, line breaks and Markdown are kept wherever the co-author changed nothing.
 
 What you'll be asked to do by hand (listed as **By hand** items, with the text shown):
-changes inside tables (edit the table file), pictures added or removed in Word, edits to the
+changes inside tables (edit the table file), pictures added, removed or replaced in Word, edits to the
 reference list (fix the `.bib` file instead), text added among the text the app makes (such as a
 section after the reference list: add it to a module), and author lists.
 
@@ -3998,8 +4223,8 @@ module, and so does a comment or reply that you have started to type.
 the modules, data files, regions, letters, outlines and settings that this computer has seen
 change, and each figure or data file that an upload replaced. Choose a file and then a version.
 Text is compared with the file as it is now, and a picture is shown. **Restore this version** puts
-the version in the paper, and the version it replaces joins the list. **Save a copy of this
-version** downloads it.
+the version in the paper, and the version it replaces joins the list. The app asks first when it
+cannot store that version, as on a full disk. **Save a copy of this version** downloads it.
 
 A deleted file stays in the list with its versions. Restore puts it back in its folder. The
 versions follow the paper when you move or rename its folder on the same computer. Each computer
@@ -4026,6 +4251,7 @@ keeps its own versions, so look on the computer where the file last read correct
 | A figure prints as "Fig. ??" | See the Problems bar: the figure's module is missing from this document, or the id is misspelled |
 | Text appears in the wrong place after editing a module file by hand | A `:::` line opening or closing a part is probably missing; the Problems bar names the module |
 | Preview shows an error box | Read the message (it is pandoc's); usually invalid Markdown or an unreadable image |
+| A part of the editor says that it "stopped because of an error" | The rest of the editor stays open, and this computer keeps a copy of your unsaved changes. Click **Open again**. Use **Help → Report a Problem…** if the error comes back |
 | The citation dialog asks to start Zotero, or to turn on a setting | Start Zotero 7 or later, and turn on *Settings → Advanced → Allow other applications on this computer to communicate with Zotero* |
 | Something else goes wrong | **Help → Report a Problem…** writes to the developer, with the app's log to attach |
 | EndNote: "Could not read … .enl" | Choose the library's `.enl` file in the citation dialog's EndNote tab; EndNote 20 and later, and X9, keep libraries this app reads |

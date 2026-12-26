@@ -54,7 +54,12 @@ The byline marks a `corresponding` author \*, and the line under the affiliation
 work." An `orcid` prints as an **iD** after the name, linked to the author's ORCID record; its
 last character is checked as the iD's check digit. An author key of the wrong form (an `orcid`
 that fails the check, `corresponding: yes please`) is reported, and the author is printed
-without it.
+without it. A key of your own under an author, such as `phone:`, stays in the file when the
+editor saves the list.
+`bibliography` may also name a `.bib` file outside the paper folder, such as `../library.bib`,
+which several papers can share. The app reads it, adds references to it and keeps its earlier
+versions, provided that its name ends in `.bib` and that it is on a drive of the computer (see
+[Files outside the paper folder](#files-outside-the-paper-folder)).
 Hidden folders (names starting with a dot) and `node_modules` are skipped when looking for modules.
 
 ### Format version
@@ -71,6 +76,9 @@ versions of the app open every paper of format 1:
 - A version leaves a paper of a newer format than its own as it is: it names the paper's format
   and asks for the newer version. Should a co-author's newer version raise the format of a paper
   open in an earlier one, the earlier one saves nothing more to it.
+- A project.yaml with a mistake in its YAML, such as the marks of a Git merge, still shows its
+  `format:` lines. The highest number counts.
+- Changes wait while project.yaml is there and cannot be read.
 
 **Format 2** adds the figure composer's `shapes:`, a `panel:` that a label, an arrow or a shape
 moves with, and an arrow's `dash:` and `opacity:` (see
@@ -121,6 +129,13 @@ without its colors and display ranges. A paper therefore becomes format 5 as a m
 one of these keys, as for format 3, and version 1.4 then leaves it closed. A paper whose modules
 hold them, typed in by hand, is reported until project.yaml says `format: 5`.
 
+**Format 6** adds steps to an image or a measurement that version 1.5 cannot read: those on the stack
+and its size, new channels from two others or from the colors of a photograph, calculations, and
+black and white images (see [Images and measurements](#images-and-measurements)). It also adds
+`through:`, a profile's `points:` and `fractal:` to a measurement, and PNG and JPEG files with an
+`image:` or a measurement. A paper becomes format 6 as a module first saves one of these, as for
+format 3, and version 1.5 then leaves it closed.
+
 The tests open a paper made with each format, kept in `packages/core/test/format-1/` to
 `format-5/`, and check that each reads as it did when it was frozen. The format-5 paper is frozen
 with version 1.5.0.
@@ -168,6 +183,31 @@ own, which pandoc leaves aside:
 the item key; `endnote` holds the library's file name and the record number. While the paper
 is open, entries with either field are rewritten from their records when those change, the
 citation key kept. Remove the field to keep an entry as it is.
+
+### Files outside the paper folder
+
+A paper reads and writes files in its own folder. A path that leads out of the folder (`../x.csv`,
+`/home/me/x.csv`), or a symbolic link that does, is left out and reported. The app writes nothing
+through such a link. A link to another place in the same paper works as usual, and so does a paper
+folder that is itself reached through a link.
+
+These settings also take a file elsewhere on the computer, by its ending:
+
+| Setting | Ending |
+|---|---|
+| `bibliography`, such as `../library.bib` | `.bib` |
+| `csl` | `.csl` |
+| `referenceDoc` | `.docx` or `.dotx` |
+| the `model` of a measurement | `.onnx` |
+
+A symbolic link in the paper folder may stand for such a file. The app adds your references to the
+bibliography wherever it is. It only reads the other three.
+
+An image set's `folder` and a thesis chapter's `paper` may be anywhere on the computer too. Files
+on a server need a connected drive (a drive letter on Windows, a folder under `/Volumes` on a
+Mac): a path that begins with `\\server` is refused for all of these except an image set, unless
+the paper itself is on that server. The app looks into an image set's folder on `\\server` once you
+open the set in the Measure window.
 
 ## Modules
 
@@ -286,14 +326,31 @@ that width.
 
 Figure files can be PNG, JPG, SVG, PDF, Illustrator (.ai, saved with "Create PDF Compatible
 File" checked) or TIFF. The preview, Word, HTML and Chromium PDF show a PDF, .ai or TIFF
-figure as a PNG made from it (at 300 dpi for Word and HTML), and the LaTeX engines get the
-PDF itself or a PDF of the page that `page:` names (and a PNG of a TIFF); the other
-`pdf.engine` programs get PNGs, and typst the files themselves. These PNG and PDF copies are
+figure as a PNG made from it (at 300 dpi for Word and HTML), and the LaTeX engines and typst get
+the PDF itself or a PDF of the page that `page:` names (and a PNG of a TIFF); the other
+`pdf.engine` programs get PNGs. These PNG and PDF copies are
 kept in this computer's cache folder (`~/Library/Caches/Modular Papers/renditions` on a Mac,
 `%LOCALAPPDATA%\Modular Papers\Cache\renditions` on Windows,
 `~/.cache/modular-papers/renditions` on Linux), outside the paper folder. An image in module
 text, `![caption](modules/x/plot.pdf)`, is converted the same way. EPS files reach the LaTeX
 engines unchanged.
+
+The Markdown export names each figure's own file. A photograph that the camera stored on its side
+shows upright in a browser or a Markdown viewer, and lies on its side in a Word file that pandoc
+makes from the `.md`. The app's own Word export shows it upright.
+
+The path of an image in module text starts at the paper folder, also in a raw `<img>`. Each
+output shows the image, and an export reports a path that leads to no file.
+
+An image in module text may also have a web address, `![caption](https://example.org/plot.png)`.
+Word, PDF and web page exports download the picture (up to 50 MB) from public sites and name its
+address in a note. A picture on this computer or its local network, such as
+`http://localhost/plot.png`, is left out and reported. Raw HTML in module text may hold any tag
+except those that bring in another page or a style sheet (`iframe`, `frame`, `object`, `embed`,
+`applet`, `portal`, `link` and `base`). A piece of HTML with one of them is left out and reported,
+and so is a style that names a `.css` file. Each tag stands in one piece, from its `<` to its `>`,
+and a `<style>` with its `</style>`: a piece that ends inside one is left out and reported. Pictures, HTML and TeX commands in the entries of the
+bibliography follow the same rules.
 
 A figure's `source:` names the editable file behind it, in the module's folder: the
 Illustrator (.ai) or Prism (.pzfx, .prism) file from which `file:` was exported. Its `data:`
@@ -374,7 +431,8 @@ follows:
 
 ### Images and measurements
 
-A panel's `image:` shows a TIFF, .czi, .nd2 or .lif file of the module's folder (format 5). The
+A panel's `image:` shows a TIFF, .czi, .nd2 or .lif file of the module's folder (format 5), or a PNG or
+JPEG file (format 6). The
 file keeps the values that the microscope wrote. The app draws the panel from the file and these
 keys at each export:
 
@@ -412,7 +470,7 @@ panels:
 
 - `z` also takes a part of the stack: `z: { project: max, from: 3, to: 9 }`.
 - `colour` is gray, green, magenta, cyan, yellow, red, blue, `#rrggbb` or one of ImageJ's lookup
-  tables, such as `fire`. `range` holds the values shown as black and as the full color. Without
+  tables, such as `fire`, or `inverted gray` for white to black. `range` holds the values shown as black and as the full color. Without
   a range, a channel runs from its smallest value to its largest.
 - A step without `channel` runs on every channel. `subtract-background` takes `light: true` for a
   light ground and `paraboloid: true` for a sliding paraboloid. The other filters are `mean`,
@@ -425,6 +483,32 @@ panels:
   `ground`; the exponential has an offset, as in ImageJ), `unmix` (`channel`, `from`, `share`)
   and `ratio`. `ratio` adds a channel after the file's own. It takes a `name`, the two channels' `ground`, `least` (the share of its brightest
   pixels at which the second channel is bright enough, 0.1 by default) and a `calibration`.
+  In a panel, the other pixels stay black. A measurement leaves them out of its means. Without
+  `least`, it reads each pixel whose light stands ten times the noise over the background.
+- Format 6 adds further steps. These run with the corrections, in the order of the list:
+  - `scale` (`umPerPx`, `umPerSlice`, `secondsPerFrame`) gives the scale in place of the file's own.
+  - `arrange` (`channels`, `slices`, `frames`, `order`) says what the images of the file are. `order` names
+    what changes fastest first, such as `czt`, the default, or `tcz`.
+  - `keep` (`channels`, `slices`, `frames`) keeps parts of the stack in the order given, as text:
+    `"1-10"`, `"1, 3, 5"`, `"1-99/2"`, `"7-"` or `"10-1"`.
+  - `bin` (`size`, `slices`, `frames`, `by: average | sum | median | minimum | maximum`) joins neighbors.
+  - `resize` (`factor`, `by: bilinear | bicubic | none`), `rotate-3d` (`axis: x | y`, `angle`, `total`,
+    `by: maximum | average`), `spectrum`, and `filter-3d` (`by: gaussian | mean | median | minimum |
+    maximum | variance`, `radius`, `depth`).
+  - `calculate` (`do`, `channels`, `name`) adds a channel. `do` is `add`, `subtract`, `multiply`, `divide`,
+    `difference`, `average`, `minimum`, `maximum`, `and`, `or` or `xor`.
+  - `color` (`as: gray | hsb | lab | stains | range`) adds channels from the colors of a photograph.
+    `stains` is `h-e`, `h-dab` or `h-e-dab`. `hue`, `saturation` and `brightness` give a range of
+    colors, each from 0 to 255. A range of hues such as `[230, 20]` runs through red.
+- These run with the filters: `variance` (`radius`), `convolve` (`kernel`, rows of numbers as text, and
+  `normalize`), `bandpass` (`large`, `small`, `stripes: horizontal | vertical`, `tolerance`), `math` (`do`,
+  `value`), `contrast` (`by: equalize | local`, `size`, `limit`), `mask` (`threshold`, as in a measurement)
+  and `binary` (`do`, `times`). `do` of `math` is `add`, `subtract`, `multiply`, `divide`, `minimum`,
+  `maximum`, `gamma`, `log`, `exp`, `square`, `square-root`, `reciprocal`, `absolute`, `invert` or
+  `optical-density`. `do` of `binary` is `erode`, `dilate`, `open`, `close`, `fill-holes`, `outline`,
+  `skeletonize`, `watershed`, `distance-map`, `ultimate-points` or `voronoi`.
+- A TIFF that the app writes holds one line of its own in its description, `modpaper={…}`. The line
+  names the channels, their colors, and the files and steps the image came from. ImageJ passes over it.
 - `calibration` turns the ratio into what the probe reports. `name` and `unit` say what that is,
   and `midpoint` is its value halfway along the curve, such as a Kd. `scale: log` marks values
   that are logs already, such as pH, whose midpoint is a pKa. `low` and `high` are the ratios at
@@ -462,7 +546,8 @@ imageSets:
 ```
 
 The images stay in their folder. `list` is a table beside the module with one row for each image:
-its path, size, SHA-256 fingerprint, day, condition and replicate. With `from: folder`, an image
+its path, size, SHA-256 fingerprint, day, condition, replicate and `modified`, the moment the file
+was last written. With `from: folder`, an image
 at `day1/WT/01.czi` has the condition WT and the replicate day1. A condition or a replicate
 corrected in the list stays as corrected.
 
@@ -482,6 +567,7 @@ measurements:
       - { op: subtract-background, radius: 50 }
     regions: cells-regions.yaml
     background: background  # a region whose mean is subtracted
+    through: slices         # regions: a row for each slice or frame (slices | frames; format 6)
     cells:
       type: rods            # rods | cocci | yeast | nuclei
       find: threshold       # threshold | crowded | model | hand
@@ -518,8 +604,10 @@ measurements:
     measured: { fingerprint: 5f0c…, images: 6, rows: 71, on: 2026-12-22 }
 ```
 
+- Times come from the file. The app reads the time of each frame from .czi, .nd2 and .lif files and
+  from OME-TIFFs, and otherwise counts with the even interval that the file states.
 - Lengths are in µm where the file states its pixel size, and in pixels otherwise. Limits read
-  `[smallest, largest]`.
+  `[smallest, largest]`. A note names the images without a pixel size where a set mixes both.
 - `objects` holds `threshold`, `fillHoles`, `watershed`, `size`, `circularity` and
   `excludeEdges`. `profile` holds `line: [x1, y1, x2, y2]`, `width` and `kymograph`. `gel` holds
   `lanes` as rectangles, their `names`, `darkBands`, `baseline`, `prominence`, `bands` (each with
@@ -538,10 +626,14 @@ measurements:
   strokes painted in the regions file, in place of the threshold. `certainty` is in percent, 50 by
   default. `channels` are those the app learns from, by default the channel measured.
 - `average` draws the mean light of the cells of each condition on one cell of average shape.
-  With `scale: each`, each cell counts alike. With `none`, brighter cells count more.
+  With `scale: each`, each cell counts alike, and a channel leaves out the cells without a clear
+  signal in it. With `none`, every cell counts, and brighter cells count more.
 - An `over-time` measurement takes `normalize: { baseline: [1, 5], as: change }`, where `as` is
   `fold` (F/F0) or `change` (ΔF/F0), and `frap: { reference: unbleached, before: [1, 5],
   bleached: 6 }`.
+- A `profile` measurement takes `profile: { line: [x1, y1, x2, y2], width: 3, kymograph: true }`. `points`
+  adds the corners of a bent line, from one end to the other (format 6).
+- `coverage: { fractal: true }` adds the fractal dimension of the covered area (format 6).
 - `localization` compares a channel's light within `rim` of the outline with the light inside, and
   gives the share at each pole.
 - `offset` moves the level that the method finds, in the file's own values. Objects take it too.
@@ -561,6 +653,7 @@ measurements:
   `probability`, `flow` and `probabilityChannel` tune how its output becomes cells.
 - `summaries` are tables for graphs and tests: one column for each condition, and one row for each
   replicate. `statistic` is mean, median, count or sum.
+  Nothing found gives a count and a sum of 0, and a note names a replicate without a mean or median.
 - More tables take the main table's name and a word: `cells-foci.csv`, `cells-classes.csv`,
   `cells-demograph.csv`, `cells-lineages.csv`, `cells-events.csv`, `blot-profiles.csv`,
   `spots-pairs.csv`, `spots-tracks.csv`, `spots-msd.csv`, `intensity-frap.csv`,
@@ -569,7 +662,11 @@ measurements:
   `colocalization-scatter.tif`. A set adds each image's path to the name of its trees, paths and
   straightened cells, such as `cells-lineages-day1-WT-01.svg`.
 - `measured` holds the fingerprint of the images, the regions and the settings at the last run.
-  Problems names a measurement whose fingerprint differs from the present one.
+  Problems names a measurement whose fingerprint differs from the present one. The fingerprint
+  also changes where a later version of the app corrects its reading of the images or the numbers
+  of that kind of measurement.
+- A named band of a gel goes to the found band nearest its place. A lane without that band has no
+  row for it, and a note after **Measure** names the lane.
 
 **Regions** are a text file beside the module, in pixels. `edits` holds the author's corrections
 of the cells found in each image:
@@ -577,6 +674,7 @@ of the cells found in each image:
 ```yaml
 regions:                      # in every image
   - { name: background, type: rect, at: [12, 20, 40, 40] }
+  - { name: ring, type: composite, parts: [{ type: oval, at: [10, 10, 40, 40] }, { type: oval, at: [20, 20, 20, 20] }] }
   - { name: dividing, type: point, points: [[40, 81], [202, 17]] }
 images:                       # in single images of a set
   day1/WT/01.tif:
@@ -592,7 +690,8 @@ examples:                     # strokes painted as examples, with their width in
 ```
 
 The types are `rect`, `oval`, `polygon`, `freehand`, `traced` (from the wand), `line`,
-`polyline` and `point`. `regions:`
+`polyline`, `point` and `composite`. A `composite` region has several outlines as its `parts`, as
+ImageJ's combined selections do: a part inside another part is a hole. `regions:`
 also takes an ImageJ .roi or .zip file.
 
 ### Edited copies
@@ -654,7 +753,7 @@ figures:
       points: true             # each value as a point; on an XY graph, each replicate behind its mean (default off)
       size: [60, 45]           # millimeters; default 60 × 45; a panel's frame sets it instead
       y: { title: "OD~600~", min: 0 }
-      show: [stat:growth-anova]   # tests drawn as brackets (comparisons) or lines (fits)
+      show: [stat:growth-anova]   # tests drawn as brackets (comparisons) or lines (fits); stat:growth-anova/wt-vs-ko draws one comparison
       marks: stars             # stars (default) | p
       # horizontal: true       # bars, dots, boxes and violins across (see Graph layouts)
       style:                   # optional: the graph's own style, in place of the paper's
@@ -672,7 +771,10 @@ at the right. A stacked graph draws no brackets. An axis's `break: [50, 400]` le
 values from 50 to 400 of a linear axis, which is drawn in two segments with the lower one taking
 `share:` of its length (default 2/3): a bar or an error bar across the break is drawn in two
 pieces, and a value in the break is drawn at it. `y:` takes a break on the graphs of groups and
-of XY tables, and `x:` on XY graphs. A survival graph's `atRisk: true` draws the number at risk
+of XY tables, and `x:` on XY graphs. An axis's `min:` and `max:` cut the graph at its edge: points
+beyond them are left out, and lines, bars and error bars end there. A logarithmic axis sets
+aside a limit of 0 or below, and the means and error bars on it still count values of 0 or less.
+A survival graph's `atRisk: true` draws the number at risk
 under its time axis: a row for each group, counting under each tick the subjects whose time is
 at or past it. On an XY graph, `right: [Glucose]` draws the series it names
 against a right Y axis, which `y2:` sets as `y:` sets the left one: its title (by default the
@@ -680,19 +782,28 @@ name of its one series), its limits, a log scale and a break. Version 1.3 passes
 as over any key it does not know, and draws the graph side by side, upright, unbroken, with one
 Y axis and without the number at risk, so they keep the paper's format.
 
+**Brackets.** `show:` draws each comparison of a test it names as a bracket. To draw some of them,
+it names each one by the key that a reference to it uses: `[stat:growth-anova/wt-vs-ko,
+stat:growth-anova/wt-vs-rescue]`. The brackets stand over what the graph draws: the points that
+show, the bar or box, and the error bar. The value axis keeps at least a quarter of the graph's
+height (its width, drawn across). Where the brackets need more, the graph draws the narrowest ones
+that fit, and Problems says how many are missing.
+
 **Several datasets on one graph.** `groups:` names the groups or series a graph draws, in order:
 by default all of them, in the data's order. `with: [data:knockout]` draws the groups or series of
 other datasets of the module after the dataset's own, as Prism adds a data set to a graph, each
 in the next color; `show:` can name their tests too, such as a curve fit of each file, and
 `groups:` can name and order every group or series the graph draws. A dataset read as another
 kind of table, or as means where the graph's holds each value, is left out, as is a series whose
-name the graph already draws. Column, grouped, XY and survival tables join this way. Version 1.3
+name the graph already draws. The tests of a series left out are left out with it. Column, grouped, XY and survival tables join this way. Version 1.3
 passes over `with:` and draws the dataset's own series.
 
 **Tables.** A `wide` table has a column for each group, as in Prism: the first row holds the
 groups' names, and each row below holds one value of each group (one subject, with `paired:
 true`). A `long` table has a row for each value, as in R, and `columns` names its columns by
-role: `y`, `x`, `group`, `row`, `subject`, `time`, `event` and `count`. An empty cell, or NA
+role: `y`, `x`, `group`, `row`, `subject`, `time`, `event` and `count`. Two columns with one title
+hold replicates, as do two rows of a long table with one subject and group; a test of matched data
+averages the replicates of each subject in a group first. An empty cell, or NA
 as R writes it, is a missing value; in a long table, a row whose group, row level or subject is
 NA, N/A, #N/A or NaN is left out, as R leaves it out. The kinds of table:
 
@@ -702,10 +813,15 @@ NA, N/A, #N/A or NaN is left out, as R leaves it out. The kinds of table:
 | `grouped` | row titles in column A; each group's replicates in columns under its name | `grouped-bar`, `grouped-dot`, `volcano` | `two-way-anova`, `rm-two-way-anova`, `descriptive`, `row-t` |
 | `xy` | X in column A; each series' replicates in columns under its name; a row with Y and no X, its name in column A or none, is an unknown that a curve fit reads | `xy`, `residuals` | `pearson`, `spearman`, `linear-regression`, `dose-response`, `fit`, `auc`, `simple-logistic` |
 | `survival` | time in column A; a column per group with 1 for an event and 0 for censored | `survival` | `log-rank`, `gehan-wilcoxon` |
-| `contingency` | row titles in column A; a column per outcome, with counts | `counts` | `fisher`, `chi-square`, `mcnemar`, `chi-square-trend` |
+| `contingency` | row titles in column A; a column per outcome, with counts. An empty cell counts as 0, with a warning. A row with an excluded cell or NA is left out | `counts` | `fisher`, `chi-square`, `mcnemar`, `chi-square-trend` |
 | `nested` | a column per subject under its group's title, which a blank title continues; an optional second row names the subjects | `nested-dot` | `nested-t`, `nested-anova` |
 | `variables` | a row per subject and a column per variable, each named in row 1; an optional first column names the subjects | `scatter`, `roc`, `forest`, `heatmap`, `scree`, `biplot`, `residuals` | `multiple-regression`, `logistic-regression`, `poisson-regression`, `cox-regression`, `multifactor-anova`, `correlation-matrix`, `pca`, `hierarchical-clustering`, `kmeans` |
 | `parts` | a part on each row, its name in column A; a column per whole, such as a sample, under its title | `pie`, `donut`, `parts-bar` | `fraction-of-total`, `goodness-of-fit` |
+
+A survival table's `event` column holds 1 (or yes, true, dead) for an event and 0 (or no, false,
+censored) for a censored subject. Two kinds of column read another way, with a warning on the
+dataset: a column titled Censored, where 1 is a censored subject and 0 an event, and a column of 1
+and 2, where 2 is the event, as in R.
 
 A test's `groups` names the groups (or series) it reads, in order; by default it reads all of
 them. `compare` follows a test of three or more groups: `tukey`, `dunnett` (against `control`, by
@@ -1060,8 +1176,9 @@ dataset, over the diagonal of a model that predicts nothing.
 **Cox regression.** `cox-regression` models the time to an event: `outcome` names the event, a
 yes-or-no variable whose yes is the event and whose no is a time censored before it, and `time`
 the time to the event or to the end of follow-up. Without them, the variables whose names say so
-are read, such as Died and Days, or else the last yes-or-no variable is the event. It fits each
-predictor by partial likelihood, as R's `coxph` fits it, with Efron's method for tied times. A
+are read, such as Died and Days, or else the last yes-or-no variable is the event. An outcome
+titled Censored, or one whose yes is the word censored or alive, has its event where it says no.
+The test fits each predictor by partial likelihood, as R's `coxph` fits it, with Efron's method for tied times. A
 term's estimate is its hazard ratio with the Wald 95% CI and z test, as R's `summary` gives them;
 `/full` prints HR = 1.93 (95% CI 0.762 to 4.87), *z* = 1.39, *P* = 0.17. The test's P is the
 likelihood-ratio test of the model, each predictor is tested by dropping it, as above, and the
@@ -1209,8 +1326,9 @@ Bland–Altman analysis its `show:` names, or else the dataset's first.
 
 **Parts of a whole.** A `parts` table holds a part on each row, its name in column A, and a whole
 in each column, such as the cells counted in each phase of the cell cycle in each sample, as
-Prism's parts of whole table holds them. An empty cell, or a value below 0, counts as 0, the
-latter with a warning. `fraction-of-total` gives each part's percentage of its whole, of each
+Prism's parts of whole table holds them. An empty cell counts as 0. So do a
+value below 0, NA and an excluded cell, each with a warning.
+`fraction-of-total` gives each part's percentage of its whole, of each
 whole its `groups` name or of every one, and when every value is a whole number, each
 percentage's 95% CI by Wilson's score method, as R's `prop.test(x, n, correct = FALSE)` gives it.
 `@stat:id/whole/part` prints a percentage with its CI and its % sign, or `@stat:id/part` with one
@@ -1661,8 +1779,14 @@ Export → *Figures for submission* and `modpaper figures [document] -f tiff|pdf
 | `@fig:missing` | Fig. ?? | Reported in Problems |
 
 Group and comparison names are written as the editor shows them in `@` references: in lowercase,
-with a hyphen in place of each space or sign ("Hypoxia + drug" is `hypoxia-plus-drug`). A result that cannot
-be computed prints "??", and Problems says why.
+with a hyphen in place of each space ("Hypoxia + drug" is `hypoxia-plus-drug`). Greek letters and
+signs are spelled out: "IL-1α" is `il-1-alpha`, "−1" is `minus-1` and "<5 µM" is `less-than-5-um`.
+A letter of another script is written by its code, which the editor's copy buttons fill in.
+Keys written with version 1.5 or earlier left Greek letters and most signs out, as in `il-1` for
+"IL-1α". Such a key works where it fits one group. One that fits several prints "??", and Problems
+lists the keys to choose from. Problems also names a key that printed another result up to version
+1.5: `1` stood for the first of the rows −1 and 1, and now stands for 1. A result that
+cannot be computed prints "??", and Problems says why.
 
 Numbers are never written by hand. Each document numbers its own figures and tables in
 order of **first mention** in its text, as journals require. Figures that are never
@@ -1743,7 +1867,7 @@ Each output places the number at the right of its equation:
 | Preview, HTML and the Chromium PDF | at the right margin, level with the equation |
 | Word | in the right cell of a borderless table with the equation in its middle cell; the table style "Equation Table" can be restyled in a Word template |
 | PDF made by LaTeX, and the Markdown export | as `\tag{1}` |
-| PDF made by typst, ConTeXt and the other engines | after the equation |
+| PDF made by typst and the other engines | after the equation |
 
 `refStyle.eq` sets the label of references to equations (default "Eq."), and
 `refStyle.eqParentheses: true` sets their numbers in parentheses: "Eq. (1)".
@@ -1811,9 +1935,9 @@ refStyle:
     floor: 0.0001              # below it, "P < 0.0001"
   # labels can also be given as { one: Abb., many: Abbn. }
 pdf:
-  engine: chromium             # or xelatex / lualatex / tectonic / typst … if installed (a program name on the PATH, not a path)
+  engine: chromium             # or xelatex / lualatex / tectonic / typst … if installed (a program name on the PATH, not a path; see PDF engines)
   paper: a4                    # a4 | letter; also the page of Word exports
-  fontSize: 11pt
+  fontSize: 11pt               # a number with a unit: pt, px, mm, cm, in, pc, em, rem or %
 structure:
   - section: Introduction
     children:
@@ -1857,6 +1981,23 @@ readers read it in place of the picture; without one, they read the caption. The
 printed in no export. The Title page saves its picture as `graphical-abstracts/<document>.png`
 (or `.jpg`, `.tif`, `.pdf`), in place of the document's earlier one, and the Problems list says
 when a PNG or JPEG picture has fewer pixels than the journal asks for, or another shape.
+
+### PDF engines
+
+`pdf.engine` is `chromium`, or a program installed on the computer that makes the PDF: `pdflatex`,
+`xelatex`, `lualatex`, `latexmk`, `tectonic`, `typst`, `weasyprint`, `wkhtmltopdf`, `prince` or
+`pdfroff`. ConTeXt is left out, as the text of a paper could start programs through it. pagedjs-cli
+is left out as well, as it runs scripts in the text, and these could read files of the computer.
+
+The LaTeX engines read and write files in their own working folder and in TeX's folders alone. TeX
+commands in module text that read or write files, run Lua or build the name of another command
+(`\input`, `\write`, `\directlua`, `\csname`, `\catcode` and others) are left out of the PDF and
+reported. Formulas, `\newcommand` and layout commands work as usual.
+
+typst runs in a working folder of its own, which holds copies of the document's pictures. Raw
+typst text can read nothing else: a `#read` or `#image` that names a file, of the paper folder
+too, stops the export with typst's own message. Write the picture into the text as an image, or
+give it to a figure. A PDF made by typst needs pandoc 3.8 or later, which the desktop app has.
 
 ### Theses
 
@@ -1968,14 +2109,24 @@ deposit:
     conceptDoi: 10.5281/zenodo.1234566   # after publishing: the DOI of every version
     url: https://zenodo.org/records/1234567
     published: true
+    sent:                 # the last upload: its license, and each file with its MD5 checksum
+      license: cc-by-4.0
+      files:
+        counts.csv: 0cc175b9c0f1b6a831c399e269772661
 ```
+
+`sent` lets the app compare a draft with the paper before it publishes the draft. An upload that
+stops before its end adds `incomplete: true`, and the next upload to the same draft removes it. The
+record of a published deposit stays, and its `sent` gains the files of such an upload.
 
 A deposit holds each figure's `data` files, named as for a journal ("Source Data Fig. 1.csv"),
 then `files`, then `code.zip`. Each image set of the document's modules goes in as one archive,
 `Images division.zip`, with its images, its list, its measured tables and its regions. Its title is "Source data and code for" and the paper's title;
 its creators, affiliations, ORCID iDs and keywords come from the authors and keywords. An upload
-to Zenodo writes the DOI into `statements.data`, and with `code` into `statements.code`, in
-place of a Zenodo DOI the statement gives already. An upload after publishing starts a new
+to Zenodo writes the DOI into `statements.data`, and with `code` into `statements.code`. It takes
+the place of the DOI of the document's earlier upload. Every other DOI stays as written. A document
+made from a copy keeps the record, and the app asks whether its upload updates that deposit or
+makes a new one. An upload after publishing starts a new
 version. The token stays out of the paper folder: the app keeps it on the computer, and
 `modpaper deposit` reads `ZENODO_TOKEN` or `ZENODO_SANDBOX_TOKEN`.
 
@@ -2074,6 +2225,8 @@ Two folders support importing co-authors' edited copies of a Word export (see th
   starts with it (`20261130T011226-79fde2`, in UTC), not from the file's date, which sync
   services change. A copy of an export that is no longer kept is refused. Commit this folder if
   you share the paper with git, so that co-authors can import reviews of each other's exports.
+  The Word file of a thesis carries the properties `modpaper-thesis` and `modpaper-document`, no
+  export id and no record: a review goes into one paper, so the import refuses a thesis.
 - `reviews/<id>.json`: one file per imported review. It lists the changes, comments, conflicts
   and by-hand items with their status (`pending`, `accepted`, `rejected`, `done`, `failed`), and
   the text each change applies to, so changes can be accepted later or in any order. `matchedBy`
@@ -2082,7 +2235,8 @@ Two folders support importing co-authors' edited copies of a Word export (see th
   `comparedWith`) or `current-text` (compared with the paper's text at the import). A review with
   `matchedBy: manuscript` holds the tracked changes and comments of the Word manuscript the paper
   was imported from; it has no export, and the editor opens it with the paper until one of its
-  items is settled.
+  items is settled. A list the file lacks counts as empty. A file that does not fit is left out,
+  and Problems names it.
 
 ## Submissions and responses to reviewers
 
@@ -2128,7 +2282,8 @@ We added a third replicate (Fig. 1b).
   `institution`, `email`, `orcid` and `reason`. The Markdown after it is the letter's
   paragraphs; the date, the greeting and the signature of the corresponding authors are added
   when it is exported. A passage in square brackets, such as `[Why the finding matters.]`, is
-  left to write, and the submission checklist names it.
+  left to write, and the submission checklist names it. Keys of your own in the front matter and
+  under a reviewer stay when the editor saves the letter.
 
 ```markdown
 ---
@@ -2193,8 +2348,8 @@ It holds:
   newest first and starting with the version itself. Each is named by a hash: the first 16
   hexadecimal digits of the SHA-1 of the whole module file, read as UTF-8 with `\n` line ends and
   no byte order mark. A co-author's computer reads from this list whether a version that arrives
-  includes its own last saves; a version made without them is combined with them (see the user
-  guide, *Two people writing in one module at the same moment*). Earlier versions of the app leave
+  includes the versions it has, whoever saved them; a version made without them is combined with
+  them (see the user guide, *Two people writing in one module at the same moment*). Earlier versions of the app leave
   the key out and read the file without it.
 
 Exports read the module files alone, and deleting an authors file forgets its authors. A copy
@@ -2232,6 +2387,8 @@ the folder alone. Share it with the paper folder, and commit it if you share the
 - The checks take a document's panel and figure pictures, each raw picture that a panel's `raw:`
   names, and the tables among the datasets, the figures' `data:` and the panels' `raw:`. A panel
   and its own raw file count as one picture in two states, and so do two raw files of one panel.
+  The comparison covers up to 1,500 columns of measurements. The files with the fewest columns
+  come first, and the report names each file with columns left for a person to compare.
   The checks also read the body of each module of the document for a test statistic typed with
   its P value and for counts typed with their percentage.
 - A flag's id is the first 32 hexadecimal digits of a SHA-256 hash of what raised it: the
@@ -2258,8 +2415,9 @@ confirmation.
 
 The private half of a key stays outside the paper folder, with the app's other secrets on the
 computer that made it, encrypted under the person's passphrase. Each computer also remembers the
-owner's key of the first roster it saw for a paper folder, and warns when a later roster carries
-another one.
+owner's key of the first roster it saw for a paper folder and the time the newest one was signed.
+It warns when a later roster carries another key, and when an earlier roster of the same owner is
+back in the folder. Confirmations wait until the computer's user accepts such an earlier roster.
 
 A submission's record (see [Submissions and responses to
 reviewers](#submissions-and-responses-to-reviewers)) holds the flags as they stood, each with its
@@ -2270,7 +2428,9 @@ explanation and confirmations, as `integrityReport`.
 `.modpaper/spelling.txt` (from 1.4.3) keeps the words that **Add to
 dictionary** in **Check spelling** added: genes, reagents and surnames that the app's
 dictionaries leave out. It is plain text, a word to a line in alphabetical order, shared with
-co-authors who share the folder. A line may hold several words, and `#` starts a note. The check
+co-authors who share the folder. A line may hold several words, and `#` starts a note. The app
+writes the words it adds above the first note, and leaves the lines from that note on as they
+are but for a word removed from the dictionary. The check
 takes each word as written, with a capital at the start of a sentence, and with its plural in
 *s*. A copy made by a sync service (`spelling-ANA-LAPTOP.txt`) is read with it, and joined into
 it at the next word added. Exports read no word of it; delete it to forget the words.
@@ -2283,7 +2443,12 @@ it at the next word added. Exports read no word of it; delete it to forget the w
   equations share;
 - references to floats and equations that are not defined anywhere;
 - references to floats and equations whose module is not in this document;
-- citation keys missing from the document's bibliography, and a missing bibliography file;
+- citation keys missing from the document's bibliography, a missing bibliography file, and an
+  entry of a `.bib` file that lacks its closing brace;
+- a project.yaml, bibliography or folder of the paper that cannot be read;
+- a module, an outline or a `.bib` file in the older encoding Windows-1252 in place of UTF-8;
+- a file or link that leads out of the paper folder (see
+  [Files outside the paper folder](#files-outside-the-paper-folder));
 - figures and tables never referenced;
 - a planned figure (`planned: true`), still to be made;
 - a panel or a figure that shows a placeholder (`placeholder: true`);
@@ -2317,7 +2482,7 @@ it at the next word added. Exports read no word of it; delete it to forget the w
 - a module whose `title` is an empty string;
 - what runs over the limits of the document's journal or its own `wordLimits` (see Journal
   profiles), and a `journal` that names no profile;
-- `collect` nodes with nothing to collect, unclosed parts, invalid YAML;
+- `collect` nodes with nothing to collect, unclosed parts, comments and code blocks, invalid YAML;
 - in a thesis, a chapter whose folder holds no paper, whose document is not in its paper or is a
   thesis itself, a thesis with no chapters, and each chapter's own problems after "Chapter 2:";
 - as information, the consistency of the writing, read in the order the paper prints it (the
