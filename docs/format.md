@@ -25,7 +25,7 @@ my-project/
 ## project.yaml
 
 ```yaml
-format: 1                      # the version of the file format: 1, or 2 once a figure uses shapes (see Format version)
+format: 1                      # the version of the file format, 1 to 6 (see Format version)
 title: Hypoxia rewires central metabolism in Escherichia coli
 authors:
   - name: Ana Ferreira
@@ -137,8 +137,8 @@ black and white images (see [Images and measurements](#images-and-measurements))
 format 3, and version 1.5 then leaves it closed.
 
 The tests open a paper made with each format, kept in `packages/core/test/format-1/` to
-`format-5/`, and check that each reads as it did when it was frozen. The format-5 paper is frozen
-with version 1.5.0.
+`format-6/`, and check that each reads as it did when it was frozen. The paper of format 5 is frozen
+with version 1.5.0, and the paper of format 6 with version 1.6.0.
 
 ### Live editing
 
@@ -1413,8 +1413,9 @@ normal distribution: type 2 in R's e1071, as in SAS and Excel), the coefficient 
 the SD over the mean, and the geometric mean's CI as the CI of the mean of the logs, transformed
 back. `normality` takes a `method`: `shapiro` (Shapiro–Wilk, the default), `dagostino`
 (D'Agostino–Pearson omnibus K², from 8 values), `anderson` (Anderson–Darling, as R's
-`nortest::ad.test`, from 8 values) or `ks` (Kolmogorov–Smirnov with the Lilliefors P value, as
-`nortest::lillie.test`, from 5 values). `lognormality` runs the same `method` on the natural
+`nortest::ad.test`, from 8 values) or `ks` (Kolmogorov–Smirnov with the Lilliefors P value, from 5
+values: by the formula of Dallal and Wilkinson up to P = 0.09, as R's `nortest::lillie.test`, and from
+simulated samples above it). `lognormality` runs the same `method` on the natural
 logs of each group's values, which must all be above 0, as Prism's lognormality test does, and
 weighs a lognormal distribution against a normal one: the likelihood of the values under each,
 fitted by maximum likelihood, gives the probability of each, which `@stat:id/group/lognormal`

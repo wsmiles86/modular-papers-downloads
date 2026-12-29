@@ -65,6 +65,7 @@ puts together. Each Word habit has its place here:
 | Insert Caption and Cross-reference | A figure added in the module editor, with its caption, cited as `@fig:growth`: figures are numbered in the order the text first cites them |
 | Save | The module editor and the Title page save as you type, as Word does in OneDrive; **⌘S** (**Ctrl+S** on Windows) saves at once. The Outline saves each move as soon as you drop the card |
 | Save As… for a second version | A second **document** (**+** next to the document menu) built from the same modules, so a correction reaches every version |
+| The zoom slider | The magnifiers at the top of the **preview**, or **⌘** (**Ctrl** on Windows) with the mouse wheel over a figure (see [Preview](#preview)) |
 | A template (`.dotx`) | The document's **Word layout** in **⚙**: *Manuscript for review*, or your journal's own template |
 | Share in OneDrive or SharePoint | Keep the **paper folder** in OneDrive, where **New paper** suggests a `Modular Papers` folder, and share that folder; each co-author opens it with **Open paper…** |
 
@@ -663,7 +664,8 @@ In a paragraph, Tab leaves the text as it is, because an indented paragraph prin
 Press Tab again to go on to the next field, or Shift+Tab to go back to the one before.
 
 While the cursor is in the text box, ⇧⌘= (Ctrl+Shift+= on Windows) makes a superscript;
-elsewhere in the window it enlarges the page, like **View → Zoom In**.
+in the preview it enlarges the paper (see [Preview](#preview)), and elsewhere it enlarges the whole
+window, like **View → Zoom In**.
 
 **Enter** starts a new paragraph, as in Word: the text shows a blank line between paragraphs.
 **Shift+Enter** starts a new line within the same paragraph, and the lines print as one
@@ -695,8 +697,8 @@ citation key, showing each figure's *current* number in this document. Keep typi
 press **Enter** to insert. A citation goes in with its brackets, `[@smith2020]`, or as
 `@smith2020` inside brackets you have opened. For an author–date sentence such as "Smith et al.
 (2020) showed…", delete the brackets: `@smith2020 showed…`. The same list opens in a figure's
-or a table's caption and in a panel's legend line in **Arrange panels**; there **Enter** or
-**Tab** picks a suggestion, and **Esc** closes the list.
+or a table's caption and in a panel's legend line; there **Enter** or **Tab** picks a
+suggestion, and **Esc** closes the list.
 
 **Find and replace.** Click **Find** (⌘F, or Ctrl+F on Windows). A panel opens above the text:
 type a word and every match is highlighted; **Enter** goes to the next one. Fill in **Replace
@@ -1048,7 +1050,13 @@ so a new export from Prism shows in the figure by itself.
    curves. **b**, Doubling times." for Nature, "(A) Growth curves. (B) Doubling times." for
    PLOS. **Type @** in a legend line to cite a reference or refer to a figure, a table or a
    result, as in the text: "Strain from [@smith2020]" or "quantified in @fig:rates".
+   You can also write the legend under the figure in the module editor (below).
 6. Click **Done**. The figure saves with the module, and the preview shows it.
+
+**Change the legend under the figure.** The module editor shows a box for each panel's legend line
+below the figure's **Legend** box, in letter order. Type there to change a line. **Arrange panels**
+shows the same lines, so a change in one place stands in both. **Prints as** shows the whole legend
+with its letters and figure numbers. Click any part of it to put the cursor in the box of that part.
 
 **Panels from one Illustrator figure.** Illustrator's *Export for Screens* and *Asset Export*
 trim each panel to its own artwork, so panels with cartoons or graphs of different widths
@@ -3053,6 +3061,21 @@ reads **not cited yet**; from its first citation on, that citation sets its numb
 - **Click text in the preview** and the matching card is selected in the outline.
 - Click a "Fig. 2" or a reference number in the preview to jump to it.
 
+**Look closely at a figure.** The magnifiers at the top of the preview make the page larger or
+smaller, from 50% to 800%. The text keeps its line breaks, as in Word, and the figures grow with
+it. The module you are writing stays open beside the preview.
+
+- Hold **⌘** (**Ctrl** on Windows) and turn the mouse wheel over the part of the figure you want to
+  see. The page grows around the pointer. Pinching on a trackpad does the same.
+- Drag a figure to move the enlarged page. The scroll bars move it too.
+- Press **⌘+**, **⌘−** or **⌘0** (**Ctrl** on Windows) after a click in the preview for the next
+  larger size, the next smaller size or 100%.
+- Click the percentage between the magnifiers to return to 100%.
+
+A PDF, Illustrator or TIFF figure, or one arranged from panels, first shows its usual picture. A
+sharper one follows after a moment where the file holds more detail. The app remembers the size of
+the preview. Exports keep their own size.
+
 ### Problems
 
 The bar at the bottom says "None. Every figure, table, citation and number in the text was
@@ -3983,8 +4006,10 @@ module, Modular Papers settles the copy by itself wherever the two of you change
 words: it combines the two versions, removes the copy, and keeps both versions in
 `.modpaper/conflicts` first. A paragraph or sentence that one of you moved while the other edited
 it stands in its new place once, with the edit. The app settles a copy of a version saved on your
-own computer, and a copy under a name that only a sync service gives. Where you both changed the
-same words, and for the paper's other files, it asks:
+own computer, and a copy under a name that only a sync service gives. It also combines two versions
+of an outline, the reference list or `project.yaml` where one of them was saved in the app on your
+computer and the two of you changed different places. Where you both changed the same words, and
+for the paper's other files, it asks:
 
 - A red banner says which file has two versions, the **Problems** bar lists it, and the
   module's card is marked **two versions**. Until you settle it, the app keeps using the
@@ -4012,11 +4037,19 @@ which versions of a module it has saved and received, and each save records the 
 made from in the module's authors file. When a version arrives that was made without your last
 saves, the app combines the two from the version you both had and writes the module again, so
 both authors' words stay on both computers. Where you both changed the same words, your version
-goes beside the module as a copy, and the app asks as for any file with two versions. This also
+goes beside the module as a copy, and the app asks as for any file with two versions. The authors
+file can arrive minutes after its module. The app first goes by the texts then, and corrects the
+module once the file is here. This also
 covers a version that arrives while the app is closed: the app combines it when you next open
 the paper. It covers a co-author who was offline for weeks, and papers with three or more authors.
 Your co-author's words still arrive as fast as the sync service delivers them, which
 takes from a few seconds to a minute.
+
+**Two people changing the outline, the references or the settings at the same moment.** Some sync
+services keep only the version that was uploaded last. The app then puts your last change back
+into that version, so a reference you each added stays in the list. This covers the changes you
+make in the app. The app leaves these files as Zotero, a text editor or another program on your
+computer writes them. It also leaves a reference list larger than 1 MB as it arrives.
 
 **Modules edited in another program.** A version saved in a text editor names none of the
 versions it was made from. The app compares the texts instead. It combines the two versions where
@@ -4269,6 +4302,9 @@ IN THE TEXT    @fig:id        Fig. 2          @fig:id/b             Fig. 2b
                @stat:id       P = 0.0031      @stat:id/full         t(5.84) = 4.21, P = 0.0031
                @data:id/group 32.8 ± 1.5      @stat:id/a-vs-b       a comparison's adjusted P
                ::: {.part name="methods" title="Assays"} … :::   moves to Methods
+
+PREVIEW        magnifiers, or ⌘ (Ctrl) with the wheel, zoom at the pointer · drag a figure to move the page
+               ⌘+ ⌘− ⌘0 after a click in the preview · click the percentage for 100%
 
 PANELS         drag the edge between two panels · Panels in the top bar hides and shows them
 
