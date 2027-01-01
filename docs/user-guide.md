@@ -21,9 +21,10 @@ or [download the video](https://github.com/wsmiles86/modular-papers-downloads/ra
 10. [Export PDF and Word](#10-export-pdf-and-word)
 11. [Recipes for common revisions](#11-recipes-for-common-revisions)
 12. [Working with co-authors](#12-working-with-co-authors)
-13. [Settings that live only in the files](#13-settings-that-live-only-in-the-files)
-14. [Troubleshooting](#14-troubleshooting)
-15. [Cheat sheet](#15-cheat-sheet)
+13. [The citation library](#13-the-citation-library)
+14. [Settings that live only in the files](#14-settings-that-live-only-in-the-files)
+15. [Troubleshooting](#15-troubleshooting)
+16. [Cheat sheet](#16-cheat-sheet)
 
 ---
 
@@ -60,14 +61,14 @@ puts together. Each Word habit has its place here:
 | A document (`.docx`) | A **paper folder**: `project.yaml` holds the title and authors, each module is a file of its own, and each document (an article, a thesis chapter) is a file in `documents/` |
 | The Navigation pane | The **Outline**: drag a section or a result to a new place, and every figure, table and citation renumbers |
 | Styles (Heading, Bold, Caption …) | Markdown marks such as `**bold**` and `*italic*`, written by the editor's **toolbar** and Word's shortcuts (**⌘B**, **⌘I**; **Ctrl+B**, **Ctrl+I** on Windows). The journal's look comes with each export |
-| References from Zotero, EndNote or Mendeley | `[@key]` in the text, typed or chosen with **Insert citation**, which also searches Zotero and EndNote and keeps those entries up to date (see [Cite straight from Zotero or EndNote](#cite-from-zotero-or-endnote)) |
+| References from Zotero, EndNote or Mendeley | `[@key]` in the text, typed or chosen with **Insert citation**, which also searches Zotero and EndNote and keeps those entries up to date (see [Cite straight from Zotero or EndNote](#cite-from-zotero-or-endnote)). The app has a [citation library](#citation-library) of its own too, which cites in Word as well |
 | Track Changes and comments | **Export ▾ → Word** for your co-authors; their tracked changes and comments come back with **Import Word review…** (see [Co-authors who use Word](#co-authors-who-use-word-import-their-edits)). A manuscript you import keeps its tracked changes and comments in the Review tab (see [Start from a Word manuscript](#start-from-a-word-manuscript)) |
 | Insert Caption and Cross-reference | A figure added in the module editor, with its caption, cited as `@fig:growth`: figures are numbered in the order the text first cites them |
 | Save | The module editor and the Title page save as you type, as Word does in OneDrive; **⌘S** (**Ctrl+S** on Windows) saves at once. The Outline saves each move as soon as you drop the card |
 | Save As… for a second version | A second **document** (**+** next to the document menu) built from the same modules, so a correction reaches every version |
 | The zoom slider | The magnifiers at the top of the **preview**, or **⌘** (**Ctrl** on Windows) with the mouse wheel over a figure (see [Preview](#preview)) |
 | A template (`.dotx`) | The document's **Word layout** in **⚙**: *Manuscript for review*, or your journal's own template |
-| Share in OneDrive or SharePoint | Keep the **paper folder** in OneDrive, where **New paper** suggests a `Modular Papers` folder, and share that folder; each co-author opens it with **Open paper…** |
+| Share in OneDrive or SharePoint | Keep the **paper folder** in OneDrive, where **New paper** suggests a `Modular Papers` folder, and share that folder; each co-author opens it from the link with **Open a shared paper…** |
 
 **Figures from Illustrator and Prism.** Keep drawing figures where you draw them today:
 
@@ -123,7 +124,8 @@ Apple silicon; **Processor** means Intel.
 Paste the whole code (line breaks from an email don't matter) and click **Start**. It is
 remembered, also across updates. A co-author
 opens a paper you share with them without a code of their own: **Open a shared paper…** on the
-invite screen opens it, and lists it under Recent papers. New papers, imported manuscripts and the
+invite screen opens it from a link, and **Choose a folder…** from its folder. Recent papers
+lists it from then on. New papers, imported manuscripts and the
 demo paper need a code: with a shared paper open, **Enter Invite Code…** in their message closes
 the paper, after asking about unsaved edits, and shows the invite screen.
 
@@ -135,7 +137,8 @@ demand. On a Mac, keep the app in the Applications folder, where it can update i
 Windows app checks the signature of each update first. An update without a matching signature gets a
 **Download** button, for an install by hand. Version 1.0.0-beta.8 and earlier offer a **Download**
 button too: install the new version over the old one, once, and later versions arrive by
-themselves.
+themselves. **Check for Updates Automatically** in the same menu switches the looks by itself on and
+off. **Check for Updates…** works in both cases.
 
 ### The start window
 
@@ -150,6 +153,8 @@ The app opens on a start window:
   folder with more than three, **Choose One…** opens the folder to pick from), and for a folder
   with a Word manuscript, to import the manuscript. You can also drop a paper's
   folder on the start window to open it, or a `.docx` file to import it.
+- **Open a shared paper…**: paste the link that a co-author sent you, and open the paper once it
+  arrives (see [Open a paper from a link](#open-a-paper-from-a-link)).
 - **Import Word manuscript…**: make a new paper from a `.docx` file, with its sections,
   figures, tables and Zotero or EndNote citations (see
   [Start from a Word manuscript](#start-from-a-word-manuscript)).
@@ -411,7 +416,8 @@ Replace `references.bib` with your own BibTeX file. From **Zotero**, the best wa
 free *Better BibTeX* plugin: right-click your collection → *Export Collection…* → format
 *Better BibTeX*, check **Keep updated**, and save it as `references.bib` in the project
 folder. Zotero then rewrites the file whenever you add a reference, and Modular Papers picks
-up the change immediately. Mendeley, EndNote, Paperpile and JabRef can all export BibTeX
+up the change immediately. Add new references to that collection in Zotero, because each export
+replaces the whole file. Mendeley, EndNote, Paperpile and JabRef can all export BibTeX
 too. The app reads a file saved in UTF-8, UTF-16 or the older encoding Windows-1252. The
 **Problems** bar names a `.bib` file or a module in Windows-1252, so that you can check its accented
 letters.
@@ -479,7 +485,12 @@ every cited DOI and finds no retracted paper and no wrong DOI.
 The **Insert citation** dialog searches your Zotero or EndNote library too. Click **Zotero**
 or **EndNote** at the top of the dialog, type an author, a title word or a year, check the
 references you want and click **Add and cite**. Each reference joins the document's `.bib`
-file and is cited at the cursor in one step.
+file and is cited at the cursor in one step. A work that the file has already is cited by its own
+entry.
+
+Each paper has its own list of references, unless papers share one `.bib` file. **This paper** is
+therefore almost empty in a new paper. Click **Zotero** or **EndNote** to find the references of your
+earlier papers.
 
 - **Zotero 7 or later**, running on the same computer. Turn on Zotero's *Settings → Advanced →
   Allow other applications on this computer to communicate with Zotero* once; the dialog says
@@ -495,11 +506,16 @@ file and is cited at the cursor in one step.
   accents or Greek letters than the library's (TGF-beta finds TGF-β). With more than 50
   matches, the closest 50 show, and the dialog counts the rest.
 
-**Entries follow their records.** An entry added this way names its record in a `zotero` or
-`endnote` field. While the paper is open, the app compares these entries with Zotero and
+The dialog starts with **My library** once the app's own [citation library](#citation-library) holds
+references. The **References** tab then also shows **Add all … to the citation library**, which copies the
+paper's references into the citation library with their citation keys. **Choose…** lets you check the
+ones to copy. The app passes over works that the library has already.
+
+**Entries follow their records.** An entry added this way names its record in a `library`, `zotero` or
+`endnote` field. While the paper is open, the app compares these entries with the citation library, Zotero and
 EndNote every few seconds: correct a title or add a page range there, and the entry in the
-`.bib` file changes too, with the citation key the paper already uses. Edit such entries in
-Zotero or EndNote; the **References** tab marks them **Zotero** or **EndNote**. Entries you
+`.bib` file changes too, with the citation key the paper already uses. Edit such entries where they
+came from; the **References** tab marks them **Zotero** or **EndNote**. Entries you
 wrote yourself, or exported with Better BibTeX, stay as they are. So do entries from an EndNote
 library the dialog no longer searches; delete the citation of one you added by mistake, and the
 bibliography leaves out its entry.
@@ -542,10 +558,11 @@ In the app, the paper is already open after **New paper**; later, use **Recent p
 | **Submit ▾** | The steps of sending the paper to a journal: the checklist, integrity checks, cover letter and **Mark as submitted…**, then the Word file with your changes, the response to reviewers and the proof (see [Submit to a journal and revise](#submit-to-a-journal-and-revise)) |
 | **Export ▾** | Download PDF, Word, a web page, or the assembled Markdown; make figure files, a preprint, slides or a poster; deposit data; and import a co-author's Word review |
 | Magnifier, next to **Submit ▾** | **Find in the whole paper** (⇧⌘F, or Ctrl+Shift+F on Windows): search and replace in every module (see [Write the text](#write-the-text)) |
+| **Go to…** | Open a module, a figure, a table or a tool by a part of its name (⌘K, or Ctrl+K on Windows). The arrow keys choose, and Enter opens |
 | **A✓**, next to the magnifier | **Check spelling**: every word of the paper against English and scientific dictionaries (see [Check the spelling](#check-the-spelling)) |
-| **Panels**, next to the magnifier | Show or hide the Library, the outline and the preview (below) |
+| **Panels**, next to the magnifier | Show or hide the modules, the outline and the preview (below) |
 | **?** | This user guide, [Coming from Word](#coming-from-word), the keyboard shortcuts, **Show the tour again** and **Report a problem…** |
-| **Library** (left) | All your modules. The *References* tab lists your bibliography |
+| **Modules** (left) | All your modules. The *References* tab lists your bibliography |
 | **Outline** (middle) | The structure of the current document, with its word counts. Drag cards here. The **Title page** card at the top holds the title, authors, date and abstract |
 | **Preview** (right) | What the paper looks like right now |
 | **Problems** (bottom) | Anything that needs attention. Click the bar to expand it |
@@ -555,7 +572,7 @@ top bar hides a panel and shows it again. **Original layout** in the same menu b
 three at their first widths. The edge between the open module and the preview moves in the same
 way. The app remembers your layout. The arrow keys also move an edge once Tab has reached it.
 
-On a narrow window or a tablet the three panels become tabs (Library / Outline / Preview)
+On a narrow window or a tablet the three panels become tabs (Modules / Outline / Preview)
 at the top.
 
 **Messages.** A message about something the app did shows at the bottom right for a few seconds. A
@@ -564,7 +581,7 @@ message** button at its right end. Click this button to read the message again, 
 message with its **×**.
 
 **With the keyboard.** Press Tab once in a new window for the skip links: **Skip to the
-outline**, **Skip to the library** and **Skip to the preview**. A dialog or menu takes the focus
+outline**, **Skip to the modules** and **Skip to the preview**. A dialog or menu takes the focus
 when it opens, Tab moves around inside it, and Esc closes it and returns you to the button that
 opened it. In a menu, the arrow keys, Home and End move between the items. Each card's buttons
 name their module for a screen reader, for example *Edit module “Growth under hypoxia”*. A screen
@@ -587,14 +604,14 @@ A good rule: **one module per thing you might want to move on its own.**
 
 ### Create a module
 
-1. In the Library, click **+ New**.
+1. In the **Modules** panel, click **+ New**.
 2. Type a title and choose **Result (text + figures)** or **Section text**.
 3. Leave **Add it to “…”** checked to put the module into the document you see, after the card
    you selected or at the end of the section it belongs in. Clear the check to keep the module
-   in the Library alone.
+   in the Modules panel alone.
 4. Click **Create and edit**. The message that follows says where the module went, and **Undo**
-   takes it out of the document again. The Library keeps it.
-5. The module editor opens in place of the Library and the Outline, with the preview beside
+   takes it out of the document again. The Modules panel keeps it.
+5. The module editor opens in place of the modules and the Outline, with the preview beside
    it, so you see the paper change as you write. Result modules get their own folder
    (`modules/results/<id>/`) so their figures and data live next to them.
 
@@ -606,7 +623,7 @@ tags, owner and due date: click it to open or close these fields. The links besi
 click it again to bring the preview back. The app remembers the choice. On a narrow window the
 editor takes the whole window.
 
-To edit a module later, **double-click** its card (in the Library or the Outline) or click
+To edit a module later, **double-click** its card (in Modules or in the Outline) or click
 its **pencil** icon.
 
 ### Write the text
@@ -623,13 +640,15 @@ the box or press the shortcut Word uses:
 | **H** | ⌥⌘1 (⌥⌘2 and ⌥⌘3 for smaller ones) | Ctrl+Alt+1 (2 and 3) | A subheading inside the module |
 | Bulleted list | ⇧⌘L | Ctrl+Shift+L | Turns the selected lines into a bulleted list |
 | Numbered list | ⇧⌘7 | Ctrl+Shift+7 | Turns the selected lines into a numbered list |
-| **fn** | ⌥⌘N | Ctrl+Alt+F | A footnote after the word at the cursor, with the cursor inside it for the note's text |
+| **Insert → Footnote** | ⌥⌘N | Ctrl+Alt+F | A footnote after the word at the cursor, with the cursor inside it for the note's text |
 | Comment | ⌥⌘M | Ctrl+Alt+M | A comment on the selected text (below) |
 | **Ω** | | | The symbol palette (below) |
 | **Citation** | | | Opens **Insert citation** (below) |
 | **Reference** | | | Opens **Insert reference** (below) |
-| **Find** | ⌘F, and ⌥⌘F to replace | Ctrl+F, and Ctrl+H to replace | Opens **Find and replace** (below) |
-| **Methods part**, **Discussion part** | | | See [Methods and discussion parts](#methods-and-discussion-parts) |
+| Magnifier | ⌘F, and ⌥⌘F to replace | Ctrl+F, and Ctrl+H to replace | Opens **Find and replace** (below) |
+| **Insert → Methods part**, **Insert → Discussion part** | | | See [Methods and discussion parts](#methods-and-discussion-parts) |
+
+**Insert** also holds **Reference** and **Equation**, which leave the toolbar where the module is narrow.
 
 Press a button or its shortcut a second time to remove the formatting again. With nothing
 selected, bold, italic, superscript and subscript apply to the word at the cursor, as in
@@ -653,7 +672,7 @@ the cursor. As you type, `+-` (or `+/-`) becomes ±, `->` becomes →, `<=` beco
 “<-5” stays as it is. To type these as written, uncheck **Replace as you type** at the bottom of
 the palette; the app remembers it.
 
-**Footnotes.** Click **fn** after a word: the note's text goes between the brackets of
+**Footnotes.** Choose **Insert → Footnote** after a word: the note's text goes between the brackets of
 `^[…]`, and the note prints at the foot of the page in Word and at the end of the paper in the
 preview, the PDF and the web page. Footnotes are numbered 1, 2, 3, except in a paper whose
 citation style numbers its citations, as Nature and Vancouver do: there the notes are marked
@@ -700,7 +719,7 @@ press **Enter** to insert. A citation goes in with its brackets, `[@smith2020]`,
 or a table's caption and in a panel's legend line; there **Enter** or **Tab** picks a
 suggestion, and **Esc** closes the list.
 
-**Find and replace.** Click **Find** (⌘F, or Ctrl+F on Windows). A panel opens above the text:
+**Find and replace.** Click the magnifier (⌘F, or Ctrl+F on Windows). A panel opens above the text:
 type a word and every match is highlighted; **Enter** goes to the next one. Fill in **Replace
 with**, then click **Replace** or **Replace all**. **Match case**, **Whole words** and **Regular
 expression** narrow the search. **Esc** closes the panel.
@@ -1964,6 +1983,14 @@ comparisons, Welch's ANOVA, the F test of two variances and two-way ANOVA. Each 
 gives on values with those means, SDs and n. A rank test or a paired test needs each value, and
 its card says so. `@data:` prints each group as entered: mean ± SD, or mean ± SEM for SEMs.
 
+**Means written as 43.8 ± 2.1.** Tables of papers print a mean and its spread in one cell. The
+graph window recognizes such cells and offers to split them. Say whether the number after ± is the
+SD or the SEM, type how many values each mean has (n), and click **Split and draw**. The app writes the means
+into a new file, such as `rates-means.csv`, and draws them. Your file stays as it is, so a table
+of the paper that prints it keeps its look. Change the N of a single mean in the grid afterward.
+Columns with different units, such as hours and minutes, start with the first of them on the graph.
+Check the others under **Data sets** in the **Graph** tab.
+
 An XY table takes summaries too: X in column A, and each series' title over its Mean, SD (or SEM)
 and N columns, a row for each X. The graph draws each mean with its error bar, and a **Curve
 fit**, linear regression, the dose–response curve, Pearson's r and the area under the curve run
@@ -2948,7 +2975,7 @@ the PDF turns that page.
 
 ### Methods and discussion parts
 
-Click **Methods part** above the text box. This inserts an empty part and puts the cursor
+Choose **Insert → Methods part** above the text box. This inserts an empty part and puts the cursor
 inside it:
 
 ```markdown
@@ -2961,7 +2988,7 @@ Put the methods for *this* result inside. In the Methods section it gets the mod
 as its subheading; to use a different one, add a title to the first line:
 `::: {.part name="methods" title="Growth assays"}`. In every document that has a Methods
 collector, the paragraph is moved there automatically, in the same order as the results.
-**Discussion part** works the same way for points specific to this result.
+**Insert → Discussion part** works the same way for points specific to this result.
 
 You can invent other part names too (e.g. `limitations`, `data`). Any part a document does
 not collect simply stays inside the module text.
@@ -2969,17 +2996,17 @@ not collect simply stays inside the module text.
 ### Status and tags
 
 **Status** (draft / review / final) appears as a colored label on the card; use it to see
-at a glance what still needs work. **Tags** make the Library search more useful.
+at a glance what still needs work. **Tags** make the search of the modules more useful.
 
 ### Tasks and deadlines<a id="tasks-and-deadlines"></a>
 
 **Owner** names the author writing a module, chosen from the paper's author list, and **Due**
-gives the day it is due. Set them in the **Tasks** tab of the Library, with the calendar beside
+gives the day it is due. Set them in the **Tasks** tab of the Modules panel, with the calendar beside
 the module, or in the module editor under **Details**. Both are saved in the module file, next to
 its status, so co-authors who share the folder see them as soon as it syncs. A module is done
 once its status is **final**.
 
-The **Tasks** tab in the Library lists the modules still to finish. **By owner** groups them
+The **Tasks** tab in the Modules panel lists the modules still to finish. **By owner** groups them
 under each author, the soonest due first; **By date** sorts them into past due, due within 7
 days, due later and no due date. Each row shows the module's status and how its date stands,
 such as "3 days left" or "2 days late", and a click opens the module. The tab lists the modules
@@ -2996,24 +3023,26 @@ go.
 ### Sections
 
 - **Add a section:** click **+ Section** below the outline, type its name, press Enter.
-- **Rename:** double-click the section name (or use its **▾** menu → *Rename*).
+- **Rename:** double-click the section name (or use its **⋯** menu → *Rename*).
 - **Reorder sections:** drag the **⋮⋮** handle at the left of the section header.
-- **Show module titles as subheadings:** click the **H** button on the section, typical for
-  Results ("Hypoxia accelerates early growth" as a subheading above each result).
+- **Show module titles as subheadings:** choose *Module titles as subheadings* in the section's **⋯**
+  menu, typical for Results ("Hypoxia accelerates early growth" as a subheading above each result).
 - **Collapse** a long section with its arrow.
-- **Remove a section** via **▾** → *Remove section*. This only takes it out of the
+- **Remove a section** via **⋯** → *Remove section*. This only takes it out of the
   document; your modules are kept. The message that follows offers **Undo**.
 
 ### Add modules to the document
 
-- **Drag** a card from the Library into a section. A placeholder shows where it will land,
+- **Drag** a card from the Modules panel into a section. A placeholder shows where it will land,
   and its figure numbers already appear while you hover.
-- Or click **+** on a Library card to append it to the end of a section: the section with
+- Or click **+** on a module's card there to append it to the end of a section: the section with
   the same name as the module (a "Discussion" module goes to Discussion), Results for result
   modules, otherwise the last section.
 
-Library cards marked **✓ in document** are already used here (a module can appear once
-per document). The **Unused** filter shows modules not yet in this document.
+The panel lists the modules that this document lacks first, each with its **+**. The modules
+already used here stand below them, a line each, under **In this document** (a module can appear once
+per document). Click that heading to fold them. A search looks through both. The **Unused** filter
+shows the modules not yet in this document alone.
 
 ### Reorder and move
 
@@ -3022,7 +3051,7 @@ per document). The **Unused** filter shows modules not yet in this document.
   **Space** to pick it up, use the **arrow keys** to move it, and press **Space** to drop it
   (**Esc** cancels).
 - Remove a module from this document with the **×** on its card. The module stays in the
-  Library and in your other documents.
+  Modules panel and in your other documents.
 - **Undo:** after you remove a card or move it to another section, a message at the bottom right
   says what changed, with **Undo**. **⌘Z** (**Ctrl+Z** on Windows and Linux) undoes the
   latest outline changes one by one, while the cursor is outside the text fields and no editor
@@ -3038,7 +3067,7 @@ back up and it becomes a main result again, with all numbers updated.
 
 A **collector** card ("Collects 'methods' parts") gathers the matching parts from every
 module in the document. New documents already have collectors for *methods* (in Methods)
-and *discussion* (in Discussion). To add one, open a section's **▾** menu and choose
+and *discussion* (in Discussion). To add one, open a section's **⋯** menu and choose
 *Collect "methods" parts here* (or *Collect another part…* for custom names). Collectors
 can be dragged like cards: put the collector first in Methods and a "Statistics" module
 after it, for example.
@@ -3151,7 +3180,7 @@ the list opens them (see [Check the integrity of pictures and data](#integrity-c
 
 ### References tab
 
-In the Library, the **References** tab lists your bibliography in the order it is cited in
+In the Modules panel, the **References** tab lists your bibliography in the order it is cited in
 the current document, with its number. Uncited entries show "–", and keys cited but missing
 from the .bib file are shown in red. The copy icon puts `[@key]` on your clipboard. When some
 titles have capitals that a citation style could lower, **Protect capitals** above the list adds
@@ -3922,7 +3951,7 @@ another paper.
 ## 11. Recipes for common revisions<a id="recipes"></a>
 
 **New data arrives that becomes the second result.**
-Library → **+ New** → Result. Write it, add its figure and methods part, save. Drag it into
+Modules → **+ New** → Result. Write it, add its figure and methods part, save. Drag it into
 Results between the first and second cards. Every later figure shifts by one, the new
 methods paragraph slots into Methods in second place, and citations renumber.
 
@@ -3984,6 +4013,48 @@ arrive as fast as the sync service delivers them (usually seconds) and appear wi
 second. Two habits keep things smooth: each person writes their own modules, and one person
 (usually the first author) arranges the outline. To try another order without touching it,
 make your own document with **+** (as a copy).
+
+#### Open a paper from a link
+
+A link to a shared folder leads to a web page. The paper opens once your cloud service keeps its folder on
+your computer as well. The app helps with both steps, for OneDrive, SharePoint, Dropbox, Google Drive, iCloud
+and other services that keep a folder on your computer:
+
+1. Click **Open a shared paper…** on the start window, or choose File → **Open Shared Paper…**. The File
+   menu closes the paper that is open.
+2. Paste the link, or the whole message that holds it, and click **Open link in browser**.
+3. Add the shared folder to your own account on the page in your browser:
+
+    | Service | What to click |
+    |---|---|
+    | OneDrive, SharePoint | **Add shortcut to My files**, in the row above the files |
+    | Dropbox | **Shared**, and then **Join folder** beside the folder |
+    | Google Drive | The folder's name, **Organize**, **Add shortcut**, and then **My Drive** and **Add** |
+    | iCloud | **Open** |
+
+4. Return to the app. It looks in your cloud folders every few seconds and lists the paper as **Just
+   arrived**. Its icon in the Dock or the taskbar moves at that moment. Click the paper to open it.
+
+**Every step in pictures**, on the same page, shows each click from your co-author's email to the open paper.
+Choose the service there, or paste the link, and the pictures follow it.
+
+Add the shared folder itself. **Download** and **Save to Dropbox** make a copy. A copy stays apart from your
+co-author's paper, and changes to one leave the other as it was.
+
+**The button is missing.** Ask your co-author for the right to edit the folder. Dropbox shows **Join folder**
+to people whom the owner invited by their email address. OneDrive shows its button to people of the same
+university or company. Authors at different universities use a service that both have, such as Dropbox.
+
+The cloud service decides how long step 4 takes. A new folder can need several minutes, and you can use
+other programs meanwhile. Each shared folder needs its link once: the paper stands under **Recent papers**
+from then on.
+
+The list shows the papers in the cloud folders of this computer that stand at the top or one folder
+further down. A paper that has arrived already opens from the list without its link. A Mac can ask once for
+each service whether Modular Papers may read its files. Click **Allow** to see its papers in the list.
+
+**One folder for several papers.** Share one folder, such as `Our papers`, and keep each joint paper in a
+folder inside it. Your co-authors add that folder once. Each later paper arrives by itself.
 
 **Co-authors on different versions.** Papers made with 1.0 open in every later version of the
 app. Should a later version change how the paper's files are written, it upgrades the paper as it
@@ -4207,7 +4278,517 @@ version your co-author read, some of your own edits show up as changes:
 
 Reject those, and accept the rest as usual.
 
-## 13. Settings that live only in the files<a id="settings-in-the-files"></a>
+## 13. The citation library<a id="citation-library"></a>
+
+The citation library keeps the works that you read and cite: their details, PDFs, highlights and
+notes. It has a window of its own. Papers in this app, LibreOffice, Word and any other program can
+cite from it. The library is a folder on your computer. It works without an account.
+
+The library and the reference list of a paper do different jobs:
+
+| | The citation library | The reference list of a paper |
+|---|---|---|
+| Holds | Every work that you collect, with its PDFs and notes | The works that this paper cites |
+| Stands in | One folder for all of your papers | `references.bib` in the paper's folder |
+| Shows in | The window **Citation library** | The **References** tab of the paper |
+| Belongs to | You, or a group of people | Every co-author of the paper |
+
+A paper copies each cited work into its own list. The copy follows later corrections in the
+library.
+
+Zotero and EndNote keep their jobs for everyone who prefers them. Papers cite from all three (see
+[Cite straight from Zotero or EndNote](#cite-from-zotero-or-endnote)).
+
+### Open the library<a id="library-open"></a>
+
+Click **Citation library** on the start window, or choose File → **Citation Library** (**⇧⌘L**, or
+**Ctrl+Shift+L** on Windows) in the window of a paper. The first opening makes the folder `Modular
+Papers Library` in Documents. A page then shows three ways to begin:
+
+- **Bring in my references** imports them from another program (see the next section).
+- **Open my library from another computer** fetches a library that syncs already (see
+  [Several computers and several people](#library-sync)).
+- **Start with an empty library** shows the quickest ways to add the first works.
+
+**Close this page** leads to the library itself. Its window has three parts:
+
+- The left side lists your collections, with the tags below them.
+- The middle lists the references. A double-click opens the PDF of a reference in a tab.
+- The right side shows the details of the selected reference.
+
+**Tools** at the top right holds the commands for the whole library. A right-click on a reference,
+a collection or a tag shows what it can do. The menu bar of the desktop app has the same commands.
+
+### Bring in the references that you have<a id="library-import"></a>
+
+Choose **Tools → Import…** (**⇧⌘I**, or **Ctrl+Shift+I** on Windows). Pick the place of your
+references, and follow the steps in the window:
+
+| From | What to do | What comes along |
+|---|---|---|
+| **Zotero** | Start Zotero, and turn on *Settings → Advanced → Allow other applications on this computer to communicate with Zotero*. Click **Next**, and check your libraries | Collections, notes, tags, highlights, PDFs and group libraries |
+| **Mendeley** | Export the references from Mendeley as BibTeX or RIS, and choose that file | What the file holds |
+| **EndNote** | Choose *File → Export* in EndNote, with XML as the type. Save the file into the library's `.Data` folder, and choose it here | References and PDFs |
+| **Citavi**, **Papers**, **RefWorks** and others | Follow the steps in the window | What the exported file holds |
+| **A file** | Choose a BibTeX, RIS, EndNote XML, PubMed or CSV file, or one of about 20 other formats. The app finds out which one it is | What the file holds |
+| **Copied text** | Paste references in one of these formats | The references |
+| **A printed reference list** | Paste the list of an article. The app looks up each entry at Crossref, the public register of published papers | The works found, each with a word on how sure the match is |
+
+The next step shows what the file holds. Choose a place for the references, and click **Import**.
+**Undo** takes the whole import back.
+
+**A double-click brings a file here too.** The desktop app opens files that end in `.ris`, `.nbib`, `.enw`
+or `.bib`, and shows this step at once. Another program may own these files on your computer. Right-click
+the file then, and choose **Open With → Modular Papers**.
+
+The app only reads from Zotero. Your Zotero library stays as it was. A second import updates the
+first one. Changes that you made here stay. You can therefore use both programs side by side.
+
+### Add works<a id="library-add"></a>
+
+| You have | Do this |
+|---|---|
+| A DOI, the number that a journal gives an article (`10.1038/nature12373`), or an ISBN, a PubMed ID, an arXiv ID or an ADS bibcode | Click the barcode button (**Add by identifier**), paste one or several, and click **Add** |
+| A web page | Click the button of the [browser extension](#library-browser) |
+| PDFs or EPUB books | Drop them on the list. The app reads the first pages, looks up the work, and puts the file below a new reference |
+| A PDF of a work in the library | Drop it on the reference, or click **Attach** in the details |
+| A work without a record online, such as a letter | Click **New**, choose the type of work, and fill in the details |
+| A journal that you follow | Follow its [feed](#library-feeds) |
+
+The app also looks for a free copy of each new article and attaches it. A switch in **Settings →
+General** turns this search off.
+
+- **Check what a lookup found.** A line at the bottom of the window says what the app added. Click
+  the line to compare the titles with your files. **Take back** undoes a wrong match. The file then
+  stands alone in the list.
+- **Report wrong details.** Click **Report…** on the same line, or right-click the reference and choose
+  **Report wrong details…**. The window shows an email to the developer with the identifiers and what
+  the app found. The words of your file stay out unless you check their box. Your own email app sends it.
+- **Look up a file again.** Right-click a file that stands alone, and choose **Look up details**.
+  Choose **Add a reference above…** to type the details yourself.
+- **Correct a detail.** Click a value on the right side and type. The button beside the value
+  offers more, such as other capitals for a title.
+- **Find a missing PDF.** Right-click a reference and choose **Find files…**. The app asks the
+  journal's website and the collections of free copies.
+- **Pass a website's check.** Some websites ask for a sign-in, or for proof that you are a person. The
+  line at the bottom of the window then offers **Open the page**. The page opens in a window of its
+  own. Pass the check and open the PDF there. The library attaches it, and the window closes. In a
+  browser the page opens in a new tab, and the [browser extension](#library-browser) saves the PDF.
+- **Find a work online.** The globe at the right edge (**Find online**) opens the work in Google
+  Scholar, PubMed and other websites. Your university's library joins them once you enter the
+  address of its *link resolver* in **Settings → Finding works**.
+
+#### Save from the browser<a id="library-browser"></a>
+
+The extension puts a button into Chrome or Edge. One click saves the article in view with its PDF
+and a copy of the page. The extension still waits for its place in the browsers' shops. Load it by
+hand once:
+
+1. Choose **Tools → Settings… → Browser and programs** in the library. The pane names the addresses
+   and the folder of the next steps.
+2. Open `chrome://extensions` in Chrome, or `edge://extensions` in Edge.
+3. Turn on **Developer mode** there.
+4. Click **Load unpacked**, and choose the folder `chrome` that the pane names. **Show the folder of
+   the extension** leads to it. A Mac keeps the folder inside the app: press **⇧⌘G** in the window
+   that opens, and paste the folder's place from the pane.
+5. Click **Connect this browser** on the page that opens. The library shows a question with a
+   number. Compare it with the number in the browser, and click **Allow**.
+
+**Allow all web pages** on the same page lets the button show what each page holds before the
+click. The button for Firefox follows once Mozilla's shop has the extension.
+
+A small window opens with each save. Choose the collection there (**Place**), add tags or write a
+note. It shows the works of a page with several, such as a list of search results, for you to
+choose. A right-click on the button offers other ways to save the page. Saves wait in the browser
+while Modular Papers is closed. They arrive after its next start.
+
+#### Follow journals<a id="library-feeds"></a>
+
+A *feed* is a list of new articles that a journal publishes for programs. Click the button beside
+**Search collections**, and choose **New feed…**. Paste the address of the journal's website, click
+**Next**, and then **Follow**. The new articles stand under **Feeds** on the left side. **Save to My
+library** in the details keeps one. An article leaves the list 3 days after you read it. Unread
+articles stay for 30 days.
+
+### Keep the library in order<a id="library-order"></a>
+
+- **Collections** group works, for example by paper or by chapter. Click the button beside **Search
+  collections**, and choose **New collection…**. Drag references onto it. One work can stand in
+  several collections. **Delete** in a collection takes the work out of this collection and keeps
+  it in the library.
+- **Tags** are words that you attach in the details. A click on a tag at the bottom left shows its
+  works. Right-click a tag and choose **Give it a color…** to see it in the list. A colored tag has
+  a number key, which adds the tag to the selected works.
+- **Unfiled** lists the works outside every collection.
+- **Duplicates** lists works that the library holds twice. Click one, choose the reference that
+  stays, and click **Merge 2 references**. It takes over the tags, notes, files and collections of
+  the other one. Documents that cite the other one follow.
+- **Several references at once.** Select them, and click **Change a field on all of them…**.
+- **One person, one spelling.** Citation styles take "Lee, Ana" and "Lee, A." for two people.
+  Right-click the library and choose **Names in several spellings…** to write the name in one way.
+- **Retracted works** get a mark and a warning with the reasons. The library also tells you about
+  later retractions.
+- **Trash** keeps deleted works for 30 days. Right-click one and choose **Restore**.
+- **Undo** (**⌘Z**, or **Ctrl+Z** on Windows) takes back your changes one after the other. A stored
+  file that you changed in another program after replacing it in the app keeps its new content. A
+  message names the file. A reference that comes back gets a new citation key when another reference
+  has its old one by now. A message names both keys.
+
+### Search<a id="library-search"></a>
+
+Type words into the field above the list. Capitals and accents make no difference. The button
+**Where to search** in the field widens the search to all fields or to the text inside your PDFs.
+Conditions make a search exact:
+
+| Type | To find |
+|---|---|
+| `lactate growth` | Works with both words |
+| `"cell division"` | These words side by side |
+| `by:lee` | Works by a creator called Lee |
+| `year:1970-2000` or `after:2020` | Works of these years |
+| `journal:science` | Works in a journal with this word in its name |
+| `tag:"to read"` | Works with this tag |
+| `by:lee after:1980 biofilm` | Works that meet all three |
+
+**What a search understands…**, in the menu of the same button, lists more examples to click. The
+funnel shows the conditions as a form. **Save search…** in the form keeps a search on the left side.
+New works that fit join it by themselves.
+
+### Read and mark<a id="library-read"></a>
+
+A double-click on a reference opens its PDF, book (EPUB) or saved web page in a tab. With several
+PDFs, the one from the journal's own website opens. The app goes on at the page of your last visit.
+
+- **Mark a passage.** Select the text and click a color in the small bar. The bar also underlines,
+  adds a comment (**Note**) and copies. A passage can run on into the next chapter of a book.
+- **More tools** stand above the page. You can write on a PDF, frame a picture in it and draw.
+- **The left side** lists your marks, the outline and the pages. **Filter** shows the marks of one
+  color.
+- **Listen.** Click the headphones (**Read Aloud**) and then **Play**. The app reads with the
+  voices of your computer, at the speed that you choose. It marks each sentence as it reads. The voice
+  goes on when you move the tab to a window of its own.
+- **Set the page to your eyes.** **Appearance** offers dark and warm colors, two pages side by side
+  and a split view. **Reading Mode** shows the plain text of a page.
+
+Your marks stand in the library. The file itself stays as it was. **⋯ → Save a copy with the
+annotations…** makes a PDF with your marks for other people. **⋯ → Import annotations from the
+file** takes over marks that another program put into the PDF.
+
+### Notes<a id="library-notes"></a>
+
+Click **New → Note** for a note of its own. Click **Add a note** in the details for a note about
+this work. The note saves as you type.
+
+- **Collect your highlights.** Choose **⋯ → New note from all annotations** above the PDF. **Show
+  on page** in the note leads back to each place.
+- **Cite a work.** Type `@` and a name.
+- **Add one highlight.** Drag it from the reader into an open note.
+- **Take the note elsewhere.** **⋯** above the note copies it, prints it, and saves it as Markdown
+  or as a web page. **Settings → Copying and exporting** sets the look of quotations in the copy, such
+  as quotation marks, a margin or the double line spacing of a manuscript in Word.
+- **Connect the note.** **Tags and related records** stands below the text of a note in its tab.
+
+### Cite in your writing<a id="library-cite"></a>
+
+| You write in | You cite with | State |
+|---|---|---|
+| A paper in this app | **Insert citation** | Works |
+| LibreOffice Writer | The menu **Modular Papers** | Works in LibreOffice 24.2. The buttons suit version 7.0 and later |
+| Microsoft Word | The tab **Modular Papers** | Built from Microsoft's documentation, for Word 2021 and later. The trial in Word itself is still ahead, on Windows and on the Mac. Begin with a copy of your document |
+| Google Docs | An add-on | Waits for Google's review. Google's list of add-ons shows it afterwards |
+| Any other program | Copies, or typed marks | Works |
+
+#### In a paper of this app
+
+Click **Citation** in the module editor and choose **My library**. Type an author, a title word or
+a year. Check the works, and click **Add and cite**. The works join the paper's reference list and
+follow their entries in the library. **Add all … to the citation library** in the paper's **References** tab
+copies the other way, from the paper into the citation library.
+
+#### In LibreOffice and Word<a id="library-word"></a>
+
+Set it up once:
+
+1. Close the writing program.
+2. Choose **Tools → Settings… → Writing programs** in the library. Click **Add the buttons** beside
+   the program. Your computer then asks you to trust a certificate for Word. The certificate lets
+   Word open the app's panel from this computer.
+3. Start the writing program again.
+
+The certificate holds for half a year. A line above the list offers a new one a month before the end.
+Click **Renew it**, and agree in the window of your computer.
+
+Then cite, with Modular Papers open:
+
+1. Place the cursor and choose **Add or Edit Citation**. The library comes to the front. It asks the
+   first time whether to connect the program. Compare the two numbers, and click **Allow**.
+2. Choose a citation style, and click **Continue**. Each document asks for its style once.
+3. Type an author, a title word or a year, and press **Enter** on the right work. Type `p. 12` for a
+   page, or another name for a second work. Both fit into one line: `p. 12 okafor`.
+4. Press **Enter** again to put the citation into the text.
+
+Click the name of a work in the citation window to add words before or behind it, or to leave the
+author out.
+
+| Command | What it does | Key |
+|---|---|---|
+| **Add or Edit Citation** | Adds a citation, or changes the one at the cursor | **I** |
+| **Add or Edit Bibliography** | Adds the reference list. A second click opens it for changes | **B** |
+| **Insert Note**, **Insert Annotation** | Puts a note or highlights of your library into the text, with their citations | **T**, **H** |
+| **Document Preferences** | Changes the citation style and the language of the document | **P** |
+| **Refresh** | Brings every citation in line with the library | **R** |
+| **Check Citations** | Finds damaged citations | **K** |
+| **Switch to Another Writing Program** | Gets a copy ready for the other program | |
+| **Unlink Citations** | Turns the citations into plain text, for a journal. Use it on a copy | |
+
+Hold **Ctrl+Alt+Shift** with these keys, or **⌥⇧⌘** on a Mac.
+
+A document carries the details of its works along. A co-author can open it without your library.
+The words of a citation that you changed by hand stay until you give it back to the style.
+
+**Word without the buttons.** The desktop app can also cite in Word by itself, where your workplace
+blocks add-ins. Put the cursor in your document in Word. Bring the library's window forward and choose
+**Cite → In Word → Add or Edit Citation…** in the menu bar. The other commands stand in the same menu.
+A Mac asks once whether Modular Papers may control Word. This way awaits its trial in Word itself too.
+
+**A Word file with citations of Zotero or EndNote** can go over to the library. Choose **Tools →
+Refresh the citations of a file…**, pick the file, and click **Take over…**. The app writes a copy.
+Your own file stays as it was. The same window refreshes a Word or LibreOffice file of this app, or
+gives it another style, without its writing program.
+
+#### In Google Docs
+
+Google reviews each add-on before its list of add-ons can show it. Write in LibreOffice or Word until
+then, or copy citations as the next section describes.
+
+#### In any other program<a id="library-quick-copy"></a>
+
+- **Copy.** Select references. Press **⇧⌘C** (**Ctrl+Shift+C** on Windows) for a bibliography, or
+  **⇧⌘A** (**Ctrl+Shift+A**) for the citation in the text. Paste it anywhere.
+- **Drag.** Drag references from the list into an email or a document.
+- **Choose the form of both.** **Settings → Copying and exporting** sets the citation style, or a
+  format such as BibTeX. A website can have a form of its own.
+- **Type marks.** Write `{Lee, 2020}` or `{Lee, 2020, 10-14}` in place of a citation, and
+  `{Bibliography}` in place of the list. Save the text as a Word, LibreOffice, RTF or Markdown file.
+  Choose **Tools → Cite in a file with typed marks…**. The app asks about marks that it could match
+  with no work or with several. It then writes a copy with finished citations. A copy of references
+  gives you these marks once **Typed marks** is the format in **Settings → Copying and exporting**.
+
+#### Bibliographies and citation styles<a id="library-styles"></a>
+
+Select references or a collection, right-click, and choose **Create a bibliography…**. Pick a style.
+The window shows the list to copy, print or save.
+
+The app comes with about 40 citation styles. **Tools → Citation styles… → Find more** searches the
+public collection of 10,000 for your journal. **Compare…** shows the selected references in many
+styles at once. **Edit…** opens the text of a style, for people who know the language of the style
+files (CSL). A double-click on such a file (`.csl`) in your computer's folder adds the style.
+
+### Take references out<a id="library-export"></a>
+
+Right-click references, a collection or the library, and choose **Export…**. BibTeX suits LaTeX.
+RIS suits most other programs. A table (CSV) opens in Excel. **Include files** adds the PDFs,
+with your highlights and comments inside. A switch below it leaves both out.
+
+**Keep the file up to date** writes the file again after each change in the library. A LaTeX paper
+then has the newest references. **Make a report** in the same menu puts the details and notes of the
+works on one page to print.
+
+### Several computers and several people<a id="library-sync"></a>
+
+#### Your own computers
+
+Syncing keeps the library the same on all of your computers. It uses storage that you already have:
+a folder of Dropbox, OneDrive, iCloud Drive or Google Drive, or a web address for files (WebDAV),
+which many universities offer.
+
+1. Right-click **My library** and choose **Sync with other computers…**.
+2. Choose the kind of storage. Pick a new, empty folder in it, and click **Check this place**.
+3. Click **Next**, name this computer, and click **Start syncing**.
+4. Choose **Tools → Open a library… → On another computer of mine** on the other computer. Pick the
+   same folder there.
+
+The app then syncs by itself, a few seconds after each change. The two arrows at the top right sync at
+once. A red dot on them means that the app has a question or a problem, and a click shows it. The
+folder of step 2 holds a copy for the exchange. The library's own folder stays outside of the sync
+service.
+
+#### A group
+
+A lab or the authors of a review can share a library:
+
+1. Make a folder in your sync service, and share it with the members there.
+2. Click the button beside **Search collections**. Choose **New or shared group library…**, and then
+   **Make a new group**. Choose what the members may do,
+   pick the shared folder, and click **Make the group**.
+3. Type a member's name under **Invite somebody**. Click **Save an invitation file**, and send the
+   file by email.
+4. The member chooses **Tools → Open a library… → In a group that invited me**. This person picks
+   the file, and then the shared folder.
+
+Drag references onto the group's library to copy them there. Your own library keeps the originals.
+
+**The page of the group** says what it is about. A click on the group's library on the left side shows it
+in place of the details: a picture, the field of study, a description and the members. Administrators
+right-click the library, and choose **Page, members and rules… → Change this page…**. The page can also
+lead to a website and to the published copy of the library. Each member sees it after the next sync.
+
+#### Two versions of one value<a id="library-two-versions"></a>
+
+Two computers can change the same value before they sync, such as one title. A line at the top of the
+window then says so. Click **Choose the versions**. The window shows both side by side, each with its
+computer and its time. Pick one or write the value anew, and click **Save the answers**. The app
+keeps both until then. Changes of different values join by themselves.
+
+### Backups and files<a id="library-backups"></a>
+
+The library is an ordinary folder:
+
+| In the folder | What it holds |
+|---|---|
+| `records/` | A small text file for each reference, note and attachment. Your highlights stand there too |
+| `files/` | The PDFs and other files |
+| `collections/`, `searches/` | Your collections and saved searches |
+
+[The library's folder](citation-manager/library-format.md) describes each file. **Settings →
+Libraries** names the folder. **Manage → Move its folder…** there moves it.
+
+**Keep the folder on this computer.** Many computers keep Documents in OneDrive or iCloud. A sync
+service can make two copies of one file there. **Settings → Libraries** then says *This place puts a
+library at risk*. Move the folder out of the sync service, and let the app
+[sync the library](#library-sync).
+
+**The app makes a backup each day** of the references, notes, collections and highlights. The backup
+stands on the same computer, without the PDFs. Make a full copy now and then as well:
+
+1. Right-click **My library** and choose **Backups…**.
+2. Choose an empty folder on another disk under **A full copy, with every PDF**.
+3. Click **Copy the whole library**.
+
+**Get something back** in the same window. Click **Look inside…** beside a backup. The app lists what
+is missing or changed since then, and brings back what you choose. It can also open the backup as a
+library of its own, or make the whole library as it was. In a library that syncs, the app then asks
+which one counts: the backup, or the newer work of your other computers.
+
+**On a new computer**, choose **Tools → Open a library…**. A full copy opens under **In a folder of this
+computer or of a disk**. **In a backup or an archive** takes one of the small daily backups, which
+holds everything but the PDFs.
+
+### Settings worth knowing<a id="library-settings"></a>
+
+**Tools → Settings…** (**⌘,** or **Ctrl+,**) has a search field for all of its panes.
+
+| Pane | What it sets |
+|---|---|
+| **General** | Free PDFs for new references, copies of saved web pages, days in the trash, dark colors, text size |
+| **Files** | The names of PDFs, and the program that opens them |
+| **Finding works** | Your university's link resolver, and your email address for Unpaywall, a list of free legal copies |
+| **Notes** | Quotation marks of print while you type, and the templates of notes from highlights |
+| **Citing** | The usual citation style, the check for retracted works, the lists that abbreviate the names of journals, and the form of citation keys such as `ferreira2024sleep` |
+| **Copying and exporting** | The form of copied references and notes, and the braces around capitals in BibTeX |
+| **Shortcuts** | Every key, to change with a click |
+| **Privacy** | Each request that the app makes |
+
+### Keyboard shortcuts of the library<a id="library-shortcuts"></a>
+
+| To | Mac | Windows |
+|---|---|---|
+| Search | **⌘F** | **Ctrl+F** |
+| Search with conditions | **⇧⌘F** | **Ctrl+Shift+F** |
+| Add by identifier | **⇧⌘E** | **Ctrl+Shift+E** |
+| Make a reference | **⇧⌘N** | **Ctrl+Shift+N** |
+| Make a note | **⇧⌘O** | **Ctrl+Shift+O** |
+| Import | **⇧⌘I** | **Ctrl+Shift+I** |
+| Copy a citation or a bibliography | **⇧⌘A**, **⇧⌘C** | **Ctrl+Shift+A**, **Ctrl+Shift+C** |
+| Move to the trash, or out of the collection | **⌫** | **Del** |
+| Undo, redo | **⌘Z**, **⇧⌘Z** | **Ctrl+Z**, **Ctrl+Shift+Z** |
+| Close a tab, open it again | **⌘W**, **⇧⌘T** | **Ctrl+W**, **Ctrl+Shift+T** |
+| Highlight, underline or comment in the reader | **⌥1**, **⌥2**, **⌥3** | **Alt+1**, **Alt+2**, **Alt+3** |
+| Read aloud | **R** | **R** |
+
+**⋯ → Keyboard shortcuts** in the reader lists all of its keys.
+
+### Other programs and add-ons<a id="library-add-ons"></a>
+
+- **Other programs** on your computer, such as a script, can read and change the library after you
+  allow each one. **Settings → Browser and programs** lists the allowed programs. **Disconnect…**
+  ends the access of one. [The local API](citation-manager/local-api.md) describes the requests, for
+  people who write programs.
+- **Add-ons** bring functions that the library lacks, such as a column or a file format. Choose
+  **Tools → Add-ons…** and pick the zip file. The app shows what the add-on may do before it starts.
+  Install add-ons from people whom you trust. [Add-ons](citation-manager/add-ons.md) says how to
+  write one.
+
+### Networks with a proxy<a id="library-proxy"></a>
+
+Many universities and hospitals lead every request to the web through a *proxy*, a computer that checks
+it first. The desktop app takes the proxy from the settings of your computer, also from a file of rules
+(PAC) and with a SOCKS proxy. A small window opens where the proxy asks for a sign-in. Type the name and
+the password that your institution gave you. **Remember them on this computer** keeps both in the
+password store of your computer.
+
+A proxy that asks for the sign-in of Windows itself (NTLM or Kerberos) stays closed to the app. Ask your
+IT department for a way past it to the addresses in **Settings → Privacy**.
+
+### What leaves your computer<a id="library-privacy"></a>
+
+The app has no account and collects no statistics. These requests go to the internet:
+
+- **A lookup** sends the DOI, or the title and the names, to catalogs such as Crossref and PubMed.
+- **The search for a free PDF** sends the DOI to services such as OpenAlex and Europe PMC, and to the
+  journal's website.
+- **The check for retracted works** fetches the whole public list once a week. The names of your works
+  stay here.
+- **Feeds, citation styles and add-ons** ask their own websites for news.
+- **Syncing** sends the library to the place that you chose, and to nobody else.
+- **The desktop app** asks its download page for new versions of itself. On Windows it also fetches
+  the spelling dictionaries for your computer's languages from Google, once for each language.
+
+**Settings → Privacy** names each service and what it receives. Switches there stop the requests that
+the app makes by itself.
+
+### Computers that an institution manages<a id="managed-computers"></a>
+
+This section is for the people who look after the computers of a university or a hospital. One file fixes
+settings for everyone who uses a computer. Put it where an administrator alone can write:
+
+| System | Place |
+|---|---|
+| Mac | `/Library/Application Support/Modular Papers/managed.json` |
+| Windows | `C:\Program Files\Modular Papers\managed.json` |
+| Linux | `/etc/modular-papers/managed.json` |
+
+```json
+{
+  "organization": "Example University",
+  "updates": false,
+  "connections": false,
+  "lookups": false,
+  "retractions": false,
+  "addOns": false,
+  "library": {
+    "services.resolver": "https://resolver.example.edu/openurl",
+    "feeds.everyHours": 24
+  }
+}
+```
+
+| Entry | What it fixes |
+|---|---|
+| `organization` | The name beside each fixed setting |
+| `updates` | `false`: the app looks for no new version and installs none. `true`: it looks at each start |
+| `connections` | Whether the browser extension, Word, LibreOffice and other programs reach the library |
+| `lookups` | Whether the app looks up new PDFs and fetches free copies by itself. A lookup that a person asks for works in either case |
+| `retractions` | Whether the app checks for retracted works |
+| `addOns` | `false`: the library runs no add-ons and no scripts |
+| `library` | Any other setting by its name. **Settings → Advanced → All settings by name** in the library lists the names with their values |
+
+The app reads the file at its start. It leaves out an entry that it does not know, and names it in its
+log (**Help → Report a Problem…**). The settings show a lock beside each fixed value. A person's own
+choices count again once the file is gone. The file has to belong to `root` on a Mac and on Linux, with
+no right to write for anybody else.
+
+## 14. Settings that live only in the files<a id="settings-in-the-files"></a>
 
 Some options have no button yet; set them by editing the document's YAML file in
 `documents/` with any text editor (the app reloads automatically). The full list is in
@@ -4232,7 +4813,7 @@ pdf:
 To **delete a module permanently**, delete its file (or folder) in `modules/`. To **rename
 a module's id**, change `id:` in its file and in the documents that list it.
 
-## 14. Troubleshooting<a id="troubleshooting"></a>
+## 15. Troubleshooting<a id="troubleshooting"></a>
 
 ### Get work back<a id="get-work-back"></a>
 
@@ -4290,10 +4871,37 @@ keeps its own versions, so look on the computer where the file last read correct
 | EndNote: "Could not read … .enl" | Choose the library's `.enl` file in the citation dialog's EndNote tab; EndNote 20 and later, and X9, keep libraries this app reads |
 | The EndNote tab searches the wrong library | In the citation dialog's EndNote tab, choose the right `.enl` file under **EndNote library on this computer**, then click **Use this library** |
 
-## 15. Cheat sheet<a id="cheat-sheet"></a>
+### The citation library<a id="library-troubleshooting"></a>
+
+**Get a reference back.** Look into **Trash** on the left side of the library first. A right-click
+offers **Restore** there. **Backups…** in the menu of **My library** then lists older states of the
+library (see [Backups and files](#library-backups)). A line at the top of the window offers text that a crash
+kept from the library. Click **Put it into the library** there.
+
+| Symptom | Fix |
+|---|---|
+| "Zotero did not answer" during an import | Start Zotero 7 or later, turn on the setting that the window names, and click **Look again** |
+| Accented letters come out wrong after an import | Undo the import. Import the file again, open **How the file is read**, and choose other **Characters (encoding)** |
+| References arrive without their PDFs | Keep the exported file beside its folder of files, and choose it with **Choose a file…**. A dropped file arrives without its folder |
+| A PDF stands alone in the list | The app found no work for it. A scan holds pictures of the pages and no text. Right-click it, and choose **Add a reference above…** |
+| A PDF got the details of another work | Click the line at the bottom of the window, and then **Take back** |
+| The browser says that the manifest is missing | Choose the folder `chrome` itself, in place of the folder above it (see [Save from the browser](#library-browser)) |
+| The browser extension, LibreOffice or Word says "Modular Papers is closed" | Open Modular Papers. Look at **Let browsers and other programs on this computer reach the library** in **Settings → Browser and programs** as well |
+| LibreOffice or Word lacks the menu or tab **Modular Papers** | Close the program, click **Add the buttons** in **Settings → Writing programs**, and start the program again. The tab in Word can also wait under **Home → Add-ins** |
+| A citation in a document looks damaged | Choose **Check Citations** in the writing program. It goes from one damaged citation to the next |
+| A citation keeps its old words after **Refresh** | You changed these words by hand. Choose **Add or Edit Citation** in it, and check **Use the text of the style again** |
+| Google Docs has no Modular Papers under **Get add-ons** | The add-on waits for Google's review. Use one of the [other ways](#library-quick-copy) until then |
+| "This place puts a library at risk" | Read the line below it. **Manage → Move its folder…** takes the library to a better place |
+| "… is away" at the top of the library | Connect the drive of the library's folder, or start the program that syncs it. The references show again by themselves |
+| Another computer lacks a new reference | Look at **Settings → Syncing** on both computers. Let the sync service finish, and click **Sync now** |
+| "… missing from the folder" at the top of the library | Another program took files out of the library's folder. Click **Look at them**. The app brings them back, or deletes them on every computer |
+| Lookups fail in the network of your institution, and work at home | The network has a proxy that asks for a sign-in. Start the app again, and answer the window (see [Networks with a proxy](#library-proxy)) |
+| Something in the library looks wrong | Right-click **My library**, choose **Check for problems…**, and click **Check the library now**. The app offers a repair for each kind of fault |
+
+## 16. Cheat sheet<a id="cheat-sheet"></a>
 
 ```text
-START          App: New paper (Journal article or Thesis chapter) / Open paper… / Import Word manuscript…
+START          App: New paper (Journal article or Thesis chapter) / Open paper… / Open a shared paper… / Import Word manuscript…
                Try the demo paper · ? or Help: user guide, Coming from Word, the tour again
 
 IN THE TEXT    @fig:id        Fig. 2          @fig:id/b             Fig. 2b
@@ -4314,9 +4922,10 @@ OUTLINE        drag cards (or Space + arrows)     × removes from this document
 
 EDITOR         double-click a card: the editor opens beside the preview · Focus hides the preview
                Details: title, status, tags, owner, due date · links to Text, Figures, Tables, Images, Data
-               Library → Tasks: what is left, by owner or by date · the calendar sets both
+               Modules → Tasks: what is left, by owner or by date · the calendar sets both
                toolbar: B I x² x₂ Ω, H, lists, fn (footnote), comment, Citation, Reference, Find
                ⌘B ⌘I ⇧⌘= ⌘= (Ctrl on Windows) · ⌘F finds · ⇧⌘F finds in the whole paper
+               ⌘K goes to a module, a figure or a tool by its name
                type @ for suggestions · +- gives ± · View ▾ Show marks, Code font · Split or merge…
                saves as you type ("Save as I type" in the footer) · Ctrl/⌘+S saves at once
                Esc or Done saves and closes · word counts below the text and in the Outline
@@ -4374,7 +4983,15 @@ SHARED FOLDER  a co-author's change to an open module joins your text at the nex
                and their deletions struck through (View ▾ Show deletions hides them)
                View ▾ Show authors colors each author's words · Change your name
 
-CITE FROM      Citation → Zotero or EndNote tab → search → Add and cite
-ZOTERO/ENDNOTE entries carry a zotero/endnote field and follow their records
+CITE FROM      Citation → My library, Zotero or EndNote tab → search → Add and cite
+A LIBRARY      entries carry a library, zotero or endnote field and follow their records
                DOIs or BibTeX: References tab → Add by DOI or BibTeX, or Citation → DOI or BibTeX
+
+CITATION       File → Citation Library · Tools → Import… brings in Zotero, Mendeley, EndNote or a file
+LIBRARY        barcode button: DOI, ISBN, PubMed ID · drop PDFs · browser button: the page in view
+               search: words, "a phrase", by:lee, after:2020, tag:review · Trash and Undo bring back
+               double-click reads a PDF: select text, click a color · ⋯ makes a note of the highlights
+               Tools → Settings… → Writing programs → Add the buttons (LibreOffice, Word)
+               ⇧⌘C copies a bibliography, ⇧⌘A a citation (Ctrl+Shift on Windows)
+               right-click My library: Sync with other computers…, Backups…, Check for problems…
 ```

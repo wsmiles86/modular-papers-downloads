@@ -1,0 +1,53 @@
+{
+  "id": "org.modular-papers.reading-time",
+  "name": "Reading time",
+  "version": "1.0.0",
+  "description": "Shows how long the works of the library take to read, from the words of their files.",
+  "author": "Modular Papers",
+  "app": { "from": "1.7" },
+  "permissions": ["read", "write", "columns", "info-rows", "sections", "menus", "reader", "formats"],
+  "scripts": ["minutes.js", "main.js"],
+  "settings": [
+    {
+      "id": "speed",
+      "label": "Words that you read in a minute",
+      "kind": "number",
+      "default": 238,
+      "help": "A review of 190 studies found 238 words a minute for English texts of nonfiction (Brysbaert 2019)."
+    },
+    {
+      "id": "tag",
+      "label": "Tag for works to read next",
+      "kind": "text",
+      "default": "read next"
+    }
+  ],
+  "texts": {
+    "en": {
+      "column": "Reading time",
+      "unknown": "The search has read no file of this work yet.",
+      "minutes": "{n} min",
+      "hours": "{h} h {n} min",
+      "words": "Words",
+      "time": "Time at {speed} words a minute",
+      "mark": "Tag it to read next",
+      "marked": "Tagged “{tag}”.",
+      "markAll": "Tag to read next",
+      "selection": "How long is this passage?",
+      "list": "Reading list"
+    },
+    "de": {
+      "column": "Lesezeit",
+      "unknown": "Die Suche hat noch keine Datei dieses Werks gelesen.",
+      "minutes": "{n} Min.",
+      "hours": "{h} Std. {n} Min.",
+      "words": "Wörter",
+      "time": "Zeit bei {speed} Wörtern pro Minute",
+      "mark": "Als Nächstes lesen",
+      "marked": "Mit „{tag}“ markiert.",
+      "markAll": "Als Nächstes lesen",
+      "selection": "Wie lang ist diese Stelle?",
+      "list": "Leseliste"
+    }
+  }
+}
